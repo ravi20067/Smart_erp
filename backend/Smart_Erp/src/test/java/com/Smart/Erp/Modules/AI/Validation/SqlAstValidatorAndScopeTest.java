@@ -128,4 +128,26 @@ class SqlAstValidatorAndScopeTest {
         assertThrows(SqlValidationException.class,
                 () -> scopeEnforcementService.enforceScope(ast.plainSelect(), teacherCtx));
     }
+
+    @Test
+    void studentTimetableInClauseIncludesParentheses() {
+        var ast = validator.validateAndNormalize(
+                "SELECT ste.id FROM section_timetable_entries ste JOIN section_timetable_versions stv ON ste.timetable_version_id = stv.id",
+                Set.of("section_timetable_entries", "section_timetable_versions")
+        );
+
+        UserQueryContext studentCtx = UserQueryContext.builder()
+                .userId(10L)
+                .username("stu1")
+                .role(UserRoles.STUDENT)
+                .universityId(1L)
+                .studentId(42L)
+                .allowedSectionIds(Set.of(5L, 6L))
+                .allowedTables(Set.of("section_timetable_entries", "section_timetable_versions"))
+                .build();
+
+        var scoped = scopeEnforcementService.enforceScope(ast.plainSelect(), studentCtx);
+        assertTrue(scoped.sql().contains("IN (:scope_section_ids)"),
+                "Expected parenthesized IN clause, got: " + scoped.sql());
+    }
 }

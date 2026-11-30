@@ -60,8 +60,36 @@ public class IntentDetectionService {
         return "en";
     }
 
+    private static final Set<String> GREETING_PHRASES = Set.of(
+            "hi", "hii", "hello", "hey", "heyy", "hola", "namaste", "namaskar",
+            "good morning", "good afternoon", "good evening", "good night",
+            "thanks", "thank you", "thx", "ok", "okay", "bye", "goodbye",
+            "help", "who are you", "what can you do", "kaise ho", "kya haal hai",
+            "नमस्ते", "नमस्कार", "हेलो", "हाय", "धन्यवाद", "शुक्रिया", "मदद"
+    );
+
+    public boolean isConversationalMessage(String message) {
+        if (message == null || message.isBlank()) {
+            return false;
+        }
+        String normalized = message.trim().toLowerCase(Locale.ROOT)
+                .replaceAll("[!?.।,]+$", "")
+                .trim();
+        if (GREETING_PHRASES.contains(normalized)) {
+            return true;
+        }
+        return normalized.startsWith("hi ")
+                || normalized.startsWith("hello ")
+                || normalized.startsWith("hey ")
+                || normalized.startsWith("namaste ")
+                || normalized.startsWith("help me");
+    }
+
     public String detectIntent(String message) {
         if (message == null) return "GENERAL_QUERY";
+        if (isConversationalMessage(message)) {
+            return "CONVERSATIONAL";
+        }
         String lower = message.toLowerCase(Locale.ROOT);
         if (lower.contains("attendance") || lower.contains("present") || lower.contains("absent")
                 || lower.contains("हाजिरी") || lower.contains("उपस्थित")) {

@@ -250,6 +250,24 @@ class AiQueryControllerIntegrationTest {
     }
 
     @Test
+    void conversationalGreetingRepliesWithoutExecutingSql() throws Exception {
+        when(ollamaClient.generate(eq("qwen2.5-coder:7b"), anyString(), eq(false), anyDouble(), anyInt()))
+                .thenReturn("Hello! I am your Smart ERP AI assistant. Ask me about your attendance or subjects.");
+
+        MvcResult result = mockMvc.perform(post("/api/ai/query")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("message", "hello"))))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        JsonNode json = objectMapper.readTree(result.getResponse().getContentAsString());
+        assertTrue(json.get("success").asBoolean());
+        assertEquals("CONVERSATIONAL", json.get("intent").asText());
+        assertFalse(json.get("execution").get("executed").asBoolean());
+    }
+
+    @Test
     void librarianCannotAccessAttendanceTables() throws Exception {
         when(ollamaClient.generate(eq("sqlcoder:7b"), anyString(), eq(true), eq(0.0), anyInt()))
                 .thenReturn("SELECT id, status FROM student_attendances");

@@ -79,11 +79,13 @@ public class QueryScopeEnforcementService {
             throw new SqlValidationException("MISSING_TENANT_SCOPE", "University tenant ID is required.");
         }
 
-        if (tableAliases.containsKey("universities")) {
-            predicates.add(equalsParam(tableAliases.get("universities"), "id", "scope_university_id"));
-            parameters.put("scope_university_id", universityId);
+        for (String uniTable : List.of("university", "universities")) {
+            if (tableAliases.containsKey(uniTable)) {
+                predicates.add(equalsParam(tableAliases.get(uniTable), "id", "scope_university_id"));
+                parameters.put("scope_university_id", universityId);
+            }
         }
-        for (String tenantTable : List.of("users", "academic_years", "schools", "scholarships", "campus_check_in_records")) {
+        for (String tenantTable : List.of("users", "academic_years", "school", "schools", "scholarships", "campus_check_ins", "campus_check_in_records")) {
             if (tableAliases.containsKey(tenantTable)) {
                 predicates.add(equalsParam(tableAliases.get(tenantTable), "university_id", "scope_university_id"));
                 parameters.put("scope_university_id", universityId);
@@ -148,7 +150,15 @@ public class QueryScopeEnforcementService {
 
         // Section/Course/Subject/Timetable/Assignment queries without student tables must still be scoped to enrolled sections/courses
         if (!scoped) {
-            if (tableAliases.containsKey("sections") && !context.getAllowedSectionIds().isEmpty()) {
+            if (tableAliases.containsKey("section_timetable_versions") && !context.getAllowedSectionIds().isEmpty()) {
+                predicates.add(inParam(tableAliases.get("section_timetable_versions"), "section_id",
+                        "scope_section_ids", context.getAllowedSectionIds(), parameters));
+                scoped = true;
+            } else if (tableAliases.containsKey("section_group") && !context.getAllowedSectionGroupIds().isEmpty()) {
+                predicates.add(inParam(tableAliases.get("section_group"), "id",
+                        "scope_section_group_ids", context.getAllowedSectionGroupIds(), parameters));
+                scoped = true;
+            } else if (tableAliases.containsKey("sections") && !context.getAllowedSectionIds().isEmpty()) {
                 predicates.add(inParam(tableAliases.get("sections"), "id",
                         "scope_section_ids", context.getAllowedSectionIds(), parameters));
                 scoped = true;
@@ -288,7 +298,7 @@ public class QueryScopeEnforcementService {
         parameters.put(paramName, new ArrayList<>(values));
         InExpression in = new InExpression();
         in.setLeftExpression(new Column(new Table(tableAlias), columnName));
-        in.setRightExpression(new ExpressionList<>(new JdbcNamedParameter(paramName)));
+        in.setRightExpression(new ParenthesedExpressionList<>(new JdbcNamedParameter(paramName)));
         return in;
     }
 

@@ -36,52 +36,63 @@ public class AiQueryPermissionResolver {
 
     private static final Set<String> STUDENT_TABLES = Set.of(
             "students", "student_enrollment", "student_attendances", "attendance_sessions",
-            "subjects", "courses", "departments", "schools", "sections", "sectionGroup",
+            "subjects", "courses", "department", "departments", "school", "schools",
+            "sections", "section_group", "sectionGroup", "specialization", "specializations",
             "academic_years", "assignments", "chapters", "exams", "exam_results",
-            "section_timetable_versions", "section_timetable_entries", "base_time_table_periods",
-            "rooms", "student_fee_accounts", "fee_payments", "book_issues", "books",
-            "universities", "basic_details", "users"
+            "section_timetable_versions", "section_timetable_entries", "base_timetables",
+            "base_timetable_periods", "base_time_table_periods", "rooms",
+            "student_fee_accounts", "fee_payments", "book_issues", "books",
+            "university", "universities", "basic_details", "users"
     );
 
     private static final Set<String> TEACHER_TABLES = Set.of(
-            "teachers", "teacher_enrollment", "subject_teacher_enrollments",
-            "subjects", "courses", "departments", "schools", "sections", "sectionGroup",
+            "teachers", "teacher_enrollment", "subject_teacher_enrollments", "teacher_attendance",
+            "subjects", "courses", "department", "departments", "school", "schools",
+            "sections", "section_group", "sectionGroup", "specialization", "specializations",
             "academic_years", "students", "student_enrollment", "student_attendances",
             "attendance_sessions", "assignments", "chapters", "exams", "exam_results",
-            "section_timetable_versions", "section_timetable_entries", "base_time_table_periods",
-            "rooms", "universities", "basic_details", "users"
+            "section_timetable_versions", "section_timetable_entries", "base_timetables",
+            "base_timetable_periods", "base_time_table_periods", "rooms",
+            "university", "universities", "basic_details", "users"
     );
 
     private static final Set<String> ACADEMIC_ADMIN_TABLES = Set.of(
             "students", "student_enrollment", "teachers", "teacher_enrollment",
-            "subject_teacher_enrollments", "subjects", "courses", "departments",
-            "schools", "sections", "sectionGroup", "academic_years", "specializations",
+            "subject_teacher_enrollments", "teacher_attendance", "subjects", "courses",
+            "department", "departments", "school", "schools", "sections",
+            "section_group", "sectionGroup", "academic_years", "specialization", "specializations",
             "student_attendances", "attendance_sessions", "assignments", "chapters",
-            "exams", "exam_results", "section_timetable_versions", "section_timetable_entries",
-            "base_time_table_periods", "rooms", "universities", "basic_details", "users"
+            "mini_chapters", "questions", "study_materials", "exams", "exam_results",
+            "section_timetable_versions", "section_timetable_entries", "base_timetables",
+            "base_timetable_periods", "base_time_table_periods", "rooms",
+            "section_academic_calendars", "section_calendar_days",
+            "daily_timetable_overrides", "daily_timetable_override_details",
+            "university", "universities", "basic_details", "users"
     );
 
     private static final Set<String> FINANCE_TABLES = Set.of(
-            "fee_structures", "fee_components", "student_fee_accounts",
+            "fee_structures", "fee_components", "fee_structure_specializations",
+            "student_fee_accounts", "student_fee_account_scholarship",
             "student_fee_adjustments", "fee_payments", "scholarships",
-            "students", "student_enrollment", "courses", "sections", "sectionGroup",
-            "academic_years", "universities", "basic_details", "users"
+            "students", "student_enrollment", "courses", "sections",
+            "section_group", "sectionGroup", "specialization", "specializations",
+            "academic_years", "university", "universities", "basic_details", "users"
     );
 
     private static final Set<String> EXAM_TABLES = Set.of(
-            "exams", "exam_results", "subjects", "courses", "sections", "sectionGroup",
-            "students", "student_enrollment", "academic_years", "universities",
-            "basic_details", "users"
+            "exams", "exam_results", "subjects", "courses", "sections",
+            "section_group", "sectionGroup", "students", "student_enrollment",
+            "academic_years", "university", "universities", "basic_details", "users"
     );
 
     private static final Set<String> LIBRARY_TABLES = Set.of(
             "books", "book_issues", "students", "student_enrollment",
-            "universities", "basic_details", "users"
+            "university", "universities", "basic_details", "users"
     );
 
     private static final Set<String> SECURITY_GUARD_TABLES = Set.of(
-            "security_guards", "security_guard_check_ins", "campus_check_in_records",
-            "students", "universities", "basic_details", "users"
+            "security_guards", "security_guard_check_ins", "campus_check_ins", "campus_check_in_records",
+            "students", "university", "universities", "basic_details", "users"
     );
 
     private final AuthorizationService authorizationService;

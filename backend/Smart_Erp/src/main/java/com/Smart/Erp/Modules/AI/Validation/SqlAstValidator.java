@@ -9,7 +9,6 @@ import net.sf.jsqlparser.expression.*;
 import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
 import net.sf.jsqlparser.parser.CCJSqlParserUtil;
 import net.sf.jsqlparser.schema.Column;
-import net.sf.jsqlparser.schema.Table;
 import net.sf.jsqlparser.statement.Statement;
 import net.sf.jsqlparser.statement.Statements;
 import net.sf.jsqlparser.statement.select.*;
@@ -36,7 +35,8 @@ public class SqlAstValidator {
             "is_free_lock", "is_used_lock", "master_pos_wait", "wait_for_executed_gtid_set",
             "user", "current_user", "session_user", "system_user",
             "database", "schema", "version", "extractvalue", "updatexml",
-            "uuid_short", "inet_aton", "inet_ntoa"
+            "uuid_short", "inet_aton", "inet_ntoa",
+            "date_trunc", "to_timestamp"
     );
 
     private final SchemaMetadataService schemaMetadataService;

@@ -57,6 +57,54 @@ public class SqlGenerationService {
                 .build();
     }
 
+    /**
+     * Self-correction fallback using the response model (Qwen2.5-Coder) when SQLCoder's
+     * first attempt fails validation or execution.
+     */
+    public GeneratedSqlDto regenerateSqlWithFeedback(
+            String userQuestion,
+            String language,
+            String intent,
+            UserQueryContext context,
+            List<TableMetadata> authorizedTables,
+            String failedSql,
+            String errorReason
+    ) {
+        String basePrompt = queryContextBuilder.buildSqlCoderPrompt(userQuestion, language, context, authorizedTables);
+        String promptWithoutTrailingHeader = basePrompt.endsWith("### SQL\n")
+                ? basePrompt.substring(0, basePrompt.length() - "### SQL\n".length())
+                : basePrompt;
+        String correctionPrompt = promptWithoutTrailingHeader + """
+                ### Previous Attempt Error
+                The previous SQL failed with: %s
+                Failed SQL: %s
+                Fix the SQL using ONLY exact table names and column names from the Database Schema above.
+                Use ONLY valid MySQL 8.4 syntax (no NULLS LAST, no date_trunc, no invented tables).
+                Return ONLY a single valid MySQL SELECT statement with no markdown or explanation.
+
+                ### SQL
+                """.formatted(errorReason, failedSql == null ? "" : failedSql);
+
+        String rawOutput = ollamaClient.generate(
+                ollamaProperties.getResponseModel(),
+                correctionPrompt,
+                false,
+                0.0,
+                ollamaProperties.getSqlMaxTokens()
+        );
+
+        String extractedSql = extractSql(rawOutput);
+        if (extractedSql.isBlank()) {
+            throw new SqlValidationException("EMPTY_GENERATED_SQL", "The AI model did not produce a valid SQL query.");
+        }
+
+        return GeneratedSqlDto.builder()
+                .rawOutput(rawOutput)
+                .sql(extractedSql)
+                .intent(intent)
+                .build();
+    }
+
     String extractSql(String rawOutput) {
         if (rawOutput == null) {
             return "";

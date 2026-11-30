@@ -1,0 +1,107 @@
+================================================================================
+SMART COLLEGE ERP — COMPLETE STARTUP GUIDE (macOS / Local Development)
+================================================================================
+
+Before starting the application servers, ensure the infrastructure services
+(MySQL, Redis, and Ollama) are running.
+
+--------------------------------------------------------------------------------
+1. INFRASTRUCTURE PREREQUISITES (MySQL + Redis)
+--------------------------------------------------------------------------------
+- MySQL 8.x running on:   127.0.0.1:3307  (database: smart_erp)
+  (Configured in: backend/Smart_Erp/src/main/resources/application-local.properties)
+- Redis running on:       127.0.0.1:6379
+
+Verify they are listening:
+  lsof -i :3307 -i :6379
+
+If using Homebrew on macOS (example):
+  brew services start mysql
+  brew services start redis
+
+
+--------------------------------------------------------------------------------
+2. TERMINAL 1 — OLLAMA (Multilingual AI SQL & Response Models)
+--------------------------------------------------------------------------------
+Start Ollama server (if not already running in background):
+  ollama serve
+
+Verify required models are installed (if missing, pull them):
+  ollama list
+  # Required models:
+  #   ollama pull sqlcoder:7b
+  #   ollama pull qwen2.5-coder:7b
+
+Health check:
+  curl http://localhost:11434/api/tags
+
+
+--------------------------------------------------------------------------------
+3. TERMINAL 2 — PYTHON FACE AI MICROSERVICE (Port 8001)
+--------------------------------------------------------------------------------
+cd /Users/spirit/Desktop/Smart_erp/smart-erp-face-ai
+./.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
+
+# First-time setup (only if .venv does not exist):
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   pip install --upgrade pip
+#   pip install -r requirements-mac.txt   # or requirements.txt
+#   cp .env.example .env
+
+Verify Face AI:
+  Open http://127.0.0.1:8001/docs   (OpenAPI Docs)
+  Open http://127.0.0.1:8001/ui     (Webcam Testing Studio)
+
+
+--------------------------------------------------------------------------------
+4. TERMINAL 3 — SPRING BOOT BACKEND (Port 7777)
+--------------------------------------------------------------------------------
+cd /Users/spirit/Desktop/Smart_erp/backend/Smart_Erp
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+
+Verify Backend & AI Health:
+  Swagger UI:  http://localhost:7777/swagger-ui.html
+  AI Health:   GET http://localhost:7777/api/ai/health (with Bearer JWT)
+
+
+--------------------------------------------------------------------------------
+5. TERMINAL 4 — REACT FRONTEND (Vite Dev Server)
+--------------------------------------------------------------------------------
+cd /Users/spirit/Desktop/Smart_erp/frontend/Smart_Erp
+npm run dev
+
+# First-time setup (only if node_modules is missing):
+#   npm install
+
+Open the URL printed by Vite in the terminal (typically http://localhost:8080 or http://localhost:5173).
+Sign in with your account (default seeded admin username/password in application.properties: admin / admin)
+and click the bottom-right Smart ERP AI Chatbot icon to test multilingual queries.
+
+
+--------------------------------------------------------------------------------
+6. RUNNING AUTOMATED TESTS
+--------------------------------------------------------------------------------
+Backend AI Module Tests:
+  cd /Users/spirit/Desktop/Smart_erp/backend/Smart_Erp
+  ./mvnw test -Dtest="SqlAstValidatorAndScopeTest,MultilingualAndOllamaServiceTest,AiQueryControllerIntegrationTest"
+
+Backend Compile Check:
+  cd /Users/spirit/Desktop/Smart_erp/backend/Smart_Erp
+  ./mvnw compile
+
+Frontend TypeScript Check:
+  cd /Users/spirit/Desktop/Smart_erp/frontend/Smart_Erp
+  npx tsc --noEmit
+
+Python Face AI Tests:
+  cd /Users/spirit/Desktop/Smart_erp/smart-erp-face-ai
+  PYTHONPATH=. ./.venv/bin/pytest -v
+
+
+--------------------------------------------------------------------------------
+7. OPTIONAL: DOCKER DEPLOYMENT
+--------------------------------------------------------------------------------
+cd /Users/spirit/Desktop/Smart_erp/deployement
+docker compose up -d --build
+================================================================================

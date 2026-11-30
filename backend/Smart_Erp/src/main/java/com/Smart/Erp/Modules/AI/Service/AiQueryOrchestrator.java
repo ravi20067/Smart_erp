@@ -59,12 +59,30 @@ public class AiQueryOrchestrator {
                         "Too many AI requests. Please wait a moment and try again.");
             }
 
-            // 3. Prompt-injection & clarification checks
+            // 3. Prompt-injection, conversational greeting, & clarification checks
             if (intentDetectionService.isPromptInjectionAttempt(originalMessage)) {
                 auditService.record(context, originalMessage, language, intent, null,
                         tablesAccessed, false, "BLOCKED", 0L, 0, "PROMPT_INJECTION_BLOCKED");
                 return errorResponse(conversationId, language, intent, "ACCESS_DENIED",
                         "You are not authorized to perform that operation.");
+            }
+
+            if (intentDetectionService.isConversationalMessage(originalMessage)) {
+                String greetingReply = responseGenerationService.generateConversationalReply(
+                        originalMessage, language, context);
+                auditService.record(context, originalMessage, language, intent, null,
+                        tablesAccessed, true, "CONVERSATIONAL", 0L, 0, null);
+                return AiQueryResponse.builder()
+                        .success(true)
+                        .conversationId(conversationId)
+                        .language(language)
+                        .intent(intent)
+                        .message(greetingReply)
+                        .execution(AiQueryResponse.ExecutionDto.builder()
+                                .executed(false)
+                                .readOnly(true)
+                                .build())
+                        .build();
             }
 
             String clarification = intentDetectionService.checkClarificationNeeded(originalMessage);
@@ -96,26 +114,53 @@ public class AiQueryOrchestrator {
                     originalMessage, language, intent, context, authorizedTables);
             auditedSql = generated.getSql();
 
-            // 6. AST validation & table authorization
-            SqlValidationService.ValidationOutcome validation =
-                    sqlValidationService.validate(generated.getSql(), context);
-            tablesAccessed = validation.ast().referencedTables();
-
-            if (!validation.authorizationResult().isAuthorized()) {
-                auditService.record(context, originalMessage, language, intent, auditedSql,
-                        tablesAccessed, false, "DENIED", 0L, 0, validation.authorizationResult().getReason());
-                return errorResponse(conversationId, language, intent, "ACCESS_DENIED",
-                        "You are not authorized to access this information.");
+            // 6-8. Validate, scope, and execute (with one automatic self-correction retry if SQL is malformed/hallucinated)
+            SqlValidationService.ValidationOutcome validation;
+            QueryExecutionResult executionResult;
+            try {
+                validation = sqlValidationService.validate(generated.getSql(), context);
+                tablesAccessed = validation.ast().referencedTables();
+                if (!validation.authorizationResult().isAuthorized()) {
+                    auditService.record(context, originalMessage, language, intent, auditedSql,
+                            tablesAccessed, false, "DENIED", 0L, 0, validation.authorizationResult().getReason());
+                    return errorResponse(conversationId, language, intent, "ACCESS_DENIED",
+                            "You are not authorized to access this information.");
+                }
+                QueryScopeEnforcementService.ScopedSql scopedSql =
+                        scopeEnforcementService.enforceScope(validation.ast().plainSelect(), context);
+                auditedSql = scopedSql.sql();
+                executionResult = sqlExecutionService.executeReadOnly(
+                        scopedSql.sql(), scopedSql.parameters(), validation.authorizationResult());
+            } catch (AiQueryException firstEx) {
+                if ("ACCESS_DENIED".equals(firstEx.getErrorCode())
+                        || "SENSITIVE_COLUMN_REJECTED".equals(firstEx.getErrorCode())
+                        || "DANGEROUS_FUNCTION_REJECTED".equals(firstEx.getErrorCode())
+                        || "NON_SELECT_REJECTED".equals(firstEx.getErrorCode())
+                        || "OLLAMA_TIMEOUT_OR_UNAVAILABLE".equals(firstEx.getErrorCode())) {
+                    throw firstEx;
+                }
+                log.info("First SQL attempt failed ({}), retrying once with schema feedback", firstEx.getErrorCode());
+                String detailedReason = firstEx.getCause() != null && firstEx.getCause().getMessage() != null
+                        ? firstEx.getCause().getMessage()
+                        : firstEx.getMessage();
+                GeneratedSqlDto retried = sqlGenerationService.regenerateSqlWithFeedback(
+                        originalMessage, language, intent, context, authorizedTables,
+                        auditedSql, detailedReason);
+                auditedSql = retried.getSql();
+                validation = sqlValidationService.validate(retried.getSql(), context);
+                tablesAccessed = validation.ast().referencedTables();
+                if (!validation.authorizationResult().isAuthorized()) {
+                    auditService.record(context, originalMessage, language, intent, auditedSql,
+                            tablesAccessed, false, "DENIED", 0L, 0, validation.authorizationResult().getReason());
+                    return errorResponse(conversationId, language, intent, "ACCESS_DENIED",
+                            "You are not authorized to access this information.");
+                }
+                QueryScopeEnforcementService.ScopedSql scopedSql =
+                        scopeEnforcementService.enforceScope(validation.ast().plainSelect(), context);
+                auditedSql = scopedSql.sql();
+                executionResult = sqlExecutionService.executeReadOnly(
+                        scopedSql.sql(), scopedSql.parameters(), validation.authorizationResult());
             }
-
-            // 7. Server-controlled data scope enforcement
-            QueryScopeEnforcementService.ScopedSql scopedSql =
-                    scopeEnforcementService.enforceScope(validation.ast().plainSelect(), context);
-            auditedSql = scopedSql.sql();
-
-            // 8. Execute approved read-only SQL
-            QueryExecutionResult executionResult = sqlExecutionService.executeReadOnly(
-                    scopedSql.sql(), scopedSql.parameters(), validation.authorizationResult());
 
             // 9. Generate natural-language multilingual response
             String answer = responseGenerationService.generateResponse(

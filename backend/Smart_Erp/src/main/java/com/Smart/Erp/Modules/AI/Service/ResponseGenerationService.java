@@ -24,6 +24,50 @@ public class ResponseGenerationService {
     private final OllamaProperties ollamaProperties;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    public String generateConversationalReply(
+            String originalQuestion,
+            String language,
+            com.Smart.Erp.Modules.AI.DTO.UserQueryContext context
+    ) {
+        String roleName = context != null && context.getRole() != null ? context.getRole().name() : "USER";
+        String userName = context != null && context.getFullName() != null ? context.getFullName() : "there";
+
+        try {
+            String prompt = """
+                    You are the Smart ERP AI Assistant.
+                    The user greeted you or asked for help. Reply warmly and concisely in language: %s.
+                    User Name: %s
+                    User Role: %s
+                    Mention 2-3 example questions they can ask based on their role (e.g., attendance, subjects, timetable, exams, fees).
+                    Do NOT mention SQL, tables, or internal database details.
+
+                    User Message: %s
+
+                    Reply:
+                    """.formatted(language, userName, roleName, originalQuestion);
+
+            String aiText = ollamaClient.generate(
+                    ollamaProperties.getResponseModel(),
+                    prompt,
+                    false,
+                    0.3,
+                    256
+            );
+
+            if (aiText != null && !aiText.isBlank()) {
+                return aiText.trim();
+            }
+        } catch (Exception ex) {
+            log.debug("Conversational model unavailable, using deterministic greeting: {}", ex.getMessage());
+        }
+
+        return switch (language == null ? "en" : language) {
+            case "hi" -> "नमस्ते " + userName + "! मैं आपका Smart ERP AI सहायक हूँ। आप अपनी attendance, subjects, timetable, exams या assignments के बारे में पूछ सकते हैं।";
+            case "hinglish" -> "Hello " + userName + "! Main aapka Smart ERP AI assistant hoon. Aap apni attendance, subjects, timetable, exams ya assignments ke baare mein pooch sakte hain.";
+            default -> "Hello " + userName + "! I'm your Smart ERP AI assistant. You can ask me about your attendance, subjects, timetable, exams, or assignments.";
+        };
+    }
+
     public String generateResponse(
             String originalQuestion,
             String language,

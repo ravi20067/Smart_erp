@@ -46,6 +46,9 @@ public class QueryContextBuilder {
                 - Allowed tables: %s
                 - Always apply the Data Scope constraints in the WHERE clause.
                 - Avoid SELECT *. Select only relevant columns with clear aliases.
+                - Use ONLY MySQL 8.4 syntax (NEVER use PostgreSQL functions/syntax like date_trunc, to_timestamp, ILIKE, NULLS LAST, or NULLS FIRST).
+                - Use ONLY exact table names and column names from the CREATE TABLE definitions below.
+                - For timetable queries, use section_timetable_entries joined with section_timetable_versions (filter by section_id), base_timetable_periods, subjects, and rooms.
                 - Use NULLIF(..., 0) to prevent division by zero when computing percentages.
                 - Always include LIMIT %d (or smaller if requested).
                 - Today's date is %s.

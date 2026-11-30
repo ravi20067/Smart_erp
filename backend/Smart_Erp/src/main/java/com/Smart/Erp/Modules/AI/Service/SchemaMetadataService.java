@@ -47,8 +47,8 @@ public class SchemaMetadataService {
             Map.entry("result", List.of("exams", "exam_results", "subjects", "student_enrollment", "students")),
             Map.entry("performance", List.of("exams", "exam_results", "student_attendances", "subjects", "student_enrollment", "students")),
             Map.entry("report", List.of("exams", "exam_results", "student_attendances", "attendance_sessions", "subjects", "students", "student_enrollment")),
-            Map.entry("timetable", List.of("section_timetable_versions", "section_timetable_entries", "base_time_table_periods", "subjects", "rooms", "sections")),
-            Map.entry("schedule", List.of("section_timetable_versions", "section_timetable_entries", "base_time_table_periods", "subjects", "rooms")),
+            Map.entry("timetable", List.of("section_timetable_versions", "section_timetable_entries", "base_timetable_periods", "subjects", "rooms", "sections", "section_group")),
+            Map.entry("schedule", List.of("section_timetable_versions", "section_timetable_entries", "base_timetable_periods", "subjects", "rooms", "sections", "section_group")),
             Map.entry("fee", List.of("student_fee_accounts", "fee_payments", "fee_structures", "fee_components", "scholarships", "students", "student_enrollment")),
             Map.entry("payment", List.of("fee_payments", "student_fee_accounts", "students", "student_enrollment")),
             Map.entry("library", List.of("books", "book_issues", "students")),
@@ -111,6 +111,7 @@ public class SchemaMetadataService {
         }
 
         String lowerQuestion = question == null ? "" : question.toLowerCase(Locale.ROOT);
+        String normalizedQuestion = lowerQuestion.replace(' ', '_');
         Set<String> candidateNames = new LinkedHashSet<>();
 
         for (Map.Entry<String, List<String>> entry : DOMAIN_KEYWORDS.entrySet()) {
@@ -119,14 +120,17 @@ public class SchemaMetadataService {
             }
         }
 
-        // Always include core identity/lookup tables if allowed
-        candidateNames.addAll(List.of("users", "basic_details", "academic_years", "students", "teachers", "subjects", "courses", "sections", "sectionGroup"));
-
-        // Match any table name directly mentioned in the question
+        // Match any table name directly mentioned in the question (with spaces or underscores)
         for (String tableName : schema.getTables().keySet()) {
-            if (lowerQuestion.contains(tableName.toLowerCase(Locale.ROOT))) {
+            String lowerTable = tableName.toLowerCase(Locale.ROOT);
+            if (lowerQuestion.contains(lowerTable) || normalizedQuestion.contains(lowerTable)) {
                 candidateNames.add(tableName);
             }
+        }
+
+        // Only add minimal core tables if no domain keywords matched
+        if (candidateNames.isEmpty()) {
+            candidateNames.addAll(List.of("students", "teachers", "subjects", "courses", "sections", "academic_years"));
         }
 
         List<TableMetadata> selected = new ArrayList<>();
@@ -137,12 +141,12 @@ public class SchemaMetadataService {
             }
         }
 
-        // If very few matched, include remaining allowed tables up to a reasonable prompt budget
-        if (selected.size() < 5) {
+        // If very few matched, include remaining allowed tables up to a compact prompt budget
+        if (selected.size() < 4) {
             for (TableMetadata table : schema.getTables().values()) {
                 if (isTableAllowed(table.getTableName(), allowedTables) && !selected.contains(table)) {
                     selected.add(table);
-                    if (selected.size() >= 15) {
+                    if (selected.size() >= 10) {
                         break;
                     }
                 }
