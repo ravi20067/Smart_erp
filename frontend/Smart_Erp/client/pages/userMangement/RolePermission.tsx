@@ -156,8 +156,8 @@ const RESOURCE_METADATA: Array<{
             resourceType: "UNIVERSITY",
             name: "University",
             icon: Building2,
-            iconColor: "text-cyan-400",
-            iconBg: "bg-cyan-500/10 border-cyan-500/30",
+            iconColor: "text-[#A8C7FA]",
+            iconBg: "bg-[#004A77]/45 border-cyan-500/30",
             parentKey: null,
             defaultId: 0,
         },
@@ -263,7 +263,7 @@ const RESOURCE_METADATA: Array<{
         },
         {
             key: "ROOM", resourceType: "ROOM", name: "Room", icon: Building2,
-            iconColor: "text-cyan-400", iconBg: "bg-cyan-500/10 border-cyan-500/30",
+            iconColor: "text-[#A8C7FA]", iconBg: "bg-[#004A77]/45 border-cyan-500/30",
             parentKey: "SCHOOL", defaultId: 0,
         },
         {
@@ -429,8 +429,8 @@ function buildResourceTree(basePermissions: Permission[]): {
             name: meta?.name ?? String(permission.resourceType).replace(/_/g, " "),
             resourceType: permission.resourceType,
             icon: meta?.icon ?? Building2,
-            iconColor: meta?.iconColor ?? "text-cyan-400",
-            iconBg: meta?.iconBg ?? "bg-cyan-500/10 border-cyan-500/30",
+            iconColor: meta?.iconColor ?? "text-[#A8C7FA]",
+            iconBg: meta?.iconBg ?? "bg-[#004A77]/45 border-cyan-500/30",
             level: 0,
             parentId: null,
             childKeys: [],
@@ -546,7 +546,7 @@ function BasePermissionAnalysisDialog({ permissions, onClose }: { permissions: P
     }, [permissions]);
 
     const statCards = [
-        { label: "Permission definitions", value: report.rows.length, icon: KeyRound, tone: "text-cyan-300 border-cyan-400/20 bg-cyan-500/10" },
+        { label: "Permission definitions", value: report.rows.length, icon: KeyRound, tone: "text-[#A8C7FA] border-[#A8C7FA]/25 bg-[#004A77]/45" },
         { label: "Resource types found", value: report.types.length, icon: Network, tone: "text-violet-300 border-violet-400/20 bg-violet-500/10" },
         { label: "Actions found", value: report.actions.length, icon: ShieldCheck, tone: "text-emerald-300 border-emerald-400/20 bg-emerald-500/10" },
         { label: "Data warnings", value: report.missingIds + report.missingResourceIds + report.duplicateIds, icon: AlertTriangle, tone: "text-amber-300 border-amber-400/20 bg-amber-500/10" },
@@ -554,8 +554,8 @@ function BasePermissionAnalysisDialog({ permissions, onClose }: { permissions: P
 
     return createPortal(
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
-            <button type="button" aria-label="Close hierarchy analysis" onClick={onClose} className="absolute inset-0 bg-slate-950/85 backdrop-blur-sm" />
-            <section role="dialog" aria-modal="true" aria-labelledby="base-hierarchy-title" className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl">
+            <button type="button" aria-label="Close hierarchy analysis" onClick={onClose} className="absolute inset-0 bg-[#1B1C1E]/85 backdrop-blur-sm" />
+            <section role="dialog" aria-modal="true" aria-labelledby="base-hierarchy-title" className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl">
                 <header className="flex items-start justify-between gap-4 border-b border-white/10 bg-gradient-to-r from-slate-900 via-slate-900 to-violet-950/40 p-5 sm:p-6">
                     <div className="flex items-start gap-3">
                         <div className="rounded-xl border border-violet-400/20 bg-violet-500/10 p-3 text-violet-300"><Network size={22} /></div>
@@ -563,7 +563,7 @@ function BasePermissionAnalysisDialog({ permissions, onClose }: { permissions: P
                             <h2 id="base-hierarchy-title" className="text-xl font-bold text-white">Base Permission Hierarchy</h2>
                             <p className="mt-1 max-w-3xl text-sm leading-5 text-slate-400">Explore the real permission definitions returned by the backend. Each row distinguishes the permission record ID from the resource record ID.</p>
                             <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                                <span className="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-1 text-cyan-200">Permission ID = permissions table</span>
+                                <span className="rounded-full border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-1 text-[#C2E7FF]">Permission ID = permissions table</span>
                                 <span className="rounded-full border border-sky-400/20 bg-sky-500/10 px-2.5 py-1 text-sky-200">Resource ID = target record</span>
                             </div>
                         </div>
@@ -573,7 +573,7 @@ function BasePermissionAnalysisDialog({ permissions, onClose }: { permissions: P
                 <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-4 sm:p-5">
                     {statCards.map((item) => {
                         const Icon = item.icon;
-                        return <div key={item.label} className="rounded-xl border border-white/10 bg-slate-950/50 p-3.5">
+                        return <div key={item.label} className="rounded-xl border border-white/10 bg-[#282A2C]/80 p-3.5">
                             <div className="flex items-center justify-between gap-2"><p className="text-xs font-medium text-slate-400">{item.label}</p><span className={`rounded-lg border p-1.5 ${item.tone}`}><Icon size={15} /></span></div>
                             <p className="mt-2 text-2xl font-bold tracking-tight text-white">{item.value}</p>
                         </div>;
@@ -583,29 +583,29 @@ function BasePermissionAnalysisDialog({ permissions, onClose }: { permissions: P
                     <div className="mb-4 rounded-xl border border-amber-400/20 bg-amber-500/[0.06] p-4">
                         <div className="flex items-start gap-2"><AlertTriangle size={17} className="mt-0.5 shrink-0 text-amber-300" /><div><p className="text-sm font-semibold text-amber-100">Hierarchy and data-quality checks</p><p className="mt-1 text-xs leading-5 text-amber-100/75">The nested tree below shows the parent-child relationships present in the API response. Resource type relationships declared in the Java enum are expected structure, but are not a substitute for actual record IDs.</p></div></div>
                         <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
-                            <p className="rounded-lg bg-slate-950/40 p-2.5 text-slate-300">{report.missingResourceIds} permission definitions have no positive resource ID.</p>
-                            <p className="rounded-lg bg-slate-950/40 p-2.5 text-slate-300">{report.duplicateIds} permission IDs are duplicated in the response tree.</p>
-                            <p className="rounded-lg bg-slate-950/40 p-2.5 text-slate-300">{report.unknownTypes.length ? `Unknown resource types: ${report.unknownTypes.join(", ")}` : "All returned resource types match the backend enum."}</p>
-                            <p className="rounded-lg bg-slate-950/40 p-2.5 text-slate-300">{report.missingBackendTypes.length ? `Types not present in response: ${report.missingBackendTypes.join(", ")}` : "Every backend resource type appears in the response."}</p>
+                            <p className="rounded-lg bg-[#1B1C1E]/40 p-2.5 text-slate-300">{report.missingResourceIds} permission definitions have no positive resource ID.</p>
+                            <p className="rounded-lg bg-[#1B1C1E]/40 p-2.5 text-slate-300">{report.duplicateIds} permission IDs are duplicated in the response tree.</p>
+                            <p className="rounded-lg bg-[#1B1C1E]/40 p-2.5 text-slate-300">{report.unknownTypes.length ? `Unknown resource types: ${report.unknownTypes.join(", ")}` : "All returned resource types match the backend enum."}</p>
+                            <p className="rounded-lg bg-[#1B1C1E]/40 p-2.5 text-slate-300">{report.missingBackendTypes.length ? `Types not present in response: ${report.missingBackendTypes.join(", ")}` : "Every backend resource type appears in the response."}</p>
                         </div>
                     </div>
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-semibold text-white">Permission records</h3><p className="mt-1 text-xs text-slate-400">Parent labels follow the returned JSON tree, not a guessed database relationship.</p></div><span className="rounded-lg border border-white/10 bg-slate-950/60 px-2.5 py-1 text-xs text-slate-400">{report.rows.length} rows</span></div>
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-semibold text-white">Permission records</h3><p className="mt-1 text-xs text-slate-400">Parent labels follow the returned JSON tree, not a guessed database relationship.</p></div><span className="rounded-lg border border-white/10 bg-[#282A2C]/90 px-2.5 py-1 text-xs text-slate-400">{report.rows.length} rows</span></div>
                     <div className="overflow-x-auto rounded-xl border border-white/10">
                         <table className="w-full min-w-[920px] text-left text-sm">
-                            <thead className="sticky top-0 z-10 bg-slate-950 text-[11px] font-semibold uppercase tracking-wider text-slate-400"><tr><th className="px-4 py-3">Resource / hierarchy path</th><th className="px-4 py-3">Parent resource</th><th className="px-4 py-3">Resource ID</th><th className="px-4 py-3">Permission ID</th><th className="px-4 py-3">Action</th></tr></thead>
+                            <thead className="sticky top-0 z-10 bg-[#1B1C1E] text-[11px] font-semibold uppercase tracking-wider text-slate-400"><tr><th className="px-4 py-3">Resource / hierarchy path</th><th className="px-4 py-3">Parent resource</th><th className="px-4 py-3">Resource ID</th><th className="px-4 py-3">Permission ID</th><th className="px-4 py-3">Action</th></tr></thead>
                             <tbody className="divide-y divide-white/5">{report.rows.map((row, i) => <tr key={`${row.id}-${row.type}-${row.action}-${i}`} className="transition hover:bg-white/[0.03]">
                                 <td className="px-4 py-3"><div className="flex items-start gap-2" style={{ paddingLeft: `${Math.min(row.depth, 5) * 10}px` }}><span className="mt-0.5 text-slate-600">{row.depth ? "└─" : "●"}</span><div><p className="font-medium text-slate-100">{row.type.replace(/_/g, " ")}</p><p className="mt-0.5 max-w-[340px] truncate text-[11px] text-slate-500" title={row.path}>{row.path.replace(/_/g, " ")}</p></div></div></td>
                                 <td className="px-4 py-3 text-xs text-slate-300">{row.parentType ? <><span className="block">{row.parentType.replace(/_/g, " ")}</span><span className="mt-0.5 block text-slate-500">Resource ID: {row.parentResourceId ?? "Not provided"}</span></> : <span className="text-slate-500">Root / not provided</span>}</td>
                                 <td className="px-4 py-3"><span className="rounded-md border border-sky-400/15 bg-sky-500/[0.07] px-2 py-1 font-mono text-xs text-sky-200">{row.resourceId ?? "Not provided"}</span></td>
-                                <td className="px-4 py-3"><span className={`rounded-md border px-2 py-1 font-mono text-xs ${row.id > 0 ? "border-cyan-400/20 bg-cyan-500/10 text-cyan-200" : "border-rose-400/20 bg-rose-500/10 text-rose-200"}`}>{row.id > 0 ? row.id : "Invalid"}</span></td>
+                                <td className="px-4 py-3"><span className={`rounded-md border px-2 py-1 font-mono text-xs ${row.id > 0 ? "border-[#A8C7FA]/25 bg-[#004A77]/45 text-[#C2E7FF]" : "border-rose-400/20 bg-rose-500/10 text-rose-200"}`}>{row.id > 0 ? row.id : "Invalid"}</span></td>
                                 <td className="px-4 py-3"><span className="inline-flex rounded-md border border-violet-400/20 bg-violet-500/10 px-2 py-1 text-xs text-violet-200">{row.action.replace(/_/g, " ")}</span></td>
                             </tr>)}</tbody>
                         </table>
                         {report.rows.length === 0 && <div className="p-10 text-center"><Network className="mx-auto text-slate-600" size={28} /><p className="mt-3 font-medium text-slate-300">No base permissions returned</p><p className="mt-1 text-xs text-slate-500">Check the base-permissions API response and try refreshing.</p></div>}
                     </div>
-                    <div className="mt-4 rounded-xl border border-white/10 bg-slate-950/40 p-4"><p className="text-sm font-semibold text-slate-200">What the IDs mean</p><div className="mt-2 grid gap-3 text-xs leading-5 sm:grid-cols-3"><p className="text-slate-400"><strong className="text-cyan-200">Permission ID</strong><br />The database ID sent to the existing role-permission update endpoint.</p><p className="text-slate-400"><strong className="text-sky-200">Resource ID</strong><br />The specific University, School, Course, Student, or other target record this permission concerns.</p><p className="text-slate-400"><strong className="text-violet-200">Resource type</strong><br />The kind of record, such as SCHOOL or COURSE. It is not a record ID.</p></div></div>
+                    <div className="mt-4 rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4"><p className="text-sm font-semibold text-slate-200">What the IDs mean</p><div className="mt-2 grid gap-3 text-xs leading-5 sm:grid-cols-3"><p className="text-slate-400"><strong className="text-[#C2E7FF]">Permission ID</strong><br />The database ID sent to the existing role-permission update endpoint.</p><p className="text-slate-400"><strong className="text-sky-200">Resource ID</strong><br />The specific University, School, Course, Student, or other target record this permission concerns.</p><p className="text-slate-400"><strong className="text-violet-200">Resource type</strong><br />The kind of record, such as SCHOOL or COURSE. It is not a record ID.</p></div></div>
                 </div>
-                <footer className="flex justify-end border-t border-white/10 bg-slate-900/95 p-4"><button type="button" onClick={onClose} className="rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10">Close analysis</button></footer>
+                <footer className="flex justify-end border-t border-white/10 bg-[#282A2C]/95 p-4"><button type="button" onClick={onClose} className="rounded-xl border border-white/10 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10">Close analysis</button></footer>
             </section>
         </div>,
         document.body
@@ -811,7 +811,7 @@ function PermissionMatrixDialog({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => !busy && onClose()}
-                className="fixed inset-0 bg-slate-950/85 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1B1C1E]/85 backdrop-blur-md"
             />
 
             <motion.div
@@ -821,12 +821,12 @@ function PermissionMatrixDialog({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 15 }}
                 transition={{ duration: 0.2 }}
-                className="relative z-10 flex h-full sm:h-[92dvh] max-h-full sm:max-h-[92dvh] w-full sm:w-[96vw] max-w-[1440px] min-w-0 flex-col overflow-hidden rounded-none sm:rounded-2xl border-0 sm:border border-white/10 bg-slate-900 shadow-2xl"
+                className="relative z-10 flex h-full sm:h-[92dvh] max-h-full sm:max-h-[92dvh] w-full sm:w-[96vw] max-w-[1440px] min-w-0 flex-col overflow-hidden rounded-none sm:rounded-2xl border-0 sm:border border-white/10 bg-[#282A2C] shadow-2xl"
             >
                 {/* Header */}
-                <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/10 bg-slate-900/95 px-3 py-3 backdrop-blur-md sm:px-5 sm:py-4">
+                <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/10 bg-[#282A2C]/95 px-3 py-3 backdrop-blur-md sm:px-5 sm:py-4">
                     <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
-                        <div className="shrink-0 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 p-2 sm:p-2.5 text-cyan-400 border border-cyan-500/20">
+                        <div className="shrink-0 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 p-2 sm:p-2.5 text-[#A8C7FA] border border-cyan-500/20">
                             <KeyRound size={20} className="sm:w-[22px] sm:h-[22px]" />
                         </div>
                         <div className="min-w-0">
@@ -834,7 +834,7 @@ function PermissionMatrixDialog({
                                 <h2 className="break-words text-sm font-bold text-white sm:text-lg">
                                     Resource Hierarchy & Permission Matrix
                                 </h2>
-                                <span className="rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 text-xs font-semibold text-cyan-300">
+                                <span className="rounded-md border border-[#A8C7FA]/35 bg-[#004A77]/45 px-2 py-0.5 text-xs font-semibold text-[#A8C7FA]">
                                     {role.name}
                                 </span>
                             </div>
@@ -866,7 +866,7 @@ function PermissionMatrixDialog({
                 )}
 
                 {/* Interactive Matrix Toolbar */}
-                <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-white/5 bg-slate-950/40 px-3 py-2.5 sm:px-5">
+                <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-white/5 bg-[#1B1C1E]/40 px-3 py-2.5 sm:px-5">
                     {/* Search in hierarchy */}
                     <div className="relative flex-1 min-w-[180px] max-w-xs">
                         <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -875,7 +875,7 @@ function PermissionMatrixDialog({
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Filter resources..."
-                            className="w-full rounded-lg border border-white/10 bg-slate-900/90 pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none transition"
+                            className="w-full rounded-lg border border-white/10 bg-[#282A2C]/90 pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none transition"
                         />
                         {searchQuery && (
                             <button
@@ -890,7 +890,7 @@ function PermissionMatrixDialog({
 
                     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         {/* Expand / Collapse All */}
-                        <div className="inline-flex rounded-lg border border-white/10 bg-slate-900/80 p-0.5 text-xs">
+                        <div className="inline-flex rounded-lg border border-white/10 bg-[#282A2C]/90 p-0.5 text-xs">
                             <button
                                 type="button"
                                 onClick={handleExpandAll}
@@ -910,13 +910,13 @@ function PermissionMatrixDialog({
                         </div>
 
                         {/* View Switcher: Tree / Cards vs Full Table */}
-                        <div className="inline-flex rounded-lg border border-white/10 bg-slate-900/80 p-0.5 text-xs">
+                        <div className="inline-flex rounded-lg border border-white/10 bg-[#282A2C]/90 p-0.5 text-xs">
                             <button
                                 type="button"
                                 onClick={() => setViewMode("tree")}
                                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
                                     viewMode === "tree"
-                                        ? "bg-cyan-500/20 text-cyan-300 font-semibold"
+                                        ? "bg-cyan-500/20 text-[#A8C7FA] font-semibold"
                                         : "text-slate-400 hover:text-slate-200"
                                 }`}
                                 title="Responsive Card Tree View"
@@ -929,7 +929,7 @@ function PermissionMatrixDialog({
                                 onClick={() => setViewMode("table")}
                                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
                                     viewMode === "table"
-                                        ? "bg-cyan-500/20 text-cyan-300 font-semibold"
+                                        ? "bg-cyan-500/20 text-[#A8C7FA] font-semibold"
                                         : "text-slate-400 hover:text-slate-200"
                                 }`}
                                 title="Full Matrix Table View"
@@ -945,8 +945,8 @@ function PermissionMatrixDialog({
                             onClick={() => setShowLegend((prev) => !prev)}
                             className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition ${
                                 showLegend
-                                    ? "border-cyan-400/30 bg-cyan-500/10 text-cyan-300"
-                                    : "border-white/10 bg-slate-900/80 text-slate-400 hover:text-white"
+                                    ? "border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]"
+                                    : "border-white/10 bg-[#282A2C]/90 text-slate-400 hover:text-white"
                             }`}
                         >
                             <Info size={12} />
@@ -968,15 +968,15 @@ function PermissionMatrixDialog({
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden border-b border-white/5 bg-slate-950/50"
+                            className="overflow-hidden border-b border-white/5 bg-[#282A2C]/80"
                         >
                             <div className="grid gap-2 p-3 sm:grid-cols-3 sm:p-4 text-xs">
                                 <div className="flex items-start gap-2 rounded-lg border border-sky-400/15 bg-sky-500/[0.04] p-2.5">
                                     <span className="mt-0.5 rounded border border-sky-400/20 bg-sky-500/10 px-1.5 py-0.5 font-mono text-[10px] text-sky-200 shrink-0">Resource ID</span>
                                     <p className="text-[11px] leading-4 text-slate-400">The specific database record being protected (e.g. School, Department, or Course ID).</p>
                                 </div>
-                                <div className="flex items-start gap-2 rounded-lg border border-cyan-400/15 bg-cyan-500/[0.04] p-2.5">
-                                    <span className="mt-0.5 rounded border border-cyan-400/20 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200 shrink-0">Cascading</span>
+                                <div className="flex items-start gap-2 rounded-lg border border-[#A8C7FA]/20 bg-cyan-500/[0.04] p-2.5">
+                                    <span className="mt-0.5 rounded border border-[#A8C7FA]/25 bg-[#004A77]/45 px-1.5 py-0.5 font-mono text-[10px] text-[#C2E7FF] shrink-0">Cascading</span>
                                     <p className="text-[11px] leading-4 text-slate-400">Selecting a parent automatically enables child access in the UI; only top parents are sent to the backend.</p>
                                 </div>
                                 <div className="flex items-start gap-2 rounded-lg border border-violet-400/15 bg-violet-500/[0.04] p-2.5">
@@ -1022,7 +1022,7 @@ function PermissionMatrixDialog({
                                 return (
                                     <div
                                         key={node.key}
-                                        className="rounded-xl border border-white/10 bg-slate-950/50 p-3 sm:p-4 transition hover:border-white/20"
+                                        className="rounded-xl border border-white/10 bg-[#282A2C]/80 p-3 sm:p-4 transition hover:border-white/20"
                                         style={{
                                             marginLeft: `${Math.min(node.level, 4) * 8}px`,
                                         }}
@@ -1098,7 +1098,7 @@ function PermissionMatrixDialog({
                                                 className={`flex items-center justify-between gap-2 rounded-lg border p-2 text-xs font-semibold transition ${
                                                     allowedState[`${node.key}_READ`]
                                                         ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300 shadow-sm shadow-emerald-500/10"
-                                                        : "border-white/10 bg-slate-900/70 text-slate-400 hover:border-white/20"
+                                                        : "border-white/10 bg-[#282A2C]/85 text-slate-400 hover:border-white/20"
                                                 } disabled:opacity-30 disabled:cursor-not-allowed`}
                                             >
                                                 <span className="flex items-center gap-1.5 truncate">
@@ -1109,7 +1109,7 @@ function PermissionMatrixDialog({
                                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${
                                                         allowedState[`${node.key}_READ`]
                                                             ? "border-emerald-400 bg-emerald-500 text-slate-950"
-                                                            : "border-slate-700 bg-slate-950"
+                                                            : "border-slate-700 bg-[#1B1C1E]"
                                                     }`}
                                                 >
                                                     {allowedState[`${node.key}_READ`] && <Check size={11} strokeWidth={3} />}
@@ -1125,7 +1125,7 @@ function PermissionMatrixDialog({
                                                 className={`flex items-center justify-between gap-2 rounded-lg border p-2 text-xs font-semibold transition ${
                                                     allowedState[`${node.key}_UPDATE`]
                                                         ? "border-sky-400/40 bg-sky-500/15 text-sky-300 shadow-sm shadow-sky-500/10"
-                                                        : "border-white/10 bg-slate-900/70 text-slate-400 hover:border-white/20"
+                                                        : "border-white/10 bg-[#282A2C]/85 text-slate-400 hover:border-white/20"
                                                 } disabled:opacity-30 disabled:cursor-not-allowed`}
                                             >
                                                 <span className="flex items-center gap-1.5 truncate">
@@ -1136,7 +1136,7 @@ function PermissionMatrixDialog({
                                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${
                                                         allowedState[`${node.key}_UPDATE`]
                                                             ? "border-sky-400 bg-sky-500 text-slate-950"
-                                                            : "border-slate-700 bg-slate-950"
+                                                            : "border-slate-700 bg-[#1B1C1E]"
                                                     }`}
                                                 >
                                                     {allowedState[`${node.key}_UPDATE`] && <Check size={11} strokeWidth={3} />}
@@ -1152,7 +1152,7 @@ function PermissionMatrixDialog({
                                                 className={`flex items-center justify-between gap-2 rounded-lg border p-2 text-xs font-semibold transition ${
                                                     allowedState[`${node.key}_DELETE`]
                                                         ? "border-rose-400/40 bg-rose-500/15 text-rose-300 shadow-sm shadow-rose-500/10"
-                                                        : "border-white/10 bg-slate-900/70 text-slate-400 hover:border-white/20"
+                                                        : "border-white/10 bg-[#282A2C]/85 text-slate-400 hover:border-white/20"
                                                 } disabled:opacity-30 disabled:cursor-not-allowed`}
                                             >
                                                 <span className="flex items-center gap-1.5 truncate">
@@ -1163,7 +1163,7 @@ function PermissionMatrixDialog({
                                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${
                                                         allowedState[`${node.key}_DELETE`]
                                                             ? "border-rose-400 bg-rose-500 text-slate-950"
-                                                            : "border-slate-700 bg-slate-950"
+                                                            : "border-slate-700 bg-[#1B1C1E]"
                                                     }`}
                                                 >
                                                     {allowedState[`${node.key}_DELETE`] && <Check size={11} strokeWidth={3} />}
@@ -1179,7 +1179,7 @@ function PermissionMatrixDialog({
                                                 className={`flex items-center justify-between gap-2 rounded-lg border p-2 text-xs font-semibold transition ${
                                                     allowedState[`${node.key}_CREATE_CHILD`]
                                                         ? "border-purple-400/40 bg-purple-500/15 text-purple-300 shadow-sm shadow-purple-500/10"
-                                                        : "border-white/10 bg-slate-900/70 text-slate-400 hover:border-white/20"
+                                                        : "border-white/10 bg-[#282A2C]/85 text-slate-400 hover:border-white/20"
                                                 } disabled:opacity-30 disabled:cursor-not-allowed`}
                                             >
                                                 <span className="flex items-center gap-1.5 truncate">
@@ -1190,7 +1190,7 @@ function PermissionMatrixDialog({
                                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${
                                                         allowedState[`${node.key}_CREATE_CHILD`]
                                                             ? "border-purple-400 bg-purple-500 text-slate-950"
-                                                            : "border-slate-700 bg-slate-950"
+                                                            : "border-slate-700 bg-[#1B1C1E]"
                                                     }`}
                                                 >
                                                     {allowedState[`${node.key}_CREATE_CHILD`] && <Check size={11} strokeWidth={3} />}
@@ -1215,7 +1215,7 @@ function PermissionMatrixDialog({
                                                     new Map(assignments.filter((a) => a.assignedBy).map((a) => [a.assignedBy!.id, a.assignedBy!])).values()
                                                 ).map((person) => (
                                                     <span key={person.id} className="inline-flex items-center gap-1 text-slate-300 text-[10px]">
-                                                        <Users size={11} className="text-cyan-400" />
+                                                        <Users size={11} className="text-[#A8C7FA]" />
                                                         <span>Assigned by {person.name}</span>
                                                     </span>
                                                 ))}
@@ -1227,12 +1227,12 @@ function PermissionMatrixDialog({
                         </div>
                     ) : (
                         /* FULL MATRIX TABLE VIEW (WITH STICKY HEADER & STICKY COLUMN) */
-                        <div className="w-full min-w-[880px] rounded-2xl border border-white/10 bg-slate-950/60 shadow-xl overflow-x-auto">
+                        <div className="w-full min-w-[880px] rounded-2xl border border-white/10 bg-[#282A2C]/90 shadow-xl overflow-x-auto">
                             <table className="w-full min-w-[880px] table-fixed border-collapse text-left text-sm text-slate-300">
                                 {/* Table Header */}
-                                <thead className="sticky top-0 z-20 border-b border-white/10 bg-slate-950 text-xs font-semibold uppercase tracking-wider text-slate-400 shadow-sm backdrop-blur-md">
+                                <thead className="sticky top-0 z-20 border-b border-white/10 bg-[#1B1C1E] text-xs font-semibold uppercase tracking-wider text-slate-400 shadow-sm backdrop-blur-md">
                                     <tr>
-                                        <th scope="col" className="sticky left-0 z-30 w-[35%] bg-slate-950 px-4 py-3.5 shadow-[2px_0_6px_rgba(0,0,0,0.4)]">
+                                        <th scope="col" className="sticky left-0 z-30 w-[35%] bg-[#1B1C1E] px-4 py-3.5 shadow-[2px_0_6px_rgba(0,0,0,0.4)]">
                                             <span className="block">Resource hierarchy</span>
                                             <span className="mt-0.5 block text-[10px] font-normal normal-case tracking-normal text-slate-500">Name, type and parent</span>
                                         </th>
@@ -1284,7 +1284,7 @@ function PermissionMatrixDialog({
                                                 className="group transition-colors hover:bg-white/[0.02]"
                                             >
                                                 {/* Resource (Hierarchy) Column - Sticky Left */}
-                                                <td className="sticky left-0 z-10 bg-slate-950/95 px-4 py-3 shadow-[2px_0_6px_rgba(0,0,0,0.4)] backdrop-blur-md">
+                                                <td className="sticky left-0 z-10 bg-[#1E1F20]/95 px-4 py-3 shadow-[2px_0_6px_rgba(0,0,0,0.4)] backdrop-blur-md">
                                                     <div
                                                         className="flex items-center gap-2"
                                                         style={{ paddingLeft: `${Math.min(node.level, 4) * 12}px` }}
@@ -1363,7 +1363,7 @@ function PermissionMatrixDialog({
                                                         className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-30 ${
                                                             allowedState[`${node.key}_READ`]
                                                                 ? "border-emerald-400 bg-emerald-500 text-slate-950 shadow-sm"
-                                                                : "border-slate-700 bg-slate-900 hover:border-slate-500"
+                                                                : "border-slate-700 bg-[#282A2C] hover:border-slate-500"
                                                         }`}
                                                     >
                                                         {allowedState[`${node.key}_READ`] && (
@@ -1384,7 +1384,7 @@ function PermissionMatrixDialog({
                                                         className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-30 ${
                                                             allowedState[`${node.key}_UPDATE`]
                                                                 ? "border-sky-400 bg-sky-500 text-slate-950 shadow-sm"
-                                                                : "border-slate-700 bg-slate-900 hover:border-slate-500"
+                                                                : "border-slate-700 bg-[#282A2C] hover:border-slate-500"
                                                         }`}
                                                     >
                                                         {allowedState[`${node.key}_UPDATE`] && (
@@ -1405,7 +1405,7 @@ function PermissionMatrixDialog({
                                                         className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-30 ${
                                                             allowedState[`${node.key}_DELETE`]
                                                                 ? "border-rose-400 bg-rose-500 text-slate-950 shadow-sm"
-                                                                : "border-slate-700 bg-slate-900 hover:border-slate-500"
+                                                                : "border-slate-700 bg-[#282A2C] hover:border-slate-500"
                                                         }`}
                                                     >
                                                         {allowedState[`${node.key}_DELETE`] && (
@@ -1426,7 +1426,7 @@ function PermissionMatrixDialog({
                                                         className={`inline-flex h-6 w-6 items-center justify-center rounded-md border transition disabled:cursor-not-allowed disabled:opacity-30 ${
                                                             allowedState[`${node.key}_CREATE_CHILD`]
                                                                 ? "border-purple-400 bg-purple-500 text-slate-950 shadow-sm"
-                                                                : "border-slate-700 bg-slate-900 hover:border-slate-500"
+                                                                : "border-slate-700 bg-[#282A2C] hover:border-slate-500"
                                                         }`}
                                                     >
                                                         {allowedState[`${node.key}_CREATE_CHILD`] && (
@@ -1461,7 +1461,7 @@ function PermissionMatrixDialog({
                                                                 )}
                                                                 {Array.from(new Map(assignments.filter((a) => a.assignedBy).map((a) => [a.assignedBy!.id, a.assignedBy!])).values()).map((person) => (
                                                                     <span key={person.id} className="flex min-w-0 items-center gap-1 text-[10px] text-slate-300">
-                                                                        <Users size={10} className="shrink-0 text-cyan-400" />
+                                                                        <Users size={10} className="shrink-0 text-[#A8C7FA]" />
                                                                         <span className="truncate">{person.name}</span>
                                                                     </span>
                                                                 ))}
@@ -1479,9 +1479,9 @@ function PermissionMatrixDialog({
                 </div>
 
                 {/* Responsive Footer Bar */}
-                <div className="flex shrink-0 flex-col gap-2.5 border-t border-white/10 bg-slate-900/95 px-3 py-3 backdrop-blur-md sm:px-5 sm:py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex shrink-0 flex-col gap-2.5 border-t border-white/10 bg-[#282A2C]/95 px-3 py-3 backdrop-blur-md sm:px-5 sm:py-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <p className="min-w-0 text-[11px] leading-4 text-slate-400 sm:text-xs">
-                        Showing <strong className="text-white">{filteredNodes.length}</strong> resources • <strong className="text-cyan-300">{activeCount}</strong> action permissions enabled
+                        Showing <strong className="text-white">{filteredNodes.length}</strong> resources • <strong className="text-[#A8C7FA]">{activeCount}</strong> action permissions enabled
                     </p>
                     <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
                         <button
@@ -1655,7 +1655,7 @@ function RoleDialog({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => !busy && onClose()}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
 
             <motion.div
@@ -1665,15 +1665,15 @@ function RoleDialog({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 15 }}
                 transition={{ duration: 0.2 }}
-                className="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/10 bg-slate-900 shadow-2xl"
+                className="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl"
             >
                 {/* Header */}
-                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-slate-900/90 px-4 py-3 sm:px-6 sm:py-4 backdrop-blur-md">
+                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#282A2C]/90 px-4 py-3 sm:px-6 sm:py-4 backdrop-blur-md">
                     <div className="flex items-center gap-2.5 sm:gap-3">
                         <div
                             className={`rounded-xl p-2 sm:p-2.5 ${isDelete
                                 ? "bg-rose-500/10 text-rose-400"
-                                : "bg-cyan-500/10 text-cyan-400"
+                                : "bg-[#004A77]/45 text-[#A8C7FA]"
                                 }`}
                         >
                             {isDelete ? <ShieldAlert size={20} /> : <ShieldCheck size={20} />}
@@ -1765,7 +1765,7 @@ function RoleDialog({
                                 </div>
                                 <div className="rounded-xl border border-white/5 bg-slate-800/40 p-4">
                                     <p className="text-xs text-slate-400">Category / Enum</p>
-                                    <p className="mt-1 text-sm font-medium text-cyan-300">
+                                    <p className="mt-1 text-sm font-medium text-[#A8C7FA]">
                                         {role.userRole?.name || role.userRole?.enumValue || "Not specified"}
                                     </p>
                                 </div>
@@ -1785,7 +1785,7 @@ function RoleDialog({
                                 </div>
                                 <div className="rounded-xl border border-white/5 bg-slate-800/40 p-4">
                                     <p className="text-xs text-slate-400">Granted Permissions</p>
-                                    <p className="mt-1 text-base font-bold text-cyan-400 flex items-center gap-1.5">
+                                    <p className="mt-1 text-base font-bold text-[#A8C7FA] flex items-center gap-1.5">
                                         <KeyRound size={16} />
                                         {role.permissions?.length || 0}
                                     </p>
@@ -1794,7 +1794,7 @@ function RoleDialog({
 
                             <div className="rounded-xl border border-white/5 bg-slate-800/40 p-4">
                                 <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-slate-200">Your available actions on this role</p><span className="text-[10px] text-slate-500">From role.permissionActions</span></div>
-                                <div className="mt-2 flex flex-wrap gap-1.5">{(role.permissionActions ?? []).length ? role.permissionActions.map((action) => <span key={action} className="rounded-md border border-cyan-400/20 bg-cyan-500/10 px-2 py-1 text-[10px] font-semibold text-cyan-200">{action.replace(/_/g, " ")}</span>) : <span className="text-xs text-amber-300">No actions were granted or returned by the backend.</span>}</div>
+                                <div className="mt-2 flex flex-wrap gap-1.5">{(role.permissionActions ?? []).length ? role.permissionActions.map((action) => <span key={action} className="rounded-md border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-1 text-[10px] font-semibold text-[#C2E7FF]">{action.replace(/_/g, " ")}</span>) : <span className="text-xs text-amber-300">No actions were granted or returned by the backend.</span>}</div>
                             </div>
 
                             <div className="rounded-xl border border-white/5 bg-slate-800/40 p-4">
@@ -1815,7 +1815,7 @@ function RoleDialog({
                                             onClose();
                                             onOpenPermissions(role);
                                         }}
-                                        className="text-xs text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1 transition"
+                                        className="text-xs text-[#A8C7FA] hover:text-[#A8C7FA] font-semibold flex items-center gap-1 transition"
                                     >
                                         <Pencil size={12} />
                                         Manage Hierarchy Matrix
@@ -1827,7 +1827,7 @@ function RoleDialog({
                             </div>
 
                             {/* EXACT Audit Trail & Governance Showcase Matching University.tsx */}
-                            <div className="rounded-xl border border-white/5 bg-slate-900/60 p-3 space-y-2.5">
+                            <div className="rounded-xl border border-white/5 bg-[#282A2C]/80 p-3 space-y-2.5">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                         <ShieldCheck size={13} className="text-emerald-400" />
@@ -1880,7 +1880,7 @@ function RoleDialog({
 
                                     {/* Modified By Card (Cyan) */}
                                     <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                        <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                        <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                             <span className="flex items-center gap-1">
                                                 <RotateCcw size={11} /> Last Modified By
                                             </span>
@@ -1891,7 +1891,7 @@ function RoleDialog({
                                             )}
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                 {getInitials(
                                                     role.updatedBy?.name ||
                                                         role.createdBy?.name ||
@@ -1954,11 +1954,11 @@ function RoleDialog({
                                             disabled={busy}
                                             className="w-full appearance-none rounded-xl border border-white/10 bg-slate-800/80 px-4 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
                                         >
-                                            <option value="" disabled className="bg-slate-900 text-slate-400">
+                                            <option value="" disabled className="bg-[#282A2C] text-slate-400">
                                                 Select University...
                                             </option>
                                             {universities.map((u) => (
-                                                <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                                <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                                     {u.name} {u.code ? `(${u.code})` : ""}
                                                 </option>
                                             ))}
@@ -1968,7 +1968,7 @@ function RoleDialog({
                                     </div>
                                 ) : (
                                     <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-white/5 bg-slate-800/40 px-4 py-2.5 text-sm text-slate-300">
-                                        <Building2 size={16} className="text-cyan-400" />
+                                        <Building2 size={16} className="text-[#A8C7FA]" />
                                         <span>{role?.university?.name || "University"}</span>
                                     </div>
                                 )}
@@ -1987,11 +1987,11 @@ function RoleDialog({
                                         disabled={busy || enumsLoading}
                                         className="w-full appearance-none rounded-xl border border-white/10 bg-slate-800/80 px-4 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none disabled:opacity-50"
                                     >
-                                        <option value="" disabled className="bg-slate-900 text-slate-400">
+                                        <option value="" disabled className="bg-[#282A2C] text-slate-400">
                                             {enumsLoading ? "Loading role tiers..." : "Select Role Category..."}
                                         </option>
                                         {activeEnums.map((e) => (
-                                            <option key={e.enumValue} value={e.enumValue} className="bg-slate-900 text-white">
+                                            <option key={e.enumValue} value={e.enumValue} className="bg-[#282A2C] text-white">
                                                 {e.name} ({e.enumValue})
                                             </option>
                                         ))}
@@ -2392,7 +2392,7 @@ export default function RolePermission() {
     };
 
     const tones: Record<string, string> = {
-        cyan: "border-cyan-400/20 from-cyan-500/10 to-blue-500/5 text-cyan-300",
+        cyan: "border-[#A8C7FA]/25 from-cyan-500/10 to-[#8AB4F8]/5 text-[#A8C7FA]",
         green: "border-emerald-400/20 from-emerald-500/10 to-teal-500/5 text-emerald-300",
         amber: "border-amber-400/20 from-amber-500/10 to-orange-500/5 text-amber-300",
         blue: "border-blue-400/20 from-blue-500/10 to-indigo-500/5 text-sky-300",
@@ -2413,12 +2413,12 @@ export default function RolePermission() {
                     <ChevronRight size={15} />
                     <span>User Management</span>
                     <ChevronRight size={15} />
-                    <span className="text-cyan-300">Roles & Permissions</span>
+                    <span className="text-[#A8C7FA]">Roles & Permissions</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Identity & Access Governance
                         </p>
                         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -2434,11 +2434,11 @@ export default function RolePermission() {
                             type="button"
                             onClick={() => void loadData(true)}
                             disabled={loading || refreshing}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-4 py-3 text-sm font-medium text-slate-300 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
                         >
                             <RefreshCw
                                 size={16}
-                                className={loading || refreshing ? "animate-spin text-cyan-400" : ""}
+                                className={loading || refreshing ? "animate-spin text-[#A8C7FA]" : ""}
                             />
                             <span className="hidden sm:inline">
                                 {refreshing ? "Refreshing..." : "Refresh"}
@@ -2535,7 +2535,7 @@ export default function RolePermission() {
                                         )}
                                     </p>
                                 </div>
-                                <div className="rounded-xl border border-white/10 bg-slate-950/30 p-2.5 sm:p-3">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/30 p-2.5 sm:p-3">
                                     <Icon size={20} className="sm:w-[22px] sm:h-[22px]" />
                                 </div>
                             </div>
@@ -2553,7 +2553,7 @@ export default function RolePermission() {
             </section>
 
             {/* Main Content Card (Filters + Table) */}
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl">
                 {/* Filter Toolbar */}
                 <div className="grid gap-3 sm:gap-4 border-b border-white/10 p-3 sm:p-5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.5fr_repeat(4,1fr)_auto]">
                     {/* Search */}
@@ -2567,7 +2567,7 @@ export default function RolePermission() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search role name, category, university..."
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/40 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full rounded-xl border border-white/10 bg-[#1B1C1E]/40 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none"
                         />
                     </div>
 
@@ -2577,13 +2577,13 @@ export default function RolePermission() {
                             aria-label="Filter by university"
                             value={universityFilter}
                             onChange={(e) => setUniversityFilter(e.target.value)}
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/40 px-3.5 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#1B1C1E]/40 px-3.5 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
                         >
-                            <option value="ALL" className="bg-slate-900 text-white">
+                            <option value="ALL" className="bg-[#282A2C] text-white">
                                 All Universities
                             </option>
                             {universities.map((u) => (
-                                <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                     {u.name}
                                 </option>
                             ))}
@@ -2597,15 +2597,15 @@ export default function RolePermission() {
                             aria-label="Filter by status"
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/40 px-3.5 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#1B1C1E]/40 px-3.5 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
                         >
-                            <option value="ALL" className="bg-slate-900 text-white">
+                            <option value="ALL" className="bg-[#282A2C] text-white">
                                 All Statuses
                             </option>
-                            <option value="ACTIVE" className="bg-slate-900 text-white">
+                            <option value="ACTIVE" className="bg-[#282A2C] text-white">
                                 Active Only
                             </option>
-                            <option value="INACTIVE" className="bg-slate-900 text-white">
+                            <option value="INACTIVE" className="bg-[#282A2C] text-white">
                                 Inactive Only
                             </option>
                         </select>
@@ -2618,13 +2618,13 @@ export default function RolePermission() {
                             aria-label="Filter by category"
                             value={categoryFilter}
                             onChange={(e) => setCategoryFilter(e.target.value)}
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/40 px-3.5 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#1B1C1E]/40 px-3.5 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
                         >
-                            <option value="ALL" className="bg-slate-900 text-white">
+                            <option value="ALL" className="bg-[#282A2C] text-white">
                                 All Categories
                             </option>
                             {availableCategories.map((c) => (
-                                <option key={c.enumValue} value={c.enumValue} className="bg-slate-900 text-white">
+                                <option key={c.enumValue} value={c.enumValue} className="bg-[#282A2C] text-white">
                                     {c.name}
                                 </option>
                             ))}
@@ -2638,21 +2638,21 @@ export default function RolePermission() {
                             aria-label="Sort roles"
                             value={sort}
                             onChange={(e) => setSort(e.target.value as SortOption)}
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/40 px-3.5 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#1B1C1E]/40 px-3.5 py-2.5 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
                         >
-                            <option value="NEWEST" className="bg-slate-900 text-white">
+                            <option value="NEWEST" className="bg-[#282A2C] text-white">
                                 Newest First
                             </option>
-                            <option value="NAME_ASC" className="bg-slate-900 text-white">
+                            <option value="NAME_ASC" className="bg-[#282A2C] text-white">
                                 Name (A-Z)
                             </option>
-                            <option value="NAME_DESC" className="bg-slate-900 text-white">
+                            <option value="NAME_DESC" className="bg-[#282A2C] text-white">
                                 Name (Z-A)
                             </option>
-                            <option value="USERS_DESC" className="bg-slate-900 text-white">
+                            <option value="USERS_DESC" className="bg-[#282A2C] text-white">
                                 Most Users
                             </option>
-                            <option value="PERMS_DESC" className="bg-slate-900 text-white">
+                            <option value="PERMS_DESC" className="bg-[#282A2C] text-white">
                                 Most Permissions
                             </option>
                         </select>
@@ -2676,7 +2676,7 @@ export default function RolePermission() {
                 {/* Desktop Table View */}
                 <div className="hidden sm:block overflow-x-auto custom-scrollbar">
                     <table className="w-full text-left text-sm text-slate-300 min-w-[950px]">
-                        <thead className="border-b border-white/10 bg-slate-950/40 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <thead className="border-b border-white/10 bg-[#1B1C1E]/40 text-xs font-semibold uppercase tracking-wider text-slate-400">
                             <tr>
                                 <th scope="col" className="px-6 py-4">Role Title & Scope</th>
                                 <th scope="col" className="px-6 py-4">Category / Tier</th>
@@ -2755,7 +2755,7 @@ export default function RolePermission() {
                                             {/* Name & Description */}
                                             <td className="px-6 py-4">
                                                 <div className="flex items-start gap-3">
-                                                    <div className="rounded-xl border border-white/10 bg-slate-800/80 p-2 text-cyan-400 shrink-0 mt-0.5">
+                                                    <div className="rounded-xl border border-white/10 bg-slate-800/80 p-2 text-[#A8C7FA] shrink-0 mt-0.5">
                                                         <Shield size={16} />
                                                     </div>
                                                     <div className="min-w-0">
@@ -2801,13 +2801,13 @@ export default function RolePermission() {
                                                     onClick={() =>
                                                         setDialog({ mode: "PERMISSIONS", role })
                                                     }
-                                                    className="group inline-flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/5 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-500/15 transition"
+                                                    className="group inline-flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/5 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA] hover:border-[#A8C7FA]/40 hover:bg-cyan-500/15 transition"
                                                 >
-                                                    <KeyRound size={13} className="text-cyan-400" />
+                                                    <KeyRound size={13} className="text-[#A8C7FA]" />
                                                     <span>Hierarchy Matrix</span>
                                                     <ChevronRight
                                                         size={13}
-                                                        className="text-cyan-400/50 group-hover:translate-x-0.5 transition"
+                                                        className="text-[#A8C7FA]/50 group-hover:translate-x-0.5 transition"
                                                     />
                                                 </button>
                                             </td>
@@ -2815,7 +2815,7 @@ export default function RolePermission() {
                                             {/* Governance / Creator Pill with Tooltip */}
                                             <td className="px-6 py-4">
                                                 <div
-                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-950/50 px-2.5 py-1 text-xs text-slate-300"
+                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#282A2C]/80 px-2.5 py-1 text-xs text-slate-300"
                                                     title={`Created by: ${formatAuditActor(
                                                         role.createdBy
                                                     )} on ${formatDate(role.createdAt)} | Modified by: ${formatAuditActor(
@@ -2855,7 +2855,7 @@ export default function RolePermission() {
                                                         }
                                                         disabled={!canEdit}
                                                         aria-label="Edit role"
-                                                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10 disabled:opacity-40"
+                                                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45 disabled:opacity-40"
                                                         title={canEdit ? "Edit Role" : "No update permission"}
                                                     >
                                                         <Pencil size={15} />
@@ -2903,7 +2903,7 @@ export default function RolePermission() {
                                 <div className="flex items-start justify-between gap-3">
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-2">
-                                            <div className="rounded-lg border border-white/10 bg-slate-800/80 p-1.5 text-cyan-400 shrink-0">
+                                            <div className="rounded-lg border border-white/10 bg-slate-800/80 p-1.5 text-[#A8C7FA] shrink-0">
                                                 <Shield size={14} />
                                             </div>
                                             <p className="font-semibold text-white text-sm break-words">{role.name}</p>
@@ -2949,9 +2949,9 @@ export default function RolePermission() {
                                         onClick={() =>
                                             setDialog({ mode: "PERMISSIONS", role })
                                         }
-                                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition w-full sm:w-auto"
+                                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-500/30 bg-[#004A77]/45 px-3.5 py-2 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20 transition w-full sm:w-auto"
                                     >
-                                        <KeyRound size={13} className="text-cyan-400" />
+                                        <KeyRound size={13} className="text-[#A8C7FA]" />
                                         <span>Manage Hierarchy Matrix</span>
                                     </button>
 
@@ -2991,7 +2991,7 @@ export default function RolePermission() {
                 </div>
 
                 {/* Pagination Footer */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 bg-slate-950/40 p-4">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 bg-[#1B1C1E]/40 p-4">
                     <p className="text-xs text-slate-400 text-center sm:text-left">
                         Showing{" "}
                         <strong className="text-white">

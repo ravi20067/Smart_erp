@@ -68,18 +68,18 @@ export default function CommonHeader({
     };
 
     return (
-        <header className="relative h-16 w-full border-b border-white/[0.08] bg-[#081223]/80 shadow-[0_4px_30px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
+        <header className="relative h-16 w-full border-b border-white/[0.08] bg-[#1B1C1E]/95 backdrop-blur-xl">
             <div className="flex h-full items-center justify-between">
-                {/* Brand Section: On desktop, exactly matches sidebar width (w-72 = 288px) and has border-r to perfectly align with sidebar right border */}
-                <div className="flex h-full items-center gap-3 px-4 sm:px-5 lg:w-72 lg:shrink-0 lg:border-r lg:border-white/[0.08]">
+                {/* Brand Section */}
+                <div className="flex h-full items-center gap-3 px-4 sm:px-5 lg:w-72 lg:shrink-0">
                     {/* Mobile menu trigger */}
                     <button
                         type="button"
                         onClick={() => setSidebarOpen?.(!sidebarOpen)}
                         aria-label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/[0.08] hover:text-cyan-200 active:scale-95 lg:hidden"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#C4C7C5] transition hover:bg-[#282A2C] hover:text-[#E3E3E3] active:scale-95 lg:hidden"
                     >
-                        {sidebarOpen ? <X size={19} /> : <Menu size={19} />}
+                        {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
                     </button>
 
                     {/* Logo & Brand */}
@@ -87,21 +87,20 @@ export default function CommonHeader({
                         to={dashboardRoot}
                         className="flex items-center gap-3 min-w-0 group"
                     >
-                        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/20 via-blue-500/15 to-violet-500/20 text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.2)] transition group-hover:scale-105">
-                            <GraduationCap size={20} className="text-cyan-300" />
-                            <span className="absolute inset-x-1 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#004A77] text-[#C2E7FF] transition group-hover:scale-105">
+                            <GraduationCap size={19} />
                         </div>
 
                         <div className="min-w-0">
-                            <div className="flex items-center gap-1.5">
-                                <span className="truncate text-sm font-bold tracking-tight text-white">
-                                    Smart <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">ERP</span>
+                            <div className="flex items-center gap-2">
+                                <span className="truncate text-base font-semibold tracking-tight text-[#E3E3E3]">
+                                    Smart <span className="text-[#A8C7FA]">ERP</span>
                                 </span>
-                                <span className="hidden sm:inline-block rounded-full border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.2 text-[9px] font-semibold text-cyan-300">
+                                <span className="hidden sm:inline-block rounded-full bg-[#282A2C] px-2 py-0.5 text-[10px] font-medium text-[#C4C7C5]">
                                     v2.4
                                 </span>
                             </div>
-                            <p className="truncate text-[9px] font-medium tracking-[0.16em] text-slate-500">
+                            <p className="truncate text-[10px] font-medium tracking-[0.12em] text-[#8E918F]">
                                 INTELLIGENT CAMPUS
                             </p>
                         </div>
@@ -112,25 +111,25 @@ export default function CommonHeader({
                 <div className="flex h-full flex-1 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 min-w-0">
                     {/* Breadcrumbs / Page Title */}
                     <div className="min-w-0 hidden md:block">
-                        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400">
+                        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#8E918F]">
                             <Link
                                 to={dashboardRoot}
-                                className="inline-flex items-center gap-1 text-slate-400 transition hover:text-cyan-300"
+                                className="inline-flex items-center gap-1 text-[#C4C7C5] transition hover:text-[#A8C7FA]"
                             >
-                                <Compass size={13} className="text-cyan-400" />
-                                <span>Admin</span>
+                                <Compass size={13} className="text-[#A8C7FA]" />
+                                <span>Workspace</span>
                             </Link>
-                            <span className="text-slate-600">/</span>
-                            <span className="truncate font-medium text-slate-200">{pageTitle}</span>
+                            <span className="text-[#444746]">/</span>
+                            <span className="truncate font-medium text-[#E3E3E3]">{pageTitle}</span>
                         </nav>
-                        <h1 className="truncate text-sm font-bold tracking-tight text-white sm:text-base">
+                        <h1 className="truncate text-sm font-semibold tracking-tight text-[#E3E3E3] sm:text-base">
                             {pageTitle}
                         </h1>
                     </div>
 
-                    {/* Mobile Title (shown only on small screens) */}
+                    {/* Mobile Title */}
                     <div className="min-w-0 md:hidden">
-                        <h1 className="truncate text-sm font-bold text-white">
+                        <h1 className="truncate text-sm font-semibold text-[#E3E3E3]">
                             {pageTitle}
                         </h1>
                     </div>
@@ -147,13 +146,13 @@ export default function CommonHeader({
                                 }}
                                 aria-label="Notifications"
                                 aria-expanded={notificationsOpen}
-                                className={`relative flex h-9 w-9 items-center justify-center rounded-xl border transition duration-200 ${notificationsOpen
-                                    ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.18)]"
-                                    : "border-white/[0.08] bg-white/[0.03] text-slate-400 hover:border-cyan-400/30 hover:bg-cyan-400/[0.06] hover:text-cyan-200"
+                                className={`relative flex h-10 w-10 items-center justify-center rounded-full transition duration-200 ${notificationsOpen
+                                    ? "bg-[#004A77] text-[#C2E7FF]"
+                                    : "bg-[#282A2C] text-[#C4C7C5] hover:bg-[#303134] hover:text-[#E3E3E3]"
                                     }`}
                             >
-                                <Bell size={17} />
-                                <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] ring-2 ring-[#081223]" />
+                                <Bell size={18} />
+                                <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#A8C7FA] ring-2 ring-[#1B1C1E]" />
                             </button>
 
                             <AnimatePresence>
@@ -163,24 +162,24 @@ export default function CommonHeader({
                                         animate={{ opacity: 1, y: 0, scale: 1 }}
                                         exit={{ opacity: 0, y: 8, scale: 0.96 }}
                                         transition={{ duration: 0.16 }}
-                                        className="absolute right-0 top-11 z-[80] w-[min(320px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-white/10 bg-[#0c182d]/95 p-0 shadow-2xl shadow-black/50 backdrop-blur-2xl"
+                                        className="absolute right-0 top-12 z-[80] w-[min(320px,calc(100vw-24px))] overflow-hidden rounded-3xl border border-white/[0.1] bg-[#282A2C] p-0 shadow-2xl shadow-black/50"
                                     >
-                                        <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3 bg-white/[0.02]">
+                                        <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
                                             <div className="flex items-center gap-2">
-                                                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-300">
+                                                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#004A77] text-[#C2E7FF]">
                                                     <Bell size={13} />
                                                 </span>
-                                                <p className="text-xs font-semibold text-white">Notifications</p>
+                                                <p className="text-xs font-semibold text-[#E3E3E3]">Notifications</p>
                                             </div>
-                                            <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.2 text-[9px] font-semibold text-cyan-300">
+                                            <span className="rounded-full bg-[#004A77] px-2.5 py-0.5 text-[10px] font-medium text-[#C2E7FF]">
                                                 Active
                                             </span>
                                         </div>
 
                                         <div className="p-3.5 space-y-2">
-                                            <div className="rounded-xl border border-cyan-400/15 bg-cyan-400/[0.04] p-3">
-                                                <p className="text-xs font-semibold text-cyan-200">Campus Cloud Online</p>
-                                                <p className="mt-1 text-[11px] leading-4 text-slate-400">
+                                            <div className="rounded-2xl bg-[#1E1F20] p-3">
+                                                <p className="text-xs font-semibold text-[#A8C7FA]">Campus Cloud Online</p>
+                                                <p className="mt-1 text-[11px] leading-4 text-[#C4C7C5]">
                                                     All institutional databases and services are running in sync.
                                                 </p>
                                             </div>
@@ -200,27 +199,27 @@ export default function CommonHeader({
                                 }}
                                 aria-label="Account menu"
                                 aria-expanded={profileOpen}
-                                className={`flex h-9 items-center gap-2 rounded-xl border p-1 transition sm:gap-2.5 sm:pr-2.5 ${profileOpen
-                                    ? "border-cyan-400/40 bg-cyan-400/10 shadow-[0_0_15px_rgba(6,182,212,0.18)]"
-                                    : "border-white/[0.08] bg-white/[0.03] hover:border-cyan-400/30 hover:bg-white/[0.06]"
+                                className={`flex h-10 items-center gap-2 rounded-full border p-1 transition sm:gap-2.5 sm:pr-3 ${profileOpen
+                                    ? "border-[#A8C7FA]/50 bg-[#004A77]/40"
+                                    : "border-white/[0.1] bg-[#282A2C] hover:bg-[#303134]"
                                     }`}
                             >
-                                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 font-bold text-xs shadow-md">
-                                    A
+                                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#A8C7FA] text-[#062E6F] font-semibold text-xs">
+                                    {(user?.firstName?.[0] || "A").toUpperCase()}
                                 </span>
 
                                 <div className="hidden text-left sm:block">
-                                    <p className="truncate text-xs font-semibold text-white leading-tight">
+                                    <p className="truncate text-xs font-medium text-[#E3E3E3] leading-tight">
                                         {user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "System Admin"}
                                     </p>
-                                    <p className="text-[9px] font-medium tracking-wide text-cyan-300/80">
+                                    <p className="text-[10px] font-medium text-[#A8C7FA]">
                                         {role ? role.replace("ROLE_", "") : "ADMIN"}
                                     </p>
                                 </div>
 
                                 <ChevronDown
-                                    size={13}
-                                    className={`text-slate-400 transition-transform duration-200 sm:block ${profileOpen ? "rotate-180 text-cyan-300" : ""
+                                    size={14}
+                                    className={`text-[#C4C7C5] transition-transform duration-200 ${profileOpen ? "rotate-180 text-[#A8C7FA]" : ""
                                         }`}
                                 />
                             </button>
@@ -232,36 +231,40 @@ export default function CommonHeader({
                                         animate={{ opacity: 1, y: 0, scale: 1 }}
                                         exit={{ opacity: 0, y: 8, scale: 0.96 }}
                                         transition={{ duration: 0.16 }}
-                                        className="absolute right-0 top-11 z-[80] w-56 overflow-hidden rounded-2xl border border-white/10 bg-[#0c182d]/95 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-2xl"
+                                        className="absolute right-0 top-12 z-[80] w-60 overflow-hidden rounded-3xl border border-white/[0.1] bg-[#282A2C] p-2 shadow-2xl shadow-black/50"
                                     >
-                                        <div className="mb-1 border-b border-white/[0.08] px-3 py-2.5 bg-white/[0.02] rounded-xl">
-                                            <p className="text-xs font-semibold text-white">Administrator</p>
-                                            <p className="text-[10px] text-slate-400">admin@smarterp.edu</p>
+                                        <div className="mb-1.5 px-3 py-2.5 bg-[#1E1F20] rounded-2xl">
+                                            <p className="text-xs font-semibold text-[#E3E3E3]">
+                                                {user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Administrator"}
+                                            </p>
+                                            <p className="text-[11px] text-[#C4C7C5] truncate">
+                                                {user?.email || "admin@smarterp.edu"}
+                                            </p>
                                         </div>
 
                                         <Link
                                             to={`${dashboardRoot}/settings`}
                                             onClick={() => setProfileOpen(false)}
-                                            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+                                            className="flex items-center gap-2.5 rounded-full px-3 py-2 text-xs font-medium text-[#E3E3E3] transition hover:bg-[#303134]"
                                         >
-                                            <Settings size={15} className="text-cyan-300" />
+                                            <Settings size={15} className="text-[#A8C7FA]" />
                                             Settings
                                         </Link>
 
                                         <Link
                                             to={`${dashboardRoot}/roles-permissions`}
                                             onClick={() => setProfileOpen(false)}
-                                            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+                                            className="flex items-center gap-2.5 rounded-full px-3 py-2 text-xs font-medium text-[#E3E3E3] transition hover:bg-[#303134]"
                                         >
-                                            <Shield size={15} className="text-violet-300" />
+                                            <Shield size={15} className="text-[#C4EED0]" />
                                             Roles & Permissions
                                         </Link>
 
-                                        <div className="border-t border-white/[0.08] mt-1 pt-1">
+                                        <div className="border-t border-white/[0.08] mt-1.5 pt-1.5">
                                             <button
                                                 type="button"
                                                 onClick={handleLogout}
-                                                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-rose-300 transition hover:bg-rose-500/10 hover:text-rose-200"
+                                                className="flex w-full items-center gap-2.5 rounded-full px-3 py-2 text-left text-xs font-medium text-[#F2B8B5] transition hover:bg-[#8C1D18]/30"
                                             >
                                                 <LogOut size={15} />
                                                 Sign out

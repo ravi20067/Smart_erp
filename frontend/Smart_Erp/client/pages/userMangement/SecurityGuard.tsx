@@ -142,7 +142,7 @@ function StatCard({
     tone?: "cyan" | "emerald" | "violet" | "amber";
 }) {
     const tones = {
-        cyan: "border-cyan-400/20 bg-cyan-500/10 text-cyan-300",
+        cyan: "border-[#A8C7FA]/25 bg-[#004A77]/45 text-[#A8C7FA]",
         emerald: "border-emerald-400/20 bg-emerald-500/10 text-emerald-300",
         violet: "border-violet-400/20 bg-violet-500/10 text-violet-300",
         amber: "border-amber-400/20 bg-amber-500/10 text-amber-300",
@@ -215,7 +215,7 @@ function ModalShell({
     }, [onClose, busy]);
 
     const tones = {
-        cyan: "border-cyan-400/30 bg-cyan-500/15 text-cyan-300",
+        cyan: "border-[#A8C7FA]/35 bg-cyan-500/15 text-[#A8C7FA]",
         emerald: "border-emerald-400/30 bg-emerald-500/15 text-emerald-300",
         amber: "border-amber-400/30 bg-amber-500/15 text-amber-300",
         rose: "border-rose-400/30 bg-rose-500/15 text-rose-300",
@@ -235,19 +235,19 @@ function ModalShell({
                 onClick={() => {
                     if (!busy) onClose();
                 }}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
             <motion.section
                 initial={{ opacity: 0, scale: 0.96, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 12 }}
                 transition={{ duration: 0.18 }}
-                className={`relative z-10 my-auto flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/70 ${
+                className={`relative z-10 my-auto flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl shadow-black/70 ${
                     wide ? "max-w-4xl" : "max-w-xl"
                 }`}
             >
                 {/* Header */}
-                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-900/95 px-5 py-4 backdrop-blur-md">
+                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#282A2C]/95 px-5 py-4 backdrop-blur-md">
                     <div className="flex items-center gap-3 min-w-0">
                         <div
                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${tones[iconTone]}`}
@@ -315,7 +315,7 @@ function ProfileFields({
                             onChange((p) => ({ ...p, firstName: e.target.value }))
                         }
                         placeholder="e.g. Rajesh"
-                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                     />
                     <FieldError error={errors.firstName} />
                 </div>
@@ -333,7 +333,7 @@ function ProfileFields({
                             onChange((p) => ({ ...p, lastName: e.target.value }))
                         }
                         placeholder="e.g. Sharma"
-                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                     />
                     <FieldError error={errors.lastName} />
                 </div>
@@ -353,7 +353,7 @@ function ProfileFields({
                         onChange={(e) =>
                             onChange((p) => ({ ...p, dob: e.target.value }))
                         }
-                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                     />
                     <FieldError error={errors.dob} />
                 </div>
@@ -371,7 +371,7 @@ function ProfileFields({
                             onChange((p) => ({ ...p, phone: e.target.value }))
                         }
                         placeholder="+91 98765 43210"
-                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                     />
                     <FieldError error={errors.phone} />
                 </div>
@@ -389,7 +389,7 @@ function ProfileFields({
                             onChange((p) => ({ ...p, email: e.target.value }))
                         }
                         placeholder="guard@institution.edu"
-                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                     />
                 </div>
 
@@ -403,7 +403,7 @@ function ProfileFields({
                             onChange((p) => ({ ...p, address: e.target.value }))
                         }
                         placeholder="Street, City, State, PIN"
-                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                     />
                 </div>
             </div>
@@ -422,7 +422,7 @@ function ProfileFields({
                                     onChange((p) => ({ ...p, fatherName: e.target.value }))
                                 }
                                 placeholder="Father's full name"
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                             />
                         </div>
 
@@ -436,7 +436,7 @@ function ProfileFields({
                                     onChange((p) => ({ ...p, motherName: e.target.value }))
                                 }
                                 placeholder="Mother's full name"
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                             />
                         </div>
                     </div>
@@ -452,7 +452,7 @@ function ProfileFields({
                                 onChange((p) => ({ ...p, guardianMobileNumber: e.target.value }))
                             }
                             placeholder="Optional alternate contact"
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                         />
                     </div>
                 </>
@@ -485,7 +485,7 @@ function ShiftBadge({ shift }: { shift?: string }) {
         );
     }
     return (
-        <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/30 bg-cyan-500/15 px-2 py-0.5 text-[11px] font-semibold text-cyan-300">
+        <span className="inline-flex items-center gap-1 rounded-full border border-[#A8C7FA]/35 bg-cyan-500/15 px-2 py-0.5 text-[11px] font-semibold text-[#A8C7FA]">
             <Clock size={11} /> Day Shift
         </span>
     );
@@ -541,7 +541,7 @@ function GuardAvatar({
             <div
                 className={`flex shrink-0 items-center justify-center border border-white/10 bg-slate-800 text-slate-400 ${sizeClasses[size]}`}
             >
-                <LoaderCircle size={14} className="animate-spin text-cyan-400" />
+                <LoaderCircle size={14} className="animate-spin text-[#A8C7FA]" />
             </div>
         );
     }
@@ -558,7 +558,7 @@ function GuardAvatar({
 
     return (
         <div
-            className={`flex shrink-0 items-center justify-center border border-cyan-400/20 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 font-bold text-cyan-200 shadow-sm ${sizeClasses[size]}`}
+            className={`flex shrink-0 items-center justify-center border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/20 to-[#8AB4F8]/20 font-bold text-[#C2E7FF] shadow-sm ${sizeClasses[size]}`}
         >
             {getInitials(fullName)}
         </div>
@@ -948,13 +948,13 @@ export default function SecurityGuardPage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]">
                             <Shield size={20} />
                         </div>
                         <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                             Security Guard Personnel
                         </h1>
-                        <span className="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-semibold text-cyan-300">
+                        <span className="rounded-full border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-0.5 text-xs font-semibold text-[#A8C7FA]">
                             {guards.length} Guards
                         </span>
                     </div>
@@ -1029,7 +1029,7 @@ export default function SecurityGuardPage() {
                             <button
                                 type="button"
                                 onClick={resetFilters}
-                                className="inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 transition"
+                                className="inline-flex items-center gap-1.5 text-xs text-[#A8C7FA] hover:text-[#A8C7FA] transition"
                             >
                                 <RotateCcw size={12} />
                                 <span>Reset All Filters</span>
@@ -1048,7 +1048,7 @@ export default function SecurityGuardPage() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search by name, badge, gate, phone..."
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-2.5 pl-9 pr-8 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 py-2.5 pl-9 pr-8 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
                             />
                             {search && (
                                 <button
@@ -1066,13 +1066,13 @@ export default function SecurityGuardPage() {
                             <select
                                 value={shiftFilter}
                                 onChange={(e) => setShiftFilter(e.target.value as ShiftFilter)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Shifts</option>
-                                <option value="DAY" className="bg-slate-900 text-white">Day Shift</option>
-                                <option value="NIGHT" className="bg-slate-900 text-white">Night Shift</option>
-                                <option value="EVENING" className="bg-slate-900 text-white">Evening Shift</option>
-                                <option value="ROTATIONAL" className="bg-slate-900 text-white">Rotational</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Shifts</option>
+                                <option value="DAY" className="bg-[#282A2C] text-white">Day Shift</option>
+                                <option value="NIGHT" className="bg-[#282A2C] text-white">Night Shift</option>
+                                <option value="EVENING" className="bg-[#282A2C] text-white">Evening Shift</option>
+                                <option value="ROTATIONAL" className="bg-[#282A2C] text-white">Rotational</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1082,11 +1082,11 @@ export default function SecurityGuardPage() {
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Statuses</option>
-                                <option value="ACTIVE" className="bg-slate-900 text-white">Active Only</option>
-                                <option value="INACTIVE" className="bg-slate-900 text-white">Inactive Only</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Statuses</option>
+                                <option value="ACTIVE" className="bg-[#282A2C] text-white">Active Only</option>
+                                <option value="INACTIVE" className="bg-[#282A2C] text-white">Inactive Only</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1096,12 +1096,12 @@ export default function SecurityGuardPage() {
                             <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as SortMode)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="NEWEST" className="bg-slate-900 text-white">Newest First</option>
-                                <option value="NAME_ASC" className="bg-slate-900 text-white">Name (A-Z)</option>
-                                <option value="NAME_DESC" className="bg-slate-900 text-white">Name (Z-A)</option>
-                                <option value="BADGE_ASC" className="bg-slate-900 text-white">Badge #</option>
+                                <option value="NEWEST" className="bg-[#282A2C] text-white">Newest First</option>
+                                <option value="NAME_ASC" className="bg-[#282A2C] text-white">Name (A-Z)</option>
+                                <option value="NAME_DESC" className="bg-[#282A2C] text-white">Name (Z-A)</option>
+                                <option value="BADGE_ASC" className="bg-[#282A2C] text-white">Badge #</option>
                             </select>
                             <ArrowDownUp
                                 size={13}
@@ -1132,7 +1132,7 @@ export default function SecurityGuardPage() {
                                 <tr>
                                     <td colSpan={6} className="px-6 py-20 text-center">
                                         <div className="inline-flex flex-col items-center justify-center gap-3">
-                                            <LoaderCircle size={32} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={32} className="animate-spin text-[#A8C7FA]" />
                                             <p className="font-semibold text-slate-200">
                                                 Loading security personnel...
                                             </p>
@@ -1154,7 +1154,7 @@ export default function SecurityGuardPage() {
                                         <button
                                             type="button"
                                             onClick={() => void loadData()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-sm font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={15} />
                                             Try Again
@@ -1169,7 +1169,7 @@ export default function SecurityGuardPage() {
                                             key={guard.id}
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="group transition-colors hover:bg-cyan-400/[0.03]"
+                                            className="group transition-colors hover:bg-[#A8C7FA]/[0.03]"
                                         >
                                             {/* Index */}
                                             <td className="px-5 py-4 text-slate-500 text-xs text-center font-mono">
@@ -1185,7 +1185,7 @@ export default function SecurityGuardPage() {
                                                             {fullName}
                                                         </p>
                                                         <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-                                                            <span className="font-mono text-[11px] text-cyan-400 font-bold">
+                                                            <span className="font-mono text-[11px] text-[#A8C7FA] font-bold">
                                                                 {guard.badgeNumber}
                                                             </span>
                                                             <span className="text-slate-600">·</span>
@@ -1229,7 +1229,7 @@ export default function SecurityGuardPage() {
                                             {/* Institution */}
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-1.5">
-                                                    <Building2 size={13} className="text-cyan-400 shrink-0" />
+                                                    <Building2 size={13} className="text-[#A8C7FA] shrink-0" />
                                                     <span className="font-medium text-slate-200 truncate max-w-[160px]">
                                                         {guard.university?.name || "Global University System"}
                                                     </span>
@@ -1240,7 +1240,7 @@ export default function SecurityGuardPage() {
                                             <td className="px-4 py-4">
                                                 <div className="space-y-1">
                                                     <div className="flex items-center gap-1 text-slate-300 text-xs font-semibold">
-                                                        <DoorOpen size={12} className="text-cyan-400" />
+                                                        <DoorOpen size={12} className="text-[#A8C7FA]" />
                                                         <span className="truncate max-w-[130px]">{guard.assignedGate}</span>
                                                     </div>
                                                     <ShiftBadge shift={guard.shift} />
@@ -1268,7 +1268,7 @@ export default function SecurityGuardPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => openViewModal(guard)}
-                                                        className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition hover:bg-cyan-500/15 hover:text-cyan-300 hover:border-cyan-400/30"
+                                                        className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition hover:bg-cyan-500/15 hover:text-[#A8C7FA] hover:border-[#A8C7FA]/35"
                                                         title="View Details & Governance"
                                                     >
                                                         <Eye size={14} />
@@ -1365,7 +1365,7 @@ export default function SecurityGuardPage() {
                 <div className="sm:hidden space-y-3">
                     {loading ? (
                         <div className="flex items-center justify-center p-12 text-slate-400 gap-2">
-                            <LoaderCircle size={20} className="animate-spin text-cyan-400" />
+                            <LoaderCircle size={20} className="animate-spin text-[#A8C7FA]" />
                             <span>Loading guards...</span>
                         </div>
                     ) : paginatedGuards.length > 0 ? (
@@ -1374,14 +1374,14 @@ export default function SecurityGuardPage() {
                             return (
                                 <div
                                     key={guard.id}
-                                    className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3"
+                                    className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3"
                                 >
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="flex items-center gap-2.5">
                                             <GuardAvatar guard={guard} size="md" />
                                             <div>
                                                 <p className="font-bold text-white text-sm">{fullName}</p>
-                                                <p className="text-xs font-mono text-cyan-400">{guard.badgeNumber}</p>
+                                                <p className="text-xs font-mono text-[#A8C7FA]">{guard.badgeNumber}</p>
                                             </div>
                                         </div>
                                         <ShiftBadge shift={guard.shift} />
@@ -1389,7 +1389,7 @@ export default function SecurityGuardPage() {
 
                                     <div className="text-xs text-slate-400 space-y-1">
                                         <p className="flex items-center gap-1.5">
-                                            <DoorOpen size={13} className="text-cyan-400 shrink-0" />
+                                            <DoorOpen size={13} className="text-[#A8C7FA] shrink-0" />
                                             <span>Gate: {guard.assignedGate}</span>
                                         </p>
                                         <p className="flex items-center gap-1.5">
@@ -1410,7 +1410,7 @@ export default function SecurityGuardPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => openViewModal(guard)}
-                                                className="rounded-lg bg-cyan-500/15 border border-cyan-400/30 p-1.5 text-cyan-300"
+                                                className="rounded-lg bg-cyan-500/15 border border-[#A8C7FA]/35 p-1.5 text-[#A8C7FA]"
                                             >
                                                 <Eye size={14} />
                                             </button>
@@ -1513,7 +1513,7 @@ export default function SecurityGuardPage() {
                     >
                         <form onSubmit={handleCreateSubmit} className="space-y-4">
                             {/* Card 1: Photo Upload */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4">
                                 <PassportPhotoUpload
                                     file={uploadedFile}
                                     onPhotoChange={(file) => setUploadedFile(file)}
@@ -1527,9 +1527,9 @@ export default function SecurityGuardPage() {
                             </div>
 
                             {/* Card 2: Affiliated Institution */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-2">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-2">
                                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                                    <Building2 size={14} className="text-cyan-400" />
+                                    <Building2 size={14} className="text-[#A8C7FA]" />
                                     Affiliated Institution <span className="text-rose-400">*</span>
                                 </p>
                                 <div className="relative">
@@ -1542,13 +1542,13 @@ export default function SecurityGuardPage() {
                                                 e.target.value ? Number(e.target.value) : ""
                                             )
                                         }
-                                        className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                        className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                     >
-                                        <option value="" className="bg-slate-900 text-white">
+                                        <option value="" className="bg-[#282A2C] text-white">
                                             Select University / Campus...
                                         </option>
                                         {universities.map((u) => (
-                                            <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                            <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                                 {u.name} {u.code ? `(${u.code})` : ""}
                                             </option>
                                         ))}
@@ -1559,9 +1559,9 @@ export default function SecurityGuardPage() {
                             </div>
 
                             {/* Card 3: Deployment Post & Shift */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3">
                                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                                    <DoorOpen size={14} className="text-cyan-400" />
+                                    <DoorOpen size={14} className="text-[#A8C7FA]" />
                                     Deployment Post &amp; Duty Shift
                                 </p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -1579,7 +1579,7 @@ export default function SecurityGuardPage() {
                                                 })
                                             }
                                             placeholder="e.g. Main Gate A, North Entry"
-                                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
                                         />
                                         <FieldError error={formErrors.assignedGate} />
                                     </div>
@@ -1596,12 +1596,12 @@ export default function SecurityGuardPage() {
                                                         shift: e.target.value,
                                                     })
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60"
                                             >
-                                                <option value="DAY" className="bg-slate-900 text-white">Day Shift (08:00 - 16:00)</option>
-                                                <option value="EVENING" className="bg-slate-900 text-white">Evening Shift (16:00 - 00:00)</option>
-                                                <option value="NIGHT" className="bg-slate-900 text-white">Night Shift (00:00 - 08:00)</option>
-                                                <option value="ROTATIONAL" className="bg-slate-900 text-white">Rotational Shift</option>
+                                                <option value="DAY" className="bg-[#282A2C] text-white">Day Shift (08:00 - 16:00)</option>
+                                                <option value="EVENING" className="bg-[#282A2C] text-white">Evening Shift (16:00 - 00:00)</option>
+                                                <option value="NIGHT" className="bg-[#282A2C] text-white">Night Shift (00:00 - 08:00)</option>
+                                                <option value="ROTATIONAL" className="bg-[#282A2C] text-white">Rotational Shift</option>
                                             </select>
                                             <SelectChevron />
                                         </div>
@@ -1619,7 +1619,7 @@ export default function SecurityGuardPage() {
                                                 })
                                             }
                                             placeholder="Auto-generated if empty"
-                                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
                                         />
                                     </div>
                                     <div className="space-y-1">
@@ -1635,7 +1635,7 @@ export default function SecurityGuardPage() {
                                                     joiningDate: e.target.value,
                                                 })
                                             }
-                                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60"
+                                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60"
                                         />
                                     </div>
                                 </div>
@@ -1652,15 +1652,15 @@ export default function SecurityGuardPage() {
                                             })
                                         }
                                         placeholder="Emergency contact number for security post"
-                                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
                                     />
                                 </div>
                             </div>
 
                             {/* Card 4: Personal & Contact Details */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3">
                                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                                    <CircleUserRound size={14} className="text-cyan-400" />
+                                    <CircleUserRound size={14} className="text-[#A8C7FA]" />
                                     Personal &amp; Contact Details
                                 </p>
                                 <ProfileFields
@@ -1677,7 +1677,7 @@ export default function SecurityGuardPage() {
                             </div>
 
                             {/* Sticky Footer */}
-                            <div className="sticky bottom-0 z-20 flex items-center justify-end gap-2.5 border-t border-white/10 bg-slate-900/95 py-3 backdrop-blur-md">
+                            <div className="sticky bottom-0 z-20 flex items-center justify-end gap-2.5 border-t border-white/10 bg-[#282A2C]/95 py-3 backdrop-blur-md">
                                 <button
                                     type="button"
                                     onClick={() => setDialog(null)}
@@ -1720,7 +1720,7 @@ export default function SecurityGuardPage() {
                     >
                         <form onSubmit={handleProfileSubmit} className="space-y-4">
                             {/* Photo Upload */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4">
                                 <PassportPhotoUpload
                                     file={uploadedFile}
                                     initialPhotoUrl={dialog.guard.basicDetailRequest.photo?.downloadUri}
@@ -1732,9 +1732,9 @@ export default function SecurityGuardPage() {
                             </div>
 
                             {/* Profile Details */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3">
                                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                                    <CircleUserRound size={14} className="text-cyan-400" />
+                                    <CircleUserRound size={14} className="text-[#A8C7FA]" />
                                     Personal &amp; Contact Details
                                 </p>
                                 <ProfileFields
@@ -1746,7 +1746,7 @@ export default function SecurityGuardPage() {
                             </div>
 
                             {/* Sticky Footer */}
-                            <div className="sticky bottom-0 z-20 flex items-center justify-end gap-2.5 border-t border-white/10 bg-slate-900/95 py-3 backdrop-blur-md">
+                            <div className="sticky bottom-0 z-20 flex items-center justify-end gap-2.5 border-t border-white/10 bg-[#282A2C]/95 py-3 backdrop-blur-md">
                                 <button
                                     type="button"
                                     onClick={() => setDialog(null)}
@@ -1783,7 +1783,7 @@ export default function SecurityGuardPage() {
                         busy={busy}
                     >
                         <form onSubmit={handleDetailsSubmit} className="space-y-4">
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3 text-xs">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3 text-xs">
                                 <div className="space-y-1">
                                     <label className="font-semibold text-slate-300">Badge / ID Number</label>
                                     <input
@@ -1792,7 +1792,7 @@ export default function SecurityGuardPage() {
                                             setDetailsForm({ ...detailsForm, badgeNumber: e.target.value })
                                         }
                                         placeholder="e.g. SG-101"
-                                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
                                     />
                                 </div>
 
@@ -1807,7 +1807,7 @@ export default function SecurityGuardPage() {
                                             setDetailsForm({ ...detailsForm, assignedGate: e.target.value })
                                         }
                                         placeholder="e.g. Main Gate A, Library Gate"
-                                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
                                     />
                                     <FieldError error={formErrors.assignedGate} />
                                 </div>
@@ -1822,12 +1822,12 @@ export default function SecurityGuardPage() {
                                             onChange={(e) =>
                                                 setDetailsForm({ ...detailsForm, shift: e.target.value })
                                             }
-                                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60"
+                                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60"
                                         >
-                                            <option value="DAY" className="bg-slate-900 text-white">Day Shift (08:00 - 16:00)</option>
-                                            <option value="EVENING" className="bg-slate-900 text-white">Evening Shift (16:00 - 00:00)</option>
-                                            <option value="NIGHT" className="bg-slate-900 text-white">Night Shift (00:00 - 08:00)</option>
-                                            <option value="ROTATIONAL" className="bg-slate-900 text-white">Rotational Shift</option>
+                                            <option value="DAY" className="bg-[#282A2C] text-white">Day Shift (08:00 - 16:00)</option>
+                                            <option value="EVENING" className="bg-[#282A2C] text-white">Evening Shift (16:00 - 00:00)</option>
+                                            <option value="NIGHT" className="bg-[#282A2C] text-white">Night Shift (00:00 - 08:00)</option>
+                                            <option value="ROTATIONAL" className="bg-[#282A2C] text-white">Rotational Shift</option>
                                         </select>
                                         <SelectChevron />
                                     </div>
@@ -1846,13 +1846,13 @@ export default function SecurityGuardPage() {
                                             })
                                         }
                                         placeholder="Emergency phone number"
-                                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
                                     />
                                 </div>
                             </div>
 
                             {/* Sticky Footer */}
-                            <div className="sticky bottom-0 z-20 flex items-center justify-end gap-2.5 border-t border-white/10 bg-slate-900/95 py-3 backdrop-blur-md">
+                            <div className="sticky bottom-0 z-20 flex items-center justify-end gap-2.5 border-t border-white/10 bg-[#282A2C]/95 py-3 backdrop-blur-md">
                                 <button
                                     type="button"
                                     onClick={() => setDialog(null)}
@@ -1890,7 +1890,7 @@ export default function SecurityGuardPage() {
                     >
                         <div className="space-y-4">
                             {/* Profile Header */}
-                            <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+                            <div className="rounded-2xl border border-white/10 bg-[#282A2C]/90 p-4">
                                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                                     <div className="flex items-center gap-3.5">
                                         <GuardAvatar guard={dialog.guard} size="lg" />
@@ -1900,7 +1900,7 @@ export default function SecurityGuardPage() {
                                                 {dialog.guard.basicDetailRequest.lastName}
                                             </h3>
                                             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-0.5">
-                                                <span className="font-mono text-cyan-400 font-bold">
+                                                <span className="font-mono text-[#A8C7FA] font-bold">
                                                     {dialog.guard.badgeNumber}
                                                 </span>
                                                 <span className="text-slate-600">·</span>
@@ -1935,7 +1935,7 @@ export default function SecurityGuardPage() {
                                     onClick={() => setViewTab("deployment")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 flex items-center gap-1.5 ${
                                         viewTab === "deployment"
-                                            ? "border-cyan-400 text-cyan-300"
+                                            ? "border-cyan-400 text-[#A8C7FA]"
                                             : "border-transparent text-slate-400 hover:text-white"
                                     }`}
                                 >
@@ -1947,7 +1947,7 @@ export default function SecurityGuardPage() {
                                     onClick={() => setViewTab("audit")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 flex items-center gap-1.5 ${
                                         viewTab === "audit"
-                                            ? "border-cyan-400 text-cyan-300"
+                                            ? "border-cyan-400 text-[#A8C7FA]"
                                             : "border-transparent text-slate-400 hover:text-white"
                                     }`}
                                 >
@@ -1960,9 +1960,9 @@ export default function SecurityGuardPage() {
                             {viewTab === "deployment" && (
                                 <div className="space-y-3">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                                        <div className="rounded-xl border border-white/5 bg-slate-950/40 p-3 space-y-2">
+                                        <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-3 space-y-2">
                                             <p className="font-semibold text-slate-300 flex items-center gap-1.5">
-                                                <DoorOpen size={13} className="text-cyan-400" />
+                                                <DoorOpen size={13} className="text-[#A8C7FA]" />
                                                 Gate Deployment
                                             </p>
                                             <p className="text-slate-400">
@@ -1978,7 +1978,7 @@ export default function SecurityGuardPage() {
                                             )}
                                         </div>
 
-                                        <div className="rounded-xl border border-white/5 bg-slate-950/40 p-3 space-y-2">
+                                        <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-3 space-y-2">
                                             <p className="font-semibold text-slate-300 flex items-center gap-1.5">
                                                 <Phone size={13} className="text-emerald-400" />
                                                 Contact Info
@@ -1998,7 +1998,7 @@ export default function SecurityGuardPage() {
                                     </div>
 
                                     {dialog.guard.basicDetailRequest.address && (
-                                        <div className="rounded-xl border border-white/5 bg-slate-950/40 p-3 text-xs text-slate-400">
+                                        <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-3 text-xs text-slate-400">
                                             <p className="font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
                                                 <MapPin size={13} className="text-purple-400" />
                                                 Residential Address
@@ -2013,7 +2013,7 @@ export default function SecurityGuardPage() {
                             {viewTab === "audit" && (
                                 <div className="space-y-4">
                                     {/* Authority Card */}
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-3">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-3">
                                         <div className="flex items-center justify-between">
                                             <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                                 <ShieldCheck size={14} className="text-emerald-400" />
@@ -2025,14 +2025,14 @@ export default function SecurityGuardPage() {
                                         </div>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                                            <div className="rounded-lg bg-slate-900/60 p-2.5 space-y-1">
+                                            <div className="rounded-lg bg-[#282A2C]/80 p-2.5 space-y-1">
                                                 <span className="text-[10px] uppercase text-slate-500 block">Affiliated Campus</span>
                                                 <span className="font-semibold text-white block">
                                                     {dialog.guard.university?.name || "Global University System"}
                                                 </span>
                                             </div>
 
-                                            <div className="rounded-lg bg-slate-900/60 p-2.5 space-y-1">
+                                            <div className="rounded-lg bg-[#282A2C]/80 p-2.5 space-y-1">
                                                 <span className="text-[10px] uppercase text-slate-500 block">Target Resource</span>
                                                 <span className="font-semibold text-white block">
                                                     SECURITY_GUARD · #{dialog.guard.id}
@@ -2046,7 +2046,7 @@ export default function SecurityGuardPage() {
                                             {dialog.guard.permissionActions.map((perm) => (
                                                 <span
                                                     key={perm}
-                                                    className="rounded border border-cyan-400/30 bg-cyan-500/10 px-1.5 py-0.2 text-[10px] font-mono text-cyan-300"
+                                                    className="rounded border border-[#A8C7FA]/35 bg-[#004A77]/45 px-1.5 py-0.2 text-[10px] font-mono text-[#A8C7FA]"
                                                 >
                                                     {perm}
                                                 </span>
@@ -2097,7 +2097,7 @@ export default function SecurityGuardPage() {
 
                                         {/* Last Modified By Card */}
                                         <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-3 space-y-2">
-                                            <div className="flex items-center justify-between text-[11px] text-cyan-400 font-semibold">
+                                            <div className="flex items-center justify-between text-[11px] text-[#A8C7FA] font-semibold">
                                                 <span className="flex items-center gap-1">
                                                     <RotateCcw size={12} /> Last Modified By
                                                 </span>
@@ -2108,7 +2108,7 @@ export default function SecurityGuardPage() {
                                                 )}
                                             </div>
                                             <div className="flex items-center gap-2.5">
-                                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-500/20 text-xs font-bold text-cyan-300">
+                                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-500/20 text-xs font-bold text-[#A8C7FA]">
                                                     {getInitials(
                                                         dialog.guard.updatedBy?.name ||
                                                         dialog.guard.createdBy?.name ||

@@ -285,7 +285,7 @@ export default function SecurityGuardCheckIn() {
       <section className="relative overflow-hidden rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-[#0c1f38] via-[#091526] to-[#120f26] p-6 sm:p-8 text-white">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1 text-xs font-semibold text-[#A8C7FA]">
               <ShieldCheck size={14} />
               Gate Post Security Check-In Terminal
             </div>
@@ -298,7 +298,7 @@ export default function SecurityGuardCheckIn() {
           </div>
 
           <div className="text-xs text-slate-400">
-            Duty Officer: <span className="font-semibold text-cyan-300">{user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Campus Security Officer"}</span>
+            Duty Officer: <span className="font-semibold text-[#A8C7FA]">{user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Campus Security Officer"}</span>
           </div>
         </div>
       </section>
@@ -321,14 +321,14 @@ export default function SecurityGuardCheckIn() {
         {/* Left Side: Scanner, Campus Gate Card, or Classroom Inspection Card */}
         <div className="lg:col-span-7">
           {campusDetail ? (
-            <div className="rounded-3xl border border-cyan-500/30 bg-slate-900/70 p-6 sm:p-8">
+            <div className="rounded-3xl border border-cyan-500/30 bg-[#282A2C]/85 p-6 sm:p-8">
               <div className="flex items-center justify-between border-b border-slate-800 pb-4">
                 <div>
                   <span
                     className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${
                       campusDetail.personRole === "TEACHER"
                         ? "bg-purple-500/20 text-purple-300"
-                        : "bg-cyan-500/20 text-cyan-300"
+                        : "bg-cyan-500/20 text-[#A8C7FA]"
                     }`}
                   >
                     CAMPUS {campusDetail.direction.replace("_", " ")} • {campusDetail.personRole}
@@ -348,7 +348,7 @@ export default function SecurityGuardCheckIn() {
 
               <div className="mt-6 flex flex-col gap-6 sm:flex-row">
                 <div className="flex flex-col items-center">
-                  <div className="relative h-44 w-36 overflow-hidden rounded-2xl border-2 border-cyan-400/50 bg-black shadow-xl">
+                  <div className="relative h-44 w-36 overflow-hidden rounded-2xl border-2 border-[#A8C7FA]/50 bg-black shadow-xl">
                     {campusPhotoBlobUrl ? (
                       <img
                         src={campusPhotoBlobUrl}
@@ -361,7 +361,7 @@ export default function SecurityGuardCheckIn() {
                       </div>
                     )}
                   </div>
-                  <span className="mt-2 text-[11px] font-semibold text-cyan-300">
+                  <span className="mt-2 text-[11px] font-semibold text-[#A8C7FA]">
                     Trusted ERP Photo ({campusDetail.personRole})
                   </span>
                 </div>
@@ -370,40 +370,40 @@ export default function SecurityGuardCheckIn() {
                   <div>
                     <h3 className="text-2xl font-black text-white">{campusDetail.fullName}</h3>
                     <p className="text-xs text-slate-400">
-                      Status: <span className="font-mono text-cyan-300">{campusDetail.status}</span>
+                      Status: <span className="font-mono text-[#A8C7FA]">{campusDetail.status}</span>
                     </p>
                   </div>
 
                   {campusDetail.personRole === "STUDENT" ? (
                     <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                      <div className="rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                         <span className="text-slate-500">Enrollment / Reg No:</span>
                         <p className="font-mono font-semibold text-white">{campusDetail.enrollmentNumber || "N/A"}</p>
                       </div>
-                      <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                      <div className="rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                         <span className="text-slate-500">Course:</span>
                         <p className="font-semibold text-slate-200">{campusDetail.courseName || "N/A"}</p>
                       </div>
-                      <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                      <div className="rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                         <span className="text-slate-500">Section:</span>
                         <p className="font-semibold text-slate-200">{campusDetail.sectionName || "N/A"}</p>
                       </div>
-                      <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                      <div className="rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                         <span className="text-slate-500">Academic Year:</span>
                         <p className="font-semibold text-slate-200">{campusDetail.academicYearName || "N/A"}</p>
                       </div>
                     </div>
                   ) : (
                     <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                      <div className="rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                         <span className="text-slate-500">Employee ID:</span>
                         <p className="font-mono font-semibold text-white">{campusDetail.employeeId || "N/A"}</p>
                       </div>
-                      <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                      <div className="rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                         <span className="text-slate-500">Department:</span>
                         <p className="font-semibold text-slate-200">{campusDetail.departmentName || "N/A"}</p>
                       </div>
-                      <div className="col-span-2 rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                      <div className="col-span-2 rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                         <span className="text-slate-500">Designation:</span>
                         <p className="font-semibold text-slate-200">{campusDetail.designation || "Faculty"}</p>
                       </div>
@@ -433,10 +433,10 @@ export default function SecurityGuardCheckIn() {
             </div>
           ) : studentDetail ? (
             /* Student Inspection Review Card */
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+            <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/80 p-6 sm:p-8">
               <div className="flex items-center justify-between border-b border-slate-800 pb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#A8C7FA]">
                     Step 2: Human Verification
                   </span>
                   <h2 className="text-xl font-bold text-white">Inspect Student Identity</h2>
@@ -455,7 +455,7 @@ export default function SecurityGuardCheckIn() {
               <div className="mt-6 flex flex-col gap-6 sm:flex-row">
                 {/* Registered Photograph */}
                 <div className="flex flex-col items-center">
-                  <div className="relative h-44 w-36 overflow-hidden rounded-2xl border-2 border-cyan-400/50 bg-black shadow-xl">
+                  <div className="relative h-44 w-36 overflow-hidden rounded-2xl border-2 border-[#A8C7FA]/50 bg-black shadow-xl">
                     {photoBlobUrl || studentDetail.photoUrl ? (
                       <img
                         src={photoBlobUrl || studentDetail.photoUrl}
@@ -468,7 +468,7 @@ export default function SecurityGuardCheckIn() {
                       </div>
                     )}
                   </div>
-                  <span className="mt-2 text-[11px] font-semibold text-cyan-300">
+                  <span className="mt-2 text-[11px] font-semibold text-[#A8C7FA]">
                     Trusted ERP Photo
                   </span>
                 </div>
@@ -483,13 +483,13 @@ export default function SecurityGuardCheckIn() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                    <div className="rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                       <span className="text-slate-500">Course / Section:</span>
                       <p className="font-semibold text-slate-200">
                         {studentDetail.courseName} - {studentDetail.sectionName}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-2.5">
+                    <div className="rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-2.5">
                       <span className="text-slate-500">Subject:</span>
                       <p className="font-semibold text-slate-200">{studentDetail.subjectName}</p>
                     </div>
@@ -514,7 +514,7 @@ export default function SecurityGuardCheckIn() {
 
                     <div className="flex items-center justify-between rounded-lg bg-slate-800/40 px-3 py-1.5">
                       <span className="text-slate-400">Local Teacher Handshake:</span>
-                      <span className="font-semibold text-cyan-400 flex items-center gap-1">
+                      <span className="font-semibold text-[#A8C7FA] flex items-center gap-1">
                         <CheckCircle2 size={12} />
                         VERIFIED
                       </span>
@@ -553,14 +553,14 @@ export default function SecurityGuardCheckIn() {
             </div>
           ) : (
             /* QR Scanner Card */
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6 text-center shadow-xl">
+            <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-5 sm:p-6 text-center shadow-xl">
               <div className="mb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#A8C7FA]">
                   Step 1: Gate &amp; Campus Scan
                 </span>
                 <h2 className="text-xl font-bold text-white">Scan Campus Pass or Classroom QR</h2>
                 <p className="mt-1 text-xs text-slate-400">
-                  Supports Student &amp; Teacher Campus Entry/Exit QRs (<code className="text-cyan-300">CAMPUS:...</code>) and Classroom Attendance Check-In QRs (<code className="text-cyan-300">CHECKIN:...</code>).
+                  Supports Student &amp; Teacher Campus Entry/Exit QRs (<code className="text-[#A8C7FA]">CAMPUS:...</code>) and Classroom Attendance Check-In QRs (<code className="text-[#A8C7FA]">CHECKIN:...</code>).
                 </p>
               </div>
 
@@ -606,10 +606,10 @@ export default function SecurityGuardCheckIn() {
 
         {/* Right Side: Shift Log */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-5">
+          <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/80 p-5">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <History size={16} className="text-cyan-400" />
+                <History size={16} className="text-[#A8C7FA]" />
                 <h3 className="font-semibold text-white">Shift Check-In Log</h3>
               </div>
               <span className="text-xs text-slate-500">
@@ -649,7 +649,7 @@ export default function SecurityGuardCheckIn() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-5">
+          <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/80 p-5">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <DoorOpen size={16} className="text-emerald-400" />
@@ -664,7 +664,7 @@ export default function SecurityGuardCheckIn() {
                     <div>
                       <p className="font-medium text-white">
                         {item.fullName}{" "}
-                        <span className="text-[10px] font-semibold text-cyan-300">
+                        <span className="text-[10px] font-semibold text-[#A8C7FA]">
                           ({item.personRole} • {item.direction.replace("_", " ")})
                         </span>
                       </p>
@@ -701,7 +701,7 @@ export default function SecurityGuardCheckIn() {
       {/* Mandatory Rejection Reason Modal */}
       {rejectModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#282A2C] p-6 text-white shadow-2xl">
             <h3 className="text-lg font-bold">Mandatory Rejection Reason</h3>
             <p className="mt-1 text-xs text-slate-400">
               Per commercial security protocols, you must specify the exact reason for rejecting student check-in.

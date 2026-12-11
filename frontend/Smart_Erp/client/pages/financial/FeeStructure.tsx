@@ -131,7 +131,7 @@ function GlassCard({
 }) {
     return (
         <div
-            className={`rounded-2xl border border-white/10 bg-slate-900/60 shadow-xl backdrop-blur-xl ${className}`}
+            className={`rounded-2xl border border-white/10 bg-[#282A2C]/80 shadow-xl backdrop-blur-xl ${className}`}
         >
             {children}
         </div>
@@ -155,7 +155,7 @@ function FrequencyBadge({ frequency }: { frequency?: string | null }) {
     if (freq === "ANNUAL") {
         style = "border-purple-400/20 bg-purple-500/10 text-purple-300";
     } else if (freq === "SEMESTER") {
-        style = "border-cyan-400/20 bg-cyan-500/10 text-cyan-300";
+        style = "border-[#A8C7FA]/25 bg-[#004A77]/45 text-[#A8C7FA]";
     } else if (freq === "ONE_TIME") {
         style = "border-amber-400/20 bg-amber-500/10 text-amber-300";
     } else if (freq === "MONTHLY" || freq === "QUARTERLY") {
@@ -659,7 +659,7 @@ function FeeStructureDialog({
                 onClick={() => {
                     if (!busy) onClose();
                 }}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
 
             {/* Modal Body */}
@@ -668,7 +668,7 @@ function FeeStructureDialog({
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.95, opacity: 0, y: 15 }}
                 transition={{ duration: 0.2 }}
-                className="relative z-10 my-auto flex max-h-[92vh] w-full max-w-3xl flex-col rounded-2xl border border-white/10 bg-slate-900 shadow-2xl overflow-hidden"
+                className="relative z-10 my-auto flex max-h-[92vh] w-full max-w-3xl flex-col rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl overflow-hidden"
             >
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 shrink-0">
@@ -680,7 +680,7 @@ function FeeStructureDialog({
                                     : isView
                                     ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
                                     : isEdit
-                                    ? "border-cyan-500/20 bg-cyan-500/10 text-cyan-400"
+                                    ? "border-cyan-500/20 bg-[#004A77]/45 text-[#A8C7FA]"
                                     : "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
                             }`}
                         >
@@ -757,7 +757,7 @@ function FeeStructureDialog({
                                         </div>
                                     </div>
 
-                                    <div className="rounded-lg border border-amber-400/20 bg-slate-950/60 p-3">
+                                    <div className="rounded-lg border border-amber-400/20 bg-[#282A2C]/90 p-3">
                                         <p className="text-[11px] font-semibold text-slate-400 mb-2">
                                             Currently Assigned Specializations ({structure.specialization.length}):
                                         </p>
@@ -786,7 +786,7 @@ function FeeStructureDialog({
                                         <button
                                             type="button"
                                             onClick={() => onSwitchToEdit(structure)}
-                                            className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/20 px-3.5 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/30 transition"
+                                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#A8C7FA]/35 bg-cyan-500/20 px-3.5 py-2 text-xs font-semibold text-[#C2E7FF] hover:bg-cyan-500/30 transition"
                                         >
                                             <Pencil size={14} />
                                             <span>Switch to Edit &amp; Unassign Specializations</span>
@@ -794,13 +794,13 @@ function FeeStructureDialog({
                                     </div>
                                 </div>
                             ) : (
-                                <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3">
                                     <p className="text-sm text-slate-300 leading-relaxed">
                                         Are you sure you want to permanently delete the fee structure{" "}
                                         <span className="font-bold text-white">"{structure.name}"</span>?
                                     </p>
 
-                                    <div className="rounded-lg border border-white/5 bg-slate-900/60 p-3 text-xs space-y-1.5 text-slate-300">
+                                    <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-3 text-xs space-y-1.5 text-slate-300">
                                         <div className="flex justify-between">
                                             <span className="text-slate-400">Course:</span>
                                             <span className="font-medium text-white">{structure.courses?.name || "—"}</span>
@@ -834,33 +834,33 @@ function FeeStructureDialog({
                     {isView && structure && (
                         <div className="space-y-4">
                             {/* Institutional Context Breadcrumbs */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                    <Building2 size={13} className="text-cyan-400" />
+                                    <Building2 size={13} className="text-[#A8C7FA]" />
                                     Institutional Hierarchy &amp; Academic Scope
                                 </p>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                                    <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                    <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                         <span className="text-[10px] text-slate-400 block">University</span>
                                         <span className="font-semibold text-white truncate block">
                                             {structure.university?.name || "—"}
                                         </span>
                                     </div>
-                                    <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                    <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                         <span className="text-[10px] text-slate-400 block">School</span>
                                         <span className="font-semibold text-white truncate block">
                                             {structure.school?.name || "—"}
                                         </span>
                                     </div>
-                                    <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                    <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                         <span className="text-[10px] text-slate-400 block">Department</span>
                                         <span className="font-semibold text-white truncate block">
                                             {structure.department?.name || "—"}
                                         </span>
                                     </div>
-                                    <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                    <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                         <span className="text-[10px] text-slate-400 block">Academic Year</span>
-                                        <span className="font-semibold text-cyan-300 truncate block">
+                                        <span className="font-semibold text-[#A8C7FA] truncate block">
                                             {structure.academicYear?.name || "—"}
                                         </span>
                                     </div>
@@ -875,22 +875,22 @@ function FeeStructureDialog({
                                         {formatCurrency(viewTotals.mandatory)}
                                     </p>
                                 </div>
-                                <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 text-center">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 text-center">
                                     <span className="text-[11px] font-medium text-slate-400">Optional Fee</span>
                                     <p className="mt-1 text-base sm:text-lg font-bold text-white truncate">
                                         {formatCurrency(viewTotals.optional)}
                                     </p>
                                 </div>
-                                <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 text-center">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 text-center">
                                     <span className="text-[11px] font-medium text-slate-400">Installments</span>
                                     <p className="mt-1 text-base sm:text-lg font-bold text-white truncate">
                                         {structure.totalNoOfInstallments || 1}
                                     </p>
-                                    <span className="text-[10px] text-cyan-400 block truncate">
+                                    <span className="text-[10px] text-[#A8C7FA] block truncate">
                                         {formatCurrency(viewTotals.perInstallment)}/inst.
                                     </span>
                                 </div>
-                                <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 text-center flex flex-col justify-center items-center">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 text-center flex flex-col justify-center items-center">
                                     <span className="text-[11px] font-medium text-slate-400">Frequency</span>
                                     <div className="mt-1">
                                         <FrequencyBadge frequency={structure.frequency} />
@@ -899,10 +899,10 @@ function FeeStructureDialog({
                             </div>
 
                             {/* Components Table */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                                        <CreditCard size={13} className="text-cyan-400" />
+                                        <CreditCard size={13} className="text-[#A8C7FA]" />
                                         Fee Components ({structure.feeComponent?.length || 0})
                                     </span>
                                     <span className="text-xs font-bold text-emerald-400">
@@ -928,7 +928,7 @@ function FeeStructureDialog({
                                                     <td className="py-2 px-3 text-slate-500 font-mono text-[11px]">
                                                         {idx + 1}
                                                     </td>
-                                                    <td className="py-2 px-3 font-medium text-cyan-300">
+                                                    <td className="py-2 px-3 font-medium text-[#A8C7FA]">
                                                         {comp.feeCategoryType}
                                                     </td>
                                                     <td className="py-2 px-3">{comp.componentName}</td>
@@ -965,7 +965,7 @@ function FeeStructureDialog({
                             </div>
 
                             {/* Assigned Specializations */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                         <GraduationCap size={13} className="text-purple-400" />
@@ -1000,7 +1000,7 @@ function FeeStructureDialog({
                             </div>
 
                             {/* Audit & Governance Showcase (EXACT University.tsx Design) */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2.5">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2.5">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                         <ShieldCheck size={13} className="text-emerald-400" />
@@ -1053,7 +1053,7 @@ function FeeStructureDialog({
 
                                     {/* Updated By Card */}
                                     <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                        <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                        <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                             <span className="flex items-center gap-1">
                                                 <RotateCcw size={11} /> Last Modified By
                                             </span>
@@ -1064,7 +1064,7 @@ function FeeStructureDialog({
                                             )}
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                 {getInitials(
                                                     structure.updatedBy?.name ||
                                                         structure.createdBy?.name ||
@@ -1124,13 +1124,13 @@ function FeeStructureDialog({
                                                     }))
                                                 }
                                                 disabled={busy || coursesLoading}
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                             >
-                                                <option value="" className="bg-slate-900 text-white">
+                                                <option value="" className="bg-[#282A2C] text-white">
                                                     {coursesLoading ? "Loading courses..." : "Select Course"}
                                                 </option>
                                                 {courses.map((c) => (
-                                                    <option key={c.id} value={c.id} className="bg-slate-900 text-white">
+                                                    <option key={c.id} value={c.id} className="bg-[#282A2C] text-white">
                                                         {c.name} {c.code ? `(${c.code})` : ""}
                                                     </option>
                                                 ))}
@@ -1162,9 +1162,9 @@ function FeeStructureDialog({
                                                     !form.courseId ||
                                                     academicYears.length === 0
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                             >
-                                                <option value="" className="bg-slate-900 text-white">
+                                                <option value="" className="bg-[#282A2C] text-white">
                                                     {!form.courseId
                                                         ? "Select course first"
                                                         : academicYearsLoading
@@ -1174,7 +1174,7 @@ function FeeStructureDialog({
                                                         : "Select Academic Year"}
                                                 </option>
                                                 {academicYears.map((y) => (
-                                                    <option key={y.id} value={y.id} className="bg-slate-900 text-white">
+                                                    <option key={y.id} value={y.id} className="bg-[#282A2C] text-white">
                                                         {y.name} {y.code ? `(${y.code})` : ""}
                                                     </option>
                                                 ))}
@@ -1193,7 +1193,7 @@ function FeeStructureDialog({
                                 </div>
                             ) : (
                                 /* EDIT Mode: Read-only Course and Academic Year banner */
-                                <div className="rounded-xl border border-white/10 bg-slate-950/50 p-3 space-y-1 text-xs">
+                                <div className="rounded-xl border border-white/10 bg-[#282A2C]/80 p-3 space-y-1 text-xs">
                                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                         Bound Academic Scope (Immutable)
                                     </p>
@@ -1229,7 +1229,7 @@ function FeeStructureDialog({
                                         }
                                         placeholder="e.g. Standard B.Tech Fee 2024"
                                         disabled={busy}
-                                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                     />
                                     {fieldErrors.name && (
                                         <p className="text-[11px] text-rose-400">{fieldErrors.name}</p>
@@ -1248,10 +1248,10 @@ function FeeStructureDialog({
                                                 setForm((prev) => ({ ...prev, frequency: e.target.value }))
                                             }
                                             disabled={busy}
-                                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                         >
                                             {feeEnums.feeFrequency.map((f) => (
-                                                <option key={f.enumValue} value={f.enumValue} className="bg-slate-900 text-white">
+                                                <option key={f.enumValue} value={f.enumValue} className="bg-[#282A2C] text-white">
                                                     {f.name}
                                                 </option>
                                             ))}
@@ -1280,7 +1280,7 @@ function FeeStructureDialog({
                                             }))
                                         }
                                         disabled={busy}
-                                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                     />
                                     {fieldErrors.totalNoOfInstallments && (
                                         <p className="text-[11px] text-rose-400">{fieldErrors.totalNoOfInstallments}</p>
@@ -1289,7 +1289,7 @@ function FeeStructureDialog({
                             </div>
 
                             {/* Specialization Multi-Select */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                 <div className="flex items-center justify-between">
                                     <div>
                                         <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
@@ -1338,7 +1338,7 @@ function FeeStructureDialog({
                                                     className={`flex items-center justify-between gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-xs transition ${
                                                         isSelected
                                                             ? "border-purple-400/40 bg-purple-500/20 text-purple-200"
-                                                            : "border-white/5 bg-slate-900/60 text-slate-400 hover:border-white/20 hover:text-slate-300"
+                                                            : "border-white/5 bg-[#282A2C]/80 text-slate-400 hover:border-white/20 hover:text-slate-300"
                                                     }`}
                                                 >
                                                     <span className="truncate">{spec.name}</span>
@@ -1362,7 +1362,7 @@ function FeeStructureDialog({
                             </div>
 
                             {/* Dynamic Components Builder */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-3">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-3">
                                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                                     <div>
                                         <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
@@ -1392,7 +1392,7 @@ function FeeStructureDialog({
                                     {form.components.map((comp, idx) => (
                                         <div
                                             key={comp.key}
-                                            className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-white/5 bg-slate-900/60 p-2.5 text-xs"
+                                            className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-xl border border-white/5 bg-[#282A2C]/80 p-2.5 text-xs"
                                         >
                                             <span className="text-slate-500 font-mono text-[10px] w-5 text-center hidden sm:inline">
                                                 {idx + 1}
@@ -1409,13 +1409,13 @@ function FeeStructureDialog({
                                                             e.target.value
                                                         )
                                                     }
-                                                    className="w-full appearance-none rounded-lg border border-white/10 bg-slate-950/80 px-2.5 py-1.5 pr-7 text-xs text-white outline-none focus:border-cyan-400"
+                                                    className="w-full appearance-none rounded-lg border border-white/10 bg-[#1E1F20]/90 px-2.5 py-1.5 pr-7 text-xs text-white outline-none focus:border-cyan-400"
                                                 >
                                                     {feeEnums.feeComponentType.map((t) => (
                                                         <option
                                                             key={t.enumValue}
                                                             value={t.enumValue}
-                                                            className="bg-slate-900 text-white"
+                                                            className="bg-[#282A2C] text-white"
                                                         >
                                                             {t.name}
                                                         </option>
@@ -1439,7 +1439,7 @@ function FeeStructureDialog({
                                                     )
                                                 }
                                                 placeholder="Component Name (e.g. Lab Fee)"
-                                                className="flex-1 rounded-lg border border-white/10 bg-slate-950/80 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400"
+                                                className="flex-1 rounded-lg border border-white/10 bg-[#1E1F20]/90 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400"
                                             />
 
                                             {/* Amount */}
@@ -1453,7 +1453,7 @@ function FeeStructureDialog({
                                                         handleUpdateComponent(comp.key, "amount", e.target.value)
                                                     }
                                                     placeholder="Amount (₹)"
-                                                    className="w-full rounded-lg border border-white/10 bg-slate-950/80 px-2.5 py-1.5 font-mono text-xs text-emerald-300 placeholder-slate-500 outline-none focus:border-cyan-400"
+                                                    className="w-full rounded-lg border border-white/10 bg-[#1E1F20]/90 px-2.5 py-1.5 font-mono text-xs text-emerald-300 placeholder-slate-500 outline-none focus:border-cyan-400"
                                                 />
                                             </div>
 
@@ -1469,7 +1469,7 @@ function FeeStructureDialog({
                                                             e.target.checked
                                                         )
                                                     }
-                                                    className="rounded border-white/10 bg-slate-950 text-cyan-500 focus:ring-0"
+                                                    className="rounded border-white/10 bg-[#1B1C1E] text-cyan-500 focus:ring-0"
                                                 />
                                                 <span>Mandatory</span>
                                             </label>
@@ -1486,7 +1486,7 @@ function FeeStructureDialog({
                                                             e.target.checked
                                                         )
                                                     }
-                                                    className="rounded border-white/10 bg-slate-950 text-cyan-500 focus:ring-0"
+                                                    className="rounded border-white/10 bg-[#1B1C1E] text-cyan-500 focus:ring-0"
                                                 />
                                                 <span>Refundable</span>
                                             </label>
@@ -1507,27 +1507,27 @@ function FeeStructureDialog({
 
                                 {/* Live Computed Totals Footer */}
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/5 text-center text-xs">
-                                    <div className="rounded-lg bg-slate-950/60 p-2">
+                                    <div className="rounded-lg bg-[#282A2C]/90 p-2">
                                         <span className="text-[10px] text-slate-400 block">Mandatory Fee</span>
                                         <span className="font-bold text-emerald-400 text-sm">
                                             {formatCurrency(feeTotals.mandatory)}
                                         </span>
                                     </div>
-                                    <div className="rounded-lg bg-slate-950/60 p-2">
+                                    <div className="rounded-lg bg-[#282A2C]/90 p-2">
                                         <span className="text-[10px] text-slate-400 block">Optional Fee</span>
                                         <span className="font-medium text-slate-300 text-sm">
                                             {formatCurrency(feeTotals.optional)}
                                         </span>
                                     </div>
-                                    <div className="rounded-lg bg-slate-950/60 p-2">
+                                    <div className="rounded-lg bg-[#282A2C]/90 p-2">
                                         <span className="text-[10px] text-slate-400 block">Grand Total</span>
                                         <span className="font-bold text-white text-sm">
                                             {formatCurrency(feeTotals.grand)}
                                         </span>
                                     </div>
-                                    <div className="rounded-lg bg-slate-950/60 p-2">
+                                    <div className="rounded-lg bg-[#282A2C]/90 p-2">
                                         <span className="text-[10px] text-slate-400 block">Per Installment</span>
-                                        <span className="font-bold text-cyan-300 text-sm">
+                                        <span className="font-bold text-[#A8C7FA] text-sm">
                                             {formatCurrency(feeTotals.perInstallment)}
                                         </span>
                                     </div>
@@ -1538,7 +1538,7 @@ function FeeStructureDialog({
                 </div>
 
                 {/* Footer Buttons */}
-                <div className="flex items-center justify-end gap-2 border-t border-white/10 px-5 py-3.5 shrink-0 bg-slate-950/40">
+                <div className="flex items-center justify-end gap-2 border-t border-white/10 px-5 py-3.5 shrink-0 bg-[#1B1C1E]/40">
                     <button
                         type="button"
                         onClick={onClose}
@@ -1941,12 +1941,12 @@ export default function FeeStructure() {
                 <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-400 sm:text-sm">
                     <span className="truncate">Financial Management</span>
                     <ChevronRight size={14} className="text-slate-500 shrink-0" />
-                    <span className="text-cyan-300 shrink-0">Fee Structures</span>
+                    <span className="text-[#A8C7FA] shrink-0">Fee Structures</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Academic Billing &amp; Installments
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -1963,11 +1963,11 @@ export default function FeeStructure() {
                             onClick={() => void loadData(true)}
                             disabled={loading || refreshing}
                             title="Refresh fee structure list"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
                         >
                             <RefreshCw
                                 size={15}
-                                className={refreshing || loading ? "animate-spin text-cyan-400" : ""}
+                                className={refreshing || loading ? "animate-spin text-[#A8C7FA]" : ""}
                             />
                             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
                         </button>
@@ -2062,7 +2062,7 @@ export default function FeeStructure() {
                         value: loading ? "—" : metrics.uniqueFreqs.toLocaleString("en-IN"),
                         sub: "Billing cycles (Semester/Annual)",
                         icon: Calendar,
-                        color: "border-cyan-400/30 bg-cyan-500/10 text-cyan-300",
+                        color: "border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]",
                     },
                     {
                         label: "Specializations Covered",
@@ -2108,7 +2108,7 @@ export default function FeeStructure() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search name, course, specialization..."
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
                             />
                             {search && (
                                 <button
@@ -2129,13 +2129,13 @@ export default function FeeStructure() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setUniversityFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Universities
                                 </option>
                                 {universityOptions.map((u) => (
-                                    <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                    <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                         {u.name}
                                     </option>
                                 ))}
@@ -2151,13 +2151,13 @@ export default function FeeStructure() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setSchoolFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Schools
                                 </option>
                                 {schoolOptions.map((s) => (
-                                    <option key={s.id} value={s.id} className="bg-slate-900 text-white">
+                                    <option key={s.id} value={s.id} className="bg-[#282A2C] text-white">
                                         {s.name}
                                     </option>
                                 ))}
@@ -2173,13 +2173,13 @@ export default function FeeStructure() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setDepartmentFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Departments
                                 </option>
                                 {departmentOptions.map((d) => (
-                                    <option key={d.id} value={d.id} className="bg-slate-900 text-white">
+                                    <option key={d.id} value={d.id} className="bg-[#282A2C] text-white">
                                         {d.name}
                                     </option>
                                 ))}
@@ -2198,13 +2198,13 @@ export default function FeeStructure() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setCourseFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 pr-8 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2 pr-8 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Courses
                                 </option>
                                 {courseOptions.map((c) => (
-                                    <option key={c.id} value={c.id} className="bg-slate-900 text-white">
+                                    <option key={c.id} value={c.id} className="bg-[#282A2C] text-white">
                                         {c.name}
                                     </option>
                                 ))}
@@ -2220,13 +2220,13 @@ export default function FeeStructure() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setAcademicYearFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 pr-8 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2 pr-8 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Academic Years
                                 </option>
                                 {academicYearOptions.map((y) => (
-                                    <option key={y.id} value={y.id} className="bg-slate-900 text-white">
+                                    <option key={y.id} value={y.id} className="bg-[#282A2C] text-white">
                                         {y.name}
                                     </option>
                                 ))}
@@ -2239,13 +2239,13 @@ export default function FeeStructure() {
                             <select
                                 value={frequencyFilter}
                                 onChange={(e) => setFrequencyFilter(e.target.value)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 pr-8 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2 pr-8 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Frequencies
                                 </option>
                                 {frequencyOptions.map((f) => (
-                                    <option key={f} value={f} className="bg-slate-900 text-white">
+                                    <option key={f} value={f} className="bg-[#282A2C] text-white">
                                         {f.replace(/_/g, " ")}
                                     </option>
                                 ))}
@@ -2258,21 +2258,21 @@ export default function FeeStructure() {
                             <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2 pr-8 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2 pr-8 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="NEWEST" className="bg-slate-900 text-white">
+                                <option value="NEWEST" className="bg-[#282A2C] text-white">
                                     Newest First
                                 </option>
-                                <option value="NAME_ASC" className="bg-slate-900 text-white">
+                                <option value="NAME_ASC" className="bg-[#282A2C] text-white">
                                     Name (A-Z)
                                 </option>
-                                <option value="NAME_DESC" className="bg-slate-900 text-white">
+                                <option value="NAME_DESC" className="bg-[#282A2C] text-white">
                                     Name (Z-A)
                                 </option>
-                                <option value="AMOUNT_DESC" className="bg-slate-900 text-white">
+                                <option value="AMOUNT_DESC" className="bg-[#282A2C] text-white">
                                     Fee (High to Low)
                                 </option>
-                                <option value="AMOUNT_ASC" className="bg-slate-900 text-white">
+                                <option value="AMOUNT_ASC" className="bg-[#282A2C] text-white">
                                     Fee (Low to High)
                                 </option>
                             </select>
@@ -2336,7 +2336,7 @@ export default function FeeStructure() {
                                 <tr>
                                     <td colSpan={8} className="px-6 py-20 text-center">
                                         <div className="inline-flex flex-col items-center justify-center gap-3">
-                                            <LoaderCircle size={32} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={32} className="animate-spin text-[#A8C7FA]" />
                                             <p className="font-semibold text-slate-200">
                                                 Loading fee structures...
                                             </p>
@@ -2361,7 +2361,7 @@ export default function FeeStructure() {
                                         <button
                                             type="button"
                                             onClick={() => void loadData()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-sm font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={15} />
                                             Try Again
@@ -2388,7 +2388,7 @@ export default function FeeStructure() {
                                             key={f.id}
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="group transition-colors hover:bg-cyan-400/[0.035]"
+                                            className="group transition-colors hover:bg-[#A8C7FA]/[0.035]"
                                         >
                                             {/* Index */}
                                             <td className="px-5 py-4 text-slate-500 text-xs text-center font-mono">
@@ -2398,7 +2398,7 @@ export default function FeeStructure() {
                                             {/* Structure & Creator Pill (Exact University.tsx Matching) */}
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                                         {getInitials(f.name)}
                                                     </div>
                                                     <div className="min-w-0">
@@ -2447,7 +2447,7 @@ export default function FeeStructure() {
                                                     </p>
                                                     <div className="flex items-center gap-1.5 mt-0.5">
                                                         {f.courses?.code && (
-                                                            <span className="rounded bg-white/5 px-1.5 py-0.2 font-mono text-[10px] text-cyan-300">
+                                                            <span className="rounded bg-white/5 px-1.5 py-0.2 font-mono text-[10px] text-[#A8C7FA]">
                                                                 {f.courses.code}
                                                             </span>
                                                         )}
@@ -2480,7 +2480,7 @@ export default function FeeStructure() {
                                                 <span className="font-semibold text-white">
                                                     {f.totalNoOfInstallments}x
                                                 </span>
-                                                <p className="text-[10px] text-cyan-300 font-mono mt-0.5">
+                                                <p className="text-[10px] text-[#A8C7FA] font-mono mt-0.5">
                                                     {formatCurrency(perInstallment)}/inst.
                                                 </p>
                                             </td>
@@ -2522,7 +2522,7 @@ export default function FeeStructure() {
                                                             onClick={() => openDialog("EDIT", f)}
                                                             aria-label={`Edit ${f.name}`}
                                                             title="Edit fee structure"
-                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45"
                                                         >
                                                             <Pencil size={15} />
                                                         </button>
@@ -2591,7 +2591,7 @@ export default function FeeStructure() {
                 <div className="divide-y divide-white/5 sm:hidden">
                     {loading ? (
                         <div className="p-8 text-center">
-                            <LoaderCircle size={28} className="animate-spin text-cyan-400 mx-auto" />
+                            <LoaderCircle size={28} className="animate-spin text-[#A8C7FA] mx-auto" />
                             <p className="mt-3 text-xs font-semibold text-slate-200">
                                 Loading fee structures...
                             </p>
@@ -2605,7 +2605,7 @@ export default function FeeStructure() {
                             <button
                                 type="button"
                                 onClick={() => void loadData()}
-                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300"
+                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA]"
                             >
                                 <RefreshCw size={13} /> Retry
                             </button>
@@ -2645,7 +2645,7 @@ export default function FeeStructure() {
                                     </div>
 
                                     {/* Financial Breakdown Grid */}
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/40 p-2.5 text-xs space-y-1.5">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 text-xs space-y-1.5">
                                         <div className="flex items-center justify-between">
                                             <span className="text-slate-400 text-[11px]">Academic Year:</span>
                                             <span className="font-medium text-white">{f.academicYear?.name || "—"}</span>
@@ -2658,7 +2658,7 @@ export default function FeeStructure() {
                                         </div>
                                         <div className="flex items-center justify-between">
                                             <span className="text-slate-400 text-[11px]">Installments:</span>
-                                            <span className="font-medium text-cyan-300">
+                                            <span className="font-medium text-[#A8C7FA]">
                                                 {f.totalNoOfInstallments}x ({formatCurrency(perInstallment)}/inst.)
                                             </span>
                                         </div>
@@ -2673,7 +2673,7 @@ export default function FeeStructure() {
                                     </div>
 
                                     {/* Mobile Audit Showcase Bar (Matching University.tsx) */}
-                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-slate-950/30 px-3 py-2 text-[11px] text-slate-400">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-[#1B1C1E]/30 px-3 py-2 text-[11px] text-slate-400">
                                         <div className="flex items-center gap-1.5 min-w-0">
                                             <UserCheck size={12} className="text-emerald-400 shrink-0" />
                                             <span className="text-slate-500">Created:</span>
@@ -2688,7 +2688,7 @@ export default function FeeStructure() {
                                         </div>
                                         {f.updatedBy?.name && (
                                             <div className="flex items-center gap-1.5 min-w-0">
-                                                <RotateCcw size={11} className="text-cyan-400 shrink-0" />
+                                                <RotateCcw size={11} className="text-[#A8C7FA] shrink-0" />
                                                 <span className="text-slate-500">Updated:</span>
                                                 <span className="font-medium text-slate-200 truncate max-w-[120px]">
                                                     {f.updatedBy.name}
@@ -2702,7 +2702,7 @@ export default function FeeStructure() {
                                         <button
                                             type="button"
                                             onClick={() => openDialog("VIEW", f)}
-                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition"
+                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20 transition"
                                         >
                                             <Eye size={13} /> Details
                                         </button>

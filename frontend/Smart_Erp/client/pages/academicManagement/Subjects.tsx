@@ -266,7 +266,7 @@ function InfoItem({
     return (
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 transition hover:border-white/15">
             <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                {Icon && <Icon size={13} className="text-cyan-400" />}
+                {Icon && <Icon size={13} className="text-[#A8C7FA]" />}
                 <span>{label}</span>
             </div>
             <div className="mt-1 break-words font-medium text-white text-xs sm:text-sm">
@@ -574,11 +574,11 @@ function SubjectDialog({
             : "";
 
     const inputClass =
-        "w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-xs sm:text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 disabled:opacity-60 read-only:opacity-75";
+        "w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-4 py-3 text-xs sm:text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 disabled:opacity-60 read-only:opacity-75";
 
     return (
         <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#1E1F20]/90 p-4 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -594,12 +594,12 @@ function SubjectDialog({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.98 }}
                 transition={{ duration: 0.2 }}
-                className="my-auto w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden rounded-2xl border border-cyan-300/20 bg-[#0c1530] shadow-[0_0_70px_rgba(59,130,246,0.16)]"
+                className="my-auto w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden rounded-2xl border border-[#A8C7FA]/25 bg-[#0c1530] shadow-[0_0_70px_rgba(59,130,246,0.16)]"
             >
                 {/* Header */}
                 <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6">
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Smart ERP · Academic Management
                         </p>
                         <h2
@@ -672,7 +672,7 @@ function SubjectDialog({
                                         </strong>
                                         ?
                                     </p>
-                                    <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-cyan-300">
+                                    <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-[#A8C7FA]">
                                         <span>Code: {subject?.code}</span>
                                         <span>·</span>
                                         <span>ID #{subject?.id}</span>
@@ -689,7 +689,7 @@ function SubjectDialog({
                                         htmlFor="subject-course"
                                         className="mb-1.5 block text-xs sm:text-sm font-medium text-slate-300"
                                     >
-                                        Course <span className="text-cyan-400">*</span>
+                                        Course <span className="text-[#A8C7FA]">*</span>
                                     </label>
                                     <div className="relative">
                                         <select
@@ -732,14 +732,14 @@ function SubjectDialog({
                                             <div className="flex items-center gap-2">
                                                 <GraduationCap
                                                     size={16}
-                                                    className="text-cyan-400 shrink-0"
+                                                    className="text-[#A8C7FA] shrink-0"
                                                 />
                                                 <span className="font-semibold text-white text-xs sm:text-sm">
                                                     {subject.course?.name ?? "—"}
                                                 </span>
                                             </div>
                                             {subject.course?.code && (
-                                                <span className="rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-xs font-bold text-cyan-300">
+                                                <span className="rounded-md border border-[#A8C7FA]/35 bg-[#004A77]/45 px-2 py-0.5 font-mono text-xs font-bold text-[#A8C7FA]">
                                                     Prefix: {subject.course.code}
                                                 </span>
                                             )}
@@ -776,7 +776,7 @@ function SubjectDialog({
                                         htmlFor="subject-name"
                                         className="text-xs sm:text-sm font-medium text-slate-300"
                                     >
-                                        Subject Name <span className="text-cyan-400">*</span>
+                                        Subject Name <span className="text-[#A8C7FA]">*</span>
                                     </label>
                                     <span className="text-[11px] text-slate-500">
                                         {form.name.length}/150
@@ -804,10 +804,10 @@ function SubjectDialog({
                                     htmlFor="subject-code"
                                     className="mb-1.5 block text-xs sm:text-sm font-medium text-slate-300"
                                 >
-                                    Subject Code <span className="text-cyan-400">*</span>
+                                    Subject Code <span className="text-[#A8C7FA]">*</span>
                                 </label>
-                                <div className="flex overflow-hidden rounded-xl border border-white/10 bg-slate-950/60 focus-within:border-cyan-400/60">
-                                    <div className="flex max-w-[50%] items-center border-r border-white/10 bg-white/[0.04] px-3 font-mono text-xs sm:text-sm font-bold text-cyan-300 sm:px-4">
+                                <div className="flex overflow-hidden rounded-xl border border-white/10 bg-[#282A2C]/90 focus-within:border-cyan-400/60">
+                                    <div className="flex max-w-[50%] items-center border-r border-white/10 bg-white/[0.04] px-3 font-mono text-xs sm:text-sm font-bold text-[#A8C7FA] sm:px-4">
                                         <span className="truncate">
                                             {prefixLoading
                                                 ? "Loading…"
@@ -835,7 +835,7 @@ function SubjectDialog({
                                         Fixed course code prefix is automatically attached.
                                     </span>
                                     {previewFullCode && (
-                                        <span className="font-mono text-cyan-400">
+                                        <span className="font-mono text-[#A8C7FA]">
                                             Resulting Code: <strong>{previewFullCode}</strong>
                                         </span>
                                     )}
@@ -945,12 +945,12 @@ function SubjectDialog({
                                                 <span className="font-medium text-slate-300">
                                                     Assign Specializations
                                                 </span>
-                                                <span className="text-[11px] text-cyan-300">
+                                                <span className="text-[11px] text-[#A8C7FA]">
                                                     {form.specializationIds.length} selected
                                                 </span>
                                             </div>
 
-                                            <div className="max-h-36 space-y-1.5 overflow-y-auto rounded-xl border border-white/10 bg-slate-950/40 p-2.5">
+                                            <div className="max-h-36 space-y-1.5 overflow-y-auto rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-2.5">
                                                 {specializations.map((spec) => {
                                                     const checked =
                                                         form.specializationIds.includes(
@@ -961,7 +961,7 @@ function SubjectDialog({
                                                             key={spec.id}
                                                             className={`flex items-center justify-between gap-2 rounded-lg border p-2 text-xs transition ${
                                                                 checked
-                                                                    ? "border-cyan-400/30 bg-cyan-400/10 text-white"
+                                                                    ? "border-[#A8C7FA]/35 bg-[#004A77]/45 text-white"
                                                                     : "border-white/5 bg-white/[0.02] text-slate-300 hover:bg-white/[0.05]"
                                                             } ${
                                                                 readOnly || busy
@@ -1004,7 +1004,7 @@ function SubjectDialog({
                                 <div className="space-y-4 pt-2 border-t border-white/5">
                                     {/* Code decomposition */}
                                     <div className="rounded-xl border border-white/10 bg-white/[0.025] p-3.5 space-y-2">
-                                        <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                                        <p className="text-xs font-semibold uppercase tracking-wider text-[#A8C7FA]">
                                             Code Architecture
                                         </p>
                                         <div className="grid grid-cols-3 gap-2 text-center">
@@ -1016,11 +1016,11 @@ function SubjectDialog({
                                                     {subject.code || "—"}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 p-2">
-                                                <p className="text-[10px] text-cyan-300">
+                                            <div className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 p-2">
+                                                <p className="text-[10px] text-[#A8C7FA]">
                                                     Course Prefix
                                                 </p>
-                                                <p className="mt-0.5 font-mono text-xs font-bold text-cyan-200">
+                                                <p className="mt-0.5 font-mono text-xs font-bold text-[#C2E7FF]">
                                                     {effectivePrefix || "—"}
                                                 </p>
                                             </div>
@@ -1066,10 +1066,10 @@ function SubjectDialog({
                                                 {subject.specializations.map((spec) => (
                                                     <span
                                                         key={spec.id}
-                                                        className="rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-1 text-xs text-cyan-200"
+                                                        className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-1 text-xs text-[#C2E7FF]"
                                                     >
                                                         {spec.code ? (
-                                                            <strong className="text-cyan-300 font-mono mr-1">
+                                                            <strong className="text-[#A8C7FA] font-mono mr-1">
                                                                 {spec.code}
                                                             </strong>
                                                         ) : null}
@@ -1105,7 +1105,7 @@ function SubjectDialog({
                                     )}
 
                                     {/* Audit & Governance Showcase (Matching University.tsx & Specializations.tsx) */}
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2.5">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2.5">
                                         <div className="flex items-center justify-between">
                                             <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                                 <ShieldCheck
@@ -1161,7 +1161,7 @@ function SubjectDialog({
 
                                             {/* Updated By Card */}
                                             <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                                <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                                <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                                     <span className="flex items-center gap-1">
                                                         <RotateCcw size={11} /> Last Modified By
                                                     </span>
@@ -1172,7 +1172,7 @@ function SubjectDialog({
                                                     )}
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                         {getInitials(
                                                             subject.updatedBy?.name ||
                                                             subject.createdBy?.name ||
@@ -1216,7 +1216,7 @@ function SubjectDialog({
                                                 subject.permissionActions.map((action) => (
                                                     <span
                                                         key={action}
-                                                        className="rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-2 py-0.5 font-mono text-[11px] text-cyan-300"
+                                                        className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-0.5 font-mono text-[11px] text-[#A8C7FA]"
                                                     >
                                                         {action}
                                                     </span>
@@ -1691,14 +1691,14 @@ export default function Subjects() {
     }
 
     const tones: Record<string, string> = {
-        cyan: "border-cyan-400/20 from-cyan-500/10 to-blue-500/5 text-cyan-300",
+        cyan: "border-[#A8C7FA]/25 from-cyan-500/10 to-[#8AB4F8]/5 text-[#A8C7FA]",
         green: "border-emerald-400/20 from-emerald-500/10 to-teal-500/5 text-emerald-300",
         purple: "border-purple-400/20 from-purple-500/10 to-pink-500/5 text-purple-300",
         blue: "border-blue-400/20 from-blue-500/10 to-indigo-500/5 text-sky-300",
     };
 
     const selectClass =
-        "w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3.5 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-cyan-400/50";
+        "w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-[#A8C7FA]/50";
 
     return (
         <motion.main
@@ -1712,12 +1712,12 @@ export default function Subjects() {
                 <div className="mb-3 flex items-center gap-2 text-xs sm:text-sm text-slate-400">
                     <span>Academic Management</span>
                     <ChevronRight size={14} />
-                    <span className="text-cyan-300">Subjects</span>
+                    <span className="text-[#A8C7FA]">Subjects</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Academic Administration
                         </p>
                         <h1 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
@@ -1734,12 +1734,12 @@ export default function Subjects() {
                             type="button"
                             onClick={() => void loadData(true)}
                             disabled={loading || refreshing}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-300 hover:bg-white/10 disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-300 hover:bg-white/10 disabled:opacity-50"
                         >
                             <RefreshCw
                                 size={15}
                                 className={
-                                    loading || refreshing ? "animate-spin text-cyan-400" : ""
+                                    loading || refreshing ? "animate-spin text-[#A8C7FA]" : ""
                                 }
                             />
                             <span className="hidden sm:inline">
@@ -1857,7 +1857,7 @@ export default function Subjects() {
                                         )}
                                     </p>
                                 </div>
-                                <div className="rounded-xl border border-white/10 bg-slate-950/30 p-2 sm:p-3 shrink-0">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/30 p-2 sm:p-3 shrink-0">
                                     <Icon
                                         size={18}
                                         className="sm:w-[22px] sm:h-[22px]"
@@ -1878,7 +1878,7 @@ export default function Subjects() {
             </section>
 
             {/* Main Content Card: Filter Toolbar + Responsive Table & Mobile Cards */}
-            <section className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl">
+            <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl">
                 {/* Secondary Search & Filter Toolbar */}
                 <div className="grid gap-2.5 sm:gap-3 border-b border-white/10 p-3 sm:p-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-8">
                     {/* Search Field */}
@@ -1892,7 +1892,7 @@ export default function Subjects() {
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Search name, code, author..."
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/50 py-2.5 pl-9 pr-8 text-xs sm:text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400/50"
+                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/80 py-2.5 pl-9 pr-8 text-xs sm:text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-[#A8C7FA]/50"
                         />
                         {search && (
                             <button
@@ -2087,7 +2087,7 @@ export default function Subjects() {
                                             <p className="font-semibold text-white text-sm">
                                                 {item.name}
                                             </p>
-                                            <p className="mt-0.5 font-mono text-xs text-cyan-300">
+                                            <p className="mt-0.5 font-mono text-xs text-[#A8C7FA]">
                                                 {item.code || "—"}
                                             </p>
                                         </div>
@@ -2117,7 +2117,7 @@ export default function Subjects() {
                                     </div>
 
                                     {/* Audit & Governance Showcase (Matching University Design) */}
-                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-slate-950/30 px-3 py-2 text-[11px] text-slate-400">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-[#1B1C1E]/30 px-3 py-2 text-[11px] text-slate-400">
                                         <div className="flex items-center gap-1.5 min-w-0">
                                             <UserCheck size={12} className="text-emerald-400 shrink-0" />
                                             <span className="text-slate-500">Created:</span>
@@ -2132,7 +2132,7 @@ export default function Subjects() {
                                         </div>
                                         {item.updatedBy?.name && (
                                             <div className="flex items-center gap-1.5 min-w-0">
-                                                <RotateCcw size={11} className="text-cyan-400 shrink-0" />
+                                                <RotateCcw size={11} className="text-[#A8C7FA] shrink-0" />
                                                 <span className="text-slate-500">Updated:</span>
                                                 <span className="font-medium text-slate-200 truncate max-w-[120px]">
                                                     {item.updatedBy.name}
@@ -2157,7 +2157,7 @@ export default function Subjects() {
                                                 type="button"
                                                 onClick={() => openDialog("EDIT", item)}
                                                 aria-label={`Edit ${item.name}`}
-                                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+                                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45"
                                             >
                                                 <Pencil size={15} />
                                             </button>
@@ -2224,7 +2224,7 @@ export default function Subjects() {
                                         <button
                                             type="button"
                                             onClick={() => void loadData()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs sm:text-sm font-semibold text-cyan-300 hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-xs sm:text-sm font-semibold text-[#A8C7FA] hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={14} />
                                             Try Again
@@ -2250,7 +2250,7 @@ export default function Subjects() {
                                                 animate={{ opacity: 1, x: 0 }}
                                                 exit={{ opacity: 0 }}
                                                 transition={{ duration: 0.18 }}
-                                                className="group hover:bg-cyan-400/[0.035]"
+                                                className="group hover:bg-[#A8C7FA]/[0.035]"
                                             >
                                                 {/* Serial Number */}
                                                 <td className="px-5 py-4 text-xs text-slate-500">
@@ -2262,7 +2262,7 @@ export default function Subjects() {
                                                 {/* Subject Name & Audit Pill */}
                                                 <td className="px-4 py-4">
                                                     <div className="flex items-center gap-3">
-                                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                                             {initials}
                                                         </div>
                                                         <div className="min-w-0">
@@ -2290,7 +2290,7 @@ export default function Subjects() {
 
                                                 {/* Code Badge */}
                                                 <td className="px-4 py-4">
-                                                    <span className="inline-flex max-w-[160px] truncate rounded-lg border border-white/10 bg-white/[0.035] px-2.5 py-1 font-mono text-xs font-semibold text-cyan-300">
+                                                    <span className="inline-flex max-w-[160px] truncate rounded-lg border border-white/10 bg-white/[0.035] px-2.5 py-1 font-mono text-xs font-semibold text-[#A8C7FA]">
                                                         {item.code || "—"}
                                                     </span>
                                                 </td>
@@ -2352,7 +2352,7 @@ export default function Subjects() {
                                                                 onClick={() => openDialog("EDIT", item)}
                                                                 aria-label={`Edit ${item.name}`}
                                                                 title="Edit subject"
-                                                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+                                                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45"
                                                             >
                                                                 <Pencil size={15} />
                                                             </button>
@@ -2470,7 +2470,7 @@ export default function Subjects() {
                                         }
                                         className={`min-w-8 rounded-lg border px-2.5 py-1.5 text-xs transition ${
                                             currentPage === number
-                                                ? "border-cyan-300/40 bg-gradient-to-r from-violet-600 to-blue-500 font-semibold text-white"
+                                                ? "border-cyan-300/40 bg-gradient-to-r from-violet-600 to-[#8AB4F8] font-semibold text-white"
                                                 : "border-white/10 bg-white/[0.035] text-slate-300 hover:bg-white/10"
                                         }`}
                                     >

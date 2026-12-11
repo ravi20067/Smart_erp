@@ -73,10 +73,10 @@ export default function Login() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-white/10 bg-[#080e1c]/80 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10";
+    "w-full rounded-xl border border-white/10 bg-[#282A2C]/80 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#A8C7FA]/50 focus:ring-2 focus:ring-cyan-300/10";
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#070b17] text-slate-100">
+    <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
       <LandingHeader />
 
       <main className="relative isolate px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
@@ -98,21 +98,21 @@ export default function Login() {
             <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
               {/* Left: Brand panel */}
               <div className="relative hidden min-h-[650px] overflow-hidden border-r border-white/[0.07] bg-gradient-to-br from-cyan-500/[0.07] via-transparent to-violet-500/[0.09] p-10 lg:flex lg:flex-col lg:justify-between xl:p-14">
-                <div className="pointer-events-none absolute -left-20 top-20 h-80 w-80 rounded-full bg-cyan-400/[0.07] blur-[100px]" />
+                <div className="pointer-events-none absolute -left-20 top-20 h-80 w-80 rounded-full bg-[#A8C7FA]/[0.07] blur-[100px]" />
 
                 {/* Brand */}
                 <div className="relative">
                   <Link to="/" className="inline-flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/20 bg-gradient-to-br from-cyan-300/15 to-blue-500/10 shadow-lg shadow-cyan-950/20">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-300/15 to-[#8AB4F8]/10 shadow-lg shadow-cyan-950/20">
                       <GraduationCap
                         size={27}
-                        className="text-cyan-200"
+                        className="text-[#C2E7FF]"
                       />
                     </div>
 
                     <div>
                       <span className="block text-xl font-bold tracking-tight">
-                        Smart <span className="text-cyan-300">ERP</span>
+                        Smart <span className="text-[#A8C7FA]">ERP</span>
                       </span>
                       <span className="block text-xs text-slate-500">
                         Intelligent Campus Management
@@ -128,7 +128,7 @@ export default function Login() {
                   <div className="relative mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center">
                     <div className="absolute inset-5 rounded-full border border-cyan-300/[0.12]" />
                     <div className="absolute inset-12 rounded-full border border-violet-300/[0.14]" />
-                    <div className="absolute inset-[4.5rem] rounded-full border border-dashed border-cyan-300/20" />
+                    <div className="absolute inset-[4.5rem] rounded-full border border-dashed border-[#A8C7FA]/25" />
 
                     {!reduceMotion && (
                       <motion.div
@@ -142,12 +142,12 @@ export default function Login() {
                       />
                     )}
 
-                    <div className="relative flex h-36 w-36 items-center justify-center rounded-[2rem] border border-cyan-200/20 bg-[#0b1428]/90 shadow-2xl shadow-cyan-950/40">
+                    <div className="relative flex h-36 w-36 items-center justify-center rounded-[2rem] border border-cyan-200/20 bg-[#1E1F20]/90 shadow-2xl shadow-cyan-950/40">
                       <div className="absolute inset-3 rounded-[1.5rem] border border-white/[0.06]" />
                       <Workflow
                         size={64}
                         strokeWidth={1.25}
-                        className="text-cyan-200"
+                        className="text-[#C2E7FF]"
                       />
 
                       <div className="absolute -right-5 -top-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-300/20 bg-[#11182b] shadow-lg">
@@ -168,7 +168,7 @@ export default function Login() {
                 </div>
 
                 <div className="relative">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.05] px-3 py-1.5 text-xs font-medium text-cyan-200">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/20 bg-cyan-300/[0.05] px-3 py-1.5 text-xs font-medium text-[#C2E7FF]">
                     <Sparkles size={13} />
                     One platform. Connected workflows.
                   </span>
@@ -188,7 +188,7 @@ export default function Login() {
 
                   <div className="mt-7 flex flex-wrap gap-5 text-xs text-slate-400">
                     <span className="inline-flex items-center gap-2">
-                      <ShieldCheck size={15} className="text-cyan-300" />
+                      <ShieldCheck size={15} className="text-[#A8C7FA]" />
                       Role-based access
                     </span>
                     <span className="inline-flex items-center gap-2">
@@ -207,16 +207,16 @@ export default function Login() {
                     to="/"
                     className="mb-10 inline-flex items-center gap-3 lg:hidden"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/[0.08]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-cyan-300/[0.08]">
                       <GraduationCap
                         size={25}
-                        className="text-cyan-200"
+                        className="text-[#C2E7FF]"
                       />
                     </div>
 
                     <div>
                       <span className="block text-lg font-bold">
-                        Smart <span className="text-cyan-300">ERP</span>
+                        Smart <span className="text-[#A8C7FA]">ERP</span>
                       </span>
                       <span className="text-xs text-slate-500">
                         Campus Management
@@ -233,7 +233,7 @@ export default function Login() {
                     }}
                   >
                     <div className="mb-8">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.05] px-3 py-1.5 text-xs font-medium text-cyan-200">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/20 bg-cyan-300/[0.05] px-3 py-1.5 text-xs font-medium text-[#C2E7FF]">
                         <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
                         Welcome to your workspace
                       </span>
@@ -313,7 +313,7 @@ export default function Login() {
 
                           <Link
                             to="/contact"
-                            className="text-xs font-medium text-cyan-300 transition hover:text-cyan-200"
+                            className="text-xs font-medium text-[#A8C7FA] transition hover:text-[#C2E7FF]"
                           >
                             Need help signing in?
                           </Link>
@@ -353,7 +353,7 @@ export default function Login() {
                                 : "Show password"
                             }
                             aria-pressed={showPassword}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-500 transition hover:bg-white/[0.06] hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/40"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-500 transition hover:bg-white/[0.06] hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/40"
                           >
                             {showPassword ? (
                               <EyeOff size={18} />
@@ -368,7 +368,7 @@ export default function Login() {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-blue-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070b17] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                        className="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-[#8AB4F8] px-5 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-blue-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070b17] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                       >
                         {loading ? (
                           <>
@@ -420,7 +420,7 @@ export default function Login() {
                       Don't have your login credentials?{" "}
                       <Link
                         to="/contact"
-                        className="font-medium text-cyan-300 transition hover:text-cyan-200"
+                        className="font-medium text-[#A8C7FA] transition hover:text-[#C2E7FF]"
                       >
                         Contact support
                         <ArrowUpRight

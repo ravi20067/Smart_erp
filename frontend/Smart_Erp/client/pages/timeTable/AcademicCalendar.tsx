@@ -162,7 +162,7 @@ function DayTypeBadge({ type }: { type: CalendarDayType }) {
         case "SPECIAL":
         case "EVENT":
             return (
-                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold bg-cyan-500/20 text-[#A8C7FA] border border-cyan-500/30">
                     <Sparkles size={10} /> {type === "EVENT" ? "Event" : "Special"}
                 </span>
             );
@@ -634,10 +634,10 @@ export default function AcademicCalendarPage() {
                 </header>
 
                 {/* Calendar Selector / Setup Banner */}
-                <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-wrap items-center gap-3">
                         <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-                            <Presentation size={15} className="text-cyan-400" />
+                            <Presentation size={15} className="text-[#A8C7FA]" />
                             <span>Section:</span>
                         </div>
                         <div className="relative min-w-[180px]">
@@ -645,7 +645,7 @@ export default function AcademicCalendarPage() {
                                 aria-label="Select Section"
                                 value={selectedSectionId}
                                 onChange={(e) => setSelectedSectionId(Number(e.target.value) || "")}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
                             >
                                 <option value="">Select Section...</option>
                                 {sections.map((s) => (
@@ -666,7 +666,7 @@ export default function AcademicCalendarPage() {
                                 aria-label="Select Academic Year"
                                 value={selectedAcademicYearId}
                                 onChange={(e) => setSelectedAcademicYearId(Number(e.target.value) || "")}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
                             >
                                 <option value="">Select Academic Year...</option>
                                 {academicYears.map((ay) => (
@@ -718,12 +718,12 @@ export default function AcademicCalendarPage() {
                 </div>
 
                 {/* Month Navigation & Stats Banner */}
-                <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-3">
                         <h2 className="text-xl font-bold text-white">
                             {MONTH_NAMES[viewDate.getMonth()]} {viewDate.getFullYear()}
                         </h2>
-                        <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-slate-950/60 p-1">
+                        <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-[#282A2C]/90 p-1">
                             <button
                                 type="button"
                                 onClick={prevMonth}
@@ -768,9 +768,9 @@ export default function AcademicCalendarPage() {
                 </div>
 
                 {/* Calendar Grid Table */}
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl backdrop-blur-md">
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/90 shadow-2xl backdrop-blur-md">
                     {/* Weekday headers */}
-                    <div className="grid grid-cols-7 border-b border-white/10 bg-slate-950/70 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <div className="grid grid-cols-7 border-b border-white/10 bg-[#1E1F20]/85 text-center text-xs font-semibold uppercase tracking-wider text-slate-400">
                         {WEEK_DAYS.map((day) => (
                             <div key={day} className="py-3">
                                 {day}
@@ -790,7 +790,7 @@ export default function AcademicCalendarPage() {
                                     key={idx}
                                     onClick={() => handleCellClick(cell.dateStr)}
                                     className={`group relative min-h-[105px] cursor-pointer p-2.5 transition-all hover:bg-white/[0.04] ${
-                                        cell.isCurrentMonth ? "bg-slate-900/40" : "bg-slate-950/40 opacity-40"
+                                        cell.isCurrentMonth ? "bg-[#282A2C]/40" : "bg-[#1B1C1E]/40 opacity-40"
                                     } ${cell.isToday ? "ring-1 ring-inset ring-purple-400/50 bg-purple-500/[0.05]" : ""}`}
                                 >
                                     {/* Top cell row: day number + status icon */}
@@ -873,14 +873,14 @@ export default function AcademicCalendarPage() {
                 createPortal(
                     <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
                         <div
-                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+                            className="absolute inset-0 bg-[#1E1F20]/90 backdrop-blur-sm"
                             onClick={() => setIsCreateModalOpen(false)}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl"
+                            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl"
                         >
                             <header className="flex items-start justify-between border-b border-white/10 bg-gradient-to-r from-slate-900 via-slate-900 to-purple-950/40 p-5">
                                 <div className="flex items-center gap-3">
@@ -915,7 +915,7 @@ export default function AcademicCalendarPage() {
                                             setCreateForm((prev) => ({ ...prev, name: e.target.value }))
                                         }
                                         placeholder="e.g. Grade 10 - Section A Term 1 Calendar"
-                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-purple-400 focus:outline-none"
+                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-purple-400 focus:outline-none"
                                     />
                                     <FieldError>{createErrors.name}</FieldError>
                                 </div>
@@ -934,7 +934,7 @@ export default function AcademicCalendarPage() {
                                                         sectionId: Number(e.target.value) || "",
                                                     }))
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
                                             >
                                                 <option value="">Select Section...</option>
                                                 {sections.map((s) => (
@@ -961,7 +961,7 @@ export default function AcademicCalendarPage() {
                                                         academicYearId: Number(e.target.value) || "",
                                                     }))
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
                                             >
                                                 <option value="">Select Academic Year...</option>
                                                 {academicYears.map((ay) => (
@@ -987,7 +987,7 @@ export default function AcademicCalendarPage() {
                                             onChange={(e) =>
                                                 setCreateForm((prev) => ({ ...prev, startDate: e.target.value }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
                                         />
                                         <FieldError>{createErrors.startDate}</FieldError>
                                     </div>
@@ -1002,7 +1002,7 @@ export default function AcademicCalendarPage() {
                                             onChange={(e) =>
                                                 setCreateForm((prev) => ({ ...prev, endDate: e.target.value }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
                                         />
                                         <FieldError>{createErrors.endDate}</FieldError>
                                     </div>
@@ -1022,7 +1022,7 @@ export default function AcademicCalendarPage() {
                                                     defaultOpeningTime: e.target.value,
                                                 }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
                                         />
                                     </div>
 
@@ -1039,7 +1039,7 @@ export default function AcademicCalendarPage() {
                                                     defaultClosingTime: e.target.value,
                                                 }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
                                         />
                                     </div>
                                 </div>
@@ -1084,14 +1084,14 @@ export default function AcademicCalendarPage() {
                 createPortal(
                     <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
                         <div
-                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+                            className="absolute inset-0 bg-[#1E1F20]/90 backdrop-blur-sm"
                             onClick={() => setIsDayModalOpen(false)}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl"
+                            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl"
                         >
                             <header className="flex items-start justify-between border-b border-white/10 bg-gradient-to-r from-slate-900 via-slate-900 to-purple-950/40 p-5">
                                 <div className="flex items-center gap-3">
@@ -1130,7 +1130,7 @@ export default function AcademicCalendarPage() {
                                                         instructionDay: e.target.value === "OPEN",
                                                     }))
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
                                             >
                                                 <option value="OPEN">Open (Operating)</option>
                                                 <option value="CLOSED">Closed (No Classes)</option>
@@ -1152,7 +1152,7 @@ export default function AcademicCalendarPage() {
                                                         dayType: e.target.value as CalendarDayType,
                                                     }))
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
                                             >
                                                 {CALENDAR_DAY_TYPES.map((t) => (
                                                     <option key={t} value={t}>
@@ -1176,7 +1176,7 @@ export default function AcademicCalendarPage() {
                                         onChange={(e) =>
                                             setDayForm((prev) => ({ ...prev, title: e.target.value }))
                                         }
-                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-purple-400 focus:outline-none"
+                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-purple-400 focus:outline-none"
                                     />
                                 </div>
 
@@ -1214,7 +1214,7 @@ export default function AcademicCalendarPage() {
                                                     openingTime: e.target.value,
                                                 }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
                                         />
                                     </div>
 
@@ -1231,7 +1231,7 @@ export default function AcademicCalendarPage() {
                                                     closingTime: e.target.value,
                                                 }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
                                         />
                                     </div>
                                 </div>
@@ -1250,7 +1250,7 @@ export default function AcademicCalendarPage() {
                                                 appliedTimetableVersionId: e.target.value,
                                             }))
                                         }
-                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-purple-400 focus:outline-none"
+                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-purple-400 focus:outline-none"
                                     />
                                 </div>
 
@@ -1265,7 +1265,7 @@ export default function AcademicCalendarPage() {
                                                 instructionDay: e.target.checked,
                                             }))
                                         }
-                                        className="h-4 w-4 rounded border-white/20 bg-slate-950 text-purple-500 focus:ring-purple-400"
+                                        className="h-4 w-4 rounded border-white/20 bg-[#1B1C1E] text-purple-500 focus:ring-purple-400"
                                     />
                                     <label htmlFor="inst-day" className="text-xs text-slate-300 cursor-pointer">
                                         Count as Teaching / Instruction Day for Attendance

@@ -508,7 +508,7 @@ export default function StudentSecureAttendance() {
 
       {/* History Tab */}
       {activeTab === "HISTORY" ? (
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6 shadow-xl">
+        <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-4 sm:p-6 shadow-xl">
           <h2 className="mb-4 text-lg font-bold text-white">Attendance Records</h2>
           {historyLoading ? (
             <div className="flex h-32 items-center justify-center">
@@ -518,7 +518,7 @@ export default function StudentSecureAttendance() {
             <>
               <div className="space-y-3 md:hidden">
                 {historyList.map((item) => (
-                  <div key={item.id} className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-xs space-y-2">
+                  <div key={item.id} className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-4 text-xs space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-white text-sm">{item.subjectName}</span>
                       <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
@@ -586,14 +586,14 @@ export default function StudentSecureAttendance() {
         /* Workflow Container */
         <div className="mx-auto max-w-2xl">
           {/* 4-Step Ordered Breadcrumb */}
-          <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-slate-900/60 p-3 text-xs font-semibold text-slate-400 sm:grid-cols-4 sm:gap-1">
+          <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-[#282A2C]/80 p-3 text-xs font-semibold text-slate-400 sm:grid-cols-4 sm:gap-1">
             <span className={`rounded-xl px-2.5 py-1.5 text-center ${currentStep === "FACE_LIVENESS" ? "bg-blue-600/20 text-blue-300 border border-blue-500/30" : facePassed ? "text-emerald-400" : ""}`}>
               1. Liveness &amp; Face
             </span>
             <span className={`rounded-xl px-2.5 py-1.5 text-center ${currentStep === "SCAN_TEACHER_QR" ? "bg-blue-600/20 text-blue-300 border border-blue-500/30" : currentStep === "HANDSHAKE" || currentStep === "ATTENDANCE_SUCCESS" ? "text-emerald-400" : ""}`}>
               2. Scan QR
             </span>
-            <span className={`rounded-xl px-2.5 py-1.5 text-center ${currentStep === "HANDSHAKE" ? "bg-cyan-600/20 text-cyan-300 border border-cyan-500/30" : currentStep === "ATTENDANCE_SUCCESS" ? "text-emerald-400" : ""}`}>
+            <span className={`rounded-xl px-2.5 py-1.5 text-center ${currentStep === "HANDSHAKE" ? "bg-cyan-600/20 text-[#A8C7FA] border border-cyan-500/30" : currentStep === "ATTENDANCE_SUCCESS" ? "text-emerald-400" : ""}`}>
               3. WebRTC Token
             </span>
             <span className={`rounded-xl px-2.5 py-1.5 text-center ${currentStep === "ATTENDANCE_SUCCESS" ? "bg-emerald-600/20 text-emerald-300 border border-emerald-500/30" : ""}`}>
@@ -603,7 +603,7 @@ export default function StudentSecureAttendance() {
 
           {/* STEP 1: Liveness Checking & Old Embedded Template Verification */}
           {currentStep === "FACE_LIVENESS" && (
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6 shadow-xl">
+            <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-5 sm:p-6 shadow-xl">
               {verificationSession ? (
                 <div className="text-center">
                   <div className="mb-3">
@@ -624,7 +624,7 @@ export default function StudentSecureAttendance() {
                       muted
                       className="h-full w-full object-cover -scale-x-100"
                     />
-                    <div className="pointer-events-none absolute inset-0 rounded-full border-2 border-cyan-400/40 animate-ping" />
+                    <div className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#A8C7FA]/40 animate-ping" />
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
@@ -670,7 +670,7 @@ export default function StudentSecureAttendance() {
                       <RefreshCw className="h-6 w-6 animate-spin text-blue-400" />
                     </div>
                   ) : activeSessions.length === 0 ? (
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-8 text-center text-slate-400">
+                    <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/80 p-8 text-center text-slate-400">
                       <BookOpen size={32} className="mx-auto mb-2 opacity-40" />
                       <p className="text-sm font-semibold text-slate-300">No Active Class Session Right Now</p>
                       <p className="mt-1 text-xs">
@@ -682,7 +682,7 @@ export default function StudentSecureAttendance() {
                       {activeSessions.map((sess) => (
                         <div
                           key={sess.sessionUuid}
-                          className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 sm:flex-row sm:items-center"
+                          className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-4 sm:flex-row sm:items-center"
                         >
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
@@ -693,7 +693,7 @@ export default function StudentSecureAttendance() {
                                 </span>
                               )}
                               {!sess.alreadyMarked && sess.faceVerified && (
-                                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-bold text-cyan-300">
+                                <span className="rounded-full border border-cyan-500/30 bg-[#004A77]/45 px-2 py-0.5 text-[10px] font-bold text-[#A8C7FA]">
                                   FACE VERIFIED
                                 </span>
                               )}
@@ -736,7 +736,7 @@ export default function StudentSecureAttendance() {
 
           {/* STEP 2: Scan Teacher QR (Unlocked ONLY after Liveness + Enrolled Face Verification Passes) */}
           {currentStep === "SCAN_TEACHER_QR" && (
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6 text-center shadow-xl">
+            <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-5 sm:p-6 text-center shadow-xl">
               <div className="mb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
                   Step 2 of 4 • Biometric Verified{identityScore ? ` (${(identityScore * 100).toFixed(0)}% Match)` : ""}
@@ -781,8 +781,8 @@ export default function StudentSecureAttendance() {
 
           {/* STEP 3: Direct WebRTC Handshake + Teacher Final Signed Attendance Token */}
           {currentStep === "HANDSHAKE" && (
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8 sm:p-10 text-center">
-              <Wifi size={48} className="mx-auto mb-4 animate-bounce text-cyan-400" />
+            <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/80 p-8 sm:p-10 text-center">
+              <Wifi size={48} className="mx-auto mb-4 animate-bounce text-[#A8C7FA]" />
               <h2 className="text-xl font-bold text-white">WebRTC Local / Hotspot Handshake</h2>
               <p className="mt-2 text-xs text-slate-300">{webrtcStage}</p>
               <p className="mt-2 text-[11px] text-slate-500">
@@ -808,12 +808,12 @@ export default function StudentSecureAttendance() {
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
                 {identityScore && (
-                  <div className="rounded-xl bg-slate-900/60 px-3.5 py-2 text-emerald-400 border border-emerald-500/30">
+                  <div className="rounded-xl bg-[#282A2C]/80 px-3.5 py-2 text-emerald-400 border border-emerald-500/30">
                     Face Match: {(identityScore * 100).toFixed(1)}%
                   </div>
                 )}
                 {receiptId && (
-                  <div className="rounded-xl bg-slate-900/60 px-3.5 py-2 text-cyan-300 border border-cyan-500/30">
+                  <div className="rounded-xl bg-[#282A2C]/80 px-3.5 py-2 text-[#A8C7FA] border border-cyan-500/30">
                     Token Receipt: {receiptId}
                   </div>
                 )}

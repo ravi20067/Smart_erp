@@ -84,9 +84,9 @@ export default function DeanDashboard() {
                             <p className="mt-0.5 text-xs font-semibold text-white">Grade A++</p>
                         </div>
                         <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-3.5 backdrop-blur-md">
-                            <Activity className="mb-2 text-cyan-300" size={20} />
+                            <Activity className="mb-2 text-[#A8C7FA]" size={20} />
                             <p className="text-[11px] text-slate-400">Curriculum</p>
-                            <p className="mt-0.5 text-xs font-semibold text-cyan-300">92% On Pace</p>
+                            <p className="mt-0.5 text-xs font-semibold text-[#A8C7FA]">92% On Pace</p>
                         </div>
                     </div>
                 </div>
@@ -94,22 +94,22 @@ export default function DeanDashboard() {
 
             {/* KPI Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-violet-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-violet-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <span className="text-xs font-medium text-slate-400">Total Departments</span>
                     <p className="mt-3 text-2xl font-bold text-white">8</p>
                     <p className="mt-1 text-[11px] text-emerald-400">All Academic Units Active</p>
                 </div>
-                <div className="rounded-2xl border border-cyan-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-[#A8C7FA]/25 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <span className="text-xs font-medium text-slate-400">Total Faculty Members</span>
                     <p className="mt-3 text-2xl font-bold text-white">164</p>
-                    <p className="mt-1 text-[11px] text-cyan-300">14 Dept. Chairs &amp; Professors</p>
+                    <p className="mt-1 text-[11px] text-[#A8C7FA]">14 Dept. Chairs &amp; Professors</p>
                 </div>
-                <div className="rounded-2xl border border-blue-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-blue-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <span className="text-xs font-medium text-slate-400">Enrolled Students</span>
                     <p className="mt-3 text-2xl font-bold text-white">2,480</p>
                     <p className="mt-1 text-[11px] text-slate-400">Across 12 Degree Programs</p>
                 </div>
-                <div className="rounded-2xl border border-amber-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-amber-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <span className="text-xs font-medium text-slate-400">Research Grants Active</span>
                     <p className="mt-3 text-2xl font-bold text-white">18</p>
                     <p className="mt-1 text-[11px] text-amber-300">₹4.2 Cr In Funded Projects</p>
@@ -117,7 +117,7 @@ export default function DeanDashboard() {
             </div>
 
             {/* Department Progress Table */}
-            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 backdrop-blur-xl space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-5 backdrop-blur-xl space-y-4">
                 <div className="flex items-center justify-between">
                     <div>
                         <h3 className="text-sm font-bold text-white">Constituent Department Health</h3>
@@ -142,7 +142,7 @@ export default function DeanDashboard() {
                                     <td className="py-3 font-medium text-white">{d.name}</td>
                                     <td className="py-3">{d.faculty} Faculty</td>
                                     <td className="py-3">{d.students} Students</td>
-                                    <td className="py-3 text-cyan-300 font-semibold">{d.completion}</td>
+                                    <td className="py-3 text-[#A8C7FA] font-semibold">{d.completion}</td>
                                     <td className="py-3 text-right">
                                         <span className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-semibold ${
                                             d.status === "OPTIMAL"

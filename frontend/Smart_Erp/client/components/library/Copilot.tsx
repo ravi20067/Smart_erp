@@ -48,7 +48,7 @@ export default function LibraryCopilot() {
                             border-slate-300
                             dark:border-slate-700
                             bg-white
-                            dark:bg-slate-900
+                            dark:bg-[#282A2C]
                             focus:outline-none
                             focus:ring-2
                             focus:ring-primary

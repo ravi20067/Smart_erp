@@ -189,11 +189,11 @@ export default function FaceEnrollModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-lg rounded-3xl border border-slate-800 bg-slate-900 p-6 text-white shadow-2xl my-auto">
+      <div className="relative w-full max-w-lg rounded-3xl border border-slate-800 bg-[#282A2C] p-6 text-white shadow-2xl my-auto">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-cyan-500/10 p-2 text-cyan-400">
+            <div className="rounded-xl bg-[#004A77]/45 p-2 text-[#A8C7FA]">
               <ShieldCheck size={22} />
             </div>
             <div>
@@ -210,7 +210,7 @@ export default function FaceEnrollModal({
         </div>
 
         {/* Student Info */}
-        <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-950/50 p-4">
+        <div className="mt-4 rounded-2xl border border-slate-800 bg-[#282A2C]/80 p-4">
           <p className="text-xs text-slate-400">Student Profile</p>
           <p className="text-base font-bold text-white">{studentName}</p>
           <p className="text-xs text-slate-400 font-mono">
@@ -219,7 +219,7 @@ export default function FaceEnrollModal({
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {loading ? (
-              <Loader2 size={16} className="animate-spin text-cyan-400" />
+              <Loader2 size={16} className="animate-spin text-[#A8C7FA]" />
             ) : status?.hasEnrolledFace ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
                 <CheckCircle2 size={14} /> Biometric Enrolled ({status.dimension || 128}-D {status.algorithm || "SFACE"})
@@ -235,7 +235,7 @@ export default function FaceEnrollModal({
         {/* Action Controls */}
         <div className="mt-5 space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
           {/* Method 1: Enroll from Registered Photo */}
-          <div className="rounded-2xl border border-slate-800/80 bg-slate-950/30 p-4">
+          <div className="rounded-2xl border border-slate-800/80 bg-[#1B1C1E]/30 p-4">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Method 1: Instant Profile Photo Extraction
             </h4>
@@ -245,7 +245,7 @@ export default function FaceEnrollModal({
             <button
               onClick={handleEnrollFromProfilePhoto}
               disabled={actionLoading || !status?.hasProfilePhoto}
-              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-xs font-semibold text-slate-950 shadow-md shadow-cyan-500/20 hover:brightness-110 disabled:opacity-50"
+              className="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-[#8AB4F8] px-4 py-2 text-xs font-semibold text-slate-950 shadow-md shadow-cyan-500/20 hover:brightness-110 disabled:opacity-50"
             >
               {actionLoading ? <Loader2 size={14} className="animate-spin" /> : <Camera size={14} />}
               {status?.hasProfilePhoto ? "Enroll from Registered Photo" : "No Registered Photo on File"}
@@ -253,7 +253,7 @@ export default function FaceEnrollModal({
           </div>
 
           {/* Method 2: Live Supervised Webcam Capture */}
-          <div className="rounded-2xl border border-slate-800/80 bg-slate-950/30 p-4">
+          <div className="rounded-2xl border border-slate-800/80 bg-[#1B1C1E]/30 p-4">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Method 2: Live Supervised Desk Capture
             </h4>
@@ -270,7 +270,7 @@ export default function FaceEnrollModal({
                   <button
                     type="button"
                     onClick={captureFromWebcam}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-[#A8C7FA]"
                   >
                     <Camera size={14} /> Capture Portrait
                   </button>
@@ -314,7 +314,7 @@ export default function FaceEnrollModal({
                 type="button"
                 onClick={startWebcam}
                 disabled={actionLoading}
-                className="mt-3 inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20"
+                className="mt-3 inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-[#004A77]/45 px-4 py-2 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20"
               >
                 <Video size={14} /> Open Webcam Capture
               </button>
@@ -322,7 +322,7 @@ export default function FaceEnrollModal({
           </div>
 
           {/* Method 3: Upload Dedicated Face Photo */}
-          <div className="rounded-2xl border border-slate-800/80 bg-slate-950/30 p-4">
+          <div className="rounded-2xl border border-slate-800/80 bg-[#1B1C1E]/30 p-4">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Method 3: Upload High-Resolution Portrait
             </h4>

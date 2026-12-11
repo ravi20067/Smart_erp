@@ -203,10 +203,10 @@ const accentStyles: Record<
     { text: string; border: string; icon: string; glow: string; dot: string }
 > = {
     cyan: {
-        text: "text-cyan-300",
-        border: "hover:border-cyan-400/25",
-        icon: "border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300",
-        glow: "bg-cyan-400/[0.09]",
+        text: "text-[#A8C7FA]",
+        border: "hover:border-[#A8C7FA]/30",
+        icon: "border-[#A8C7FA]/25 bg-[#A8C7FA]/[0.08] text-[#A8C7FA]",
+        glow: "bg-[#A8C7FA]/[0.09]",
         dot: "bg-cyan-300",
     },
     violet: {
@@ -257,7 +257,7 @@ function SectionHeading({
 }) {
     return (
         <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/15 bg-cyan-400/[0.05] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300 sm:text-xs">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.05] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8C7FA] sm:text-xs">
                 <Sparkles size={13} />
                 {eyebrow}
             </div>
@@ -286,7 +286,7 @@ export default function Solutions() {
         };
 
     return (
-        <div className="min-h-screen overflow-hidden bg-[#070b16] text-slate-100">
+        <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
             <LandingHeader />
 
             <main>
@@ -304,7 +304,7 @@ export default function Solutions() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.65, ease: "easeOut" }}
                         >
-                            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">
+                            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/25 bg-[#A8C7FA]/[0.06] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#A8C7FA]">
                                 <Building2 size={14} />
                                 Solutions for education
                             </div>
@@ -326,7 +326,7 @@ export default function Solutions() {
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                                 <a
                                     href="#solutions"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-cyan-500/20"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-5 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-cyan-500/20"
                                 >
                                     Explore solutions
                                     <ArrowRight size={16} />
@@ -351,7 +351,7 @@ export default function Solutions() {
                                         key={item}
                                         className="inline-flex items-center gap-2 text-xs text-slate-400 sm:text-sm"
                                     >
-                                        <Check size={14} className="text-cyan-300" />
+                                        <Check size={14} className="text-[#A8C7FA]" />
                                         {item}
                                     </span>
                                 ))}
@@ -372,7 +372,7 @@ export default function Solutions() {
                             <div className="relative rounded-3xl border border-white/10 bg-[#0c1322]/90 p-4 shadow-2xl shadow-black/30 backdrop-blur-2xl sm:p-6">
                                 <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-200">
+                                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-[#A8C7FA]/[0.08] text-[#C2E7FF]">
                                             <School size={22} />
                                         </div>
                                         <div>
@@ -395,8 +395,8 @@ export default function Solutions() {
                                             title: "Academics",
                                             detail: "Courses & sections",
                                             icon: GraduationCap,
-                                            color: "text-cyan-300",
-                                            border: "border-cyan-400/15",
+                                            color: "text-[#A8C7FA]",
+                                            border: "border-[#A8C7FA]/20",
                                         },
                                         {
                                             title: "People",
@@ -447,7 +447,7 @@ export default function Solutions() {
                                     })}
                                 </div>
 
-                                <div className="mt-4 rounded-2xl border border-white/[0.08] bg-slate-950/40 p-4">
+                                <div className="mt-4 rounded-2xl border border-white/[0.08] bg-[#1B1C1E]/40 p-4">
                                     <div className="flex items-center gap-3">
                                         <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/[0.07] text-violet-200">
                                             <Bot size={20} />
@@ -559,7 +559,7 @@ export default function Solutions() {
                         <div className="mt-8 text-center">
                             <Link
                                 to="/modules"
-                                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-5 py-3 text-sm font-medium text-slate-300 transition hover:border-cyan-400/20 hover:bg-white/[0.05] hover:text-white"
+                                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] px-5 py-3 text-sm font-medium text-slate-300 transition hover:border-[#A8C7FA]/25 hover:bg-white/[0.05] hover:text-white"
                             >
                                 View all modules
                                 <ArrowUpRight size={15} />
@@ -592,7 +592,7 @@ export default function Solutions() {
                                         className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 sm:p-7"
                                     >
                                         <div className="flex items-start gap-4">
-                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.06] text-cyan-300">
+                                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.06] text-[#A8C7FA]">
                                                 <Icon size={22} />
                                             </div>
                                             <div>
@@ -613,7 +613,7 @@ export default function Solutions() {
                                                 >
                                                     <Check
                                                         size={14}
-                                                        className="mt-0.5 shrink-0 text-cyan-300"
+                                                        className="mt-0.5 shrink-0 text-[#A8C7FA]"
                                                     />
                                                     {point}
                                                 </div>
@@ -630,7 +630,7 @@ export default function Solutions() {
                 <section className="px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
                     <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
                         <motion.div {...reveal}>
-                            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-cyan-300">
+                            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-[#A8C7FA]">
                                 <Workflow size={15} />
                                 Connected workflows
                             </div>
@@ -646,9 +646,9 @@ export default function Solutions() {
                                 information your institution needs.
                             </p>
 
-                            <div className="mt-7 rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.035] p-5">
+                            <div className="mt-7 rounded-2xl border border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.035] p-5">
                                 <div className="flex items-center gap-3">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.07] text-cyan-300">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-[#A8C7FA]/[0.07] text-[#A8C7FA]">
                                         <LockKeyhole size={19} />
                                     </div>
                                     <div>
@@ -665,7 +665,7 @@ export default function Solutions() {
 
                             <Link
                                 to="/features"
-                                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:gap-3"
+                                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition hover:gap-3"
                             >
                                 Discover platform features
                                 <ArrowRight size={16} />
@@ -673,7 +673,7 @@ export default function Solutions() {
                         </motion.div>
 
                         <div className="relative space-y-4">
-                            <div className="absolute bottom-10 left-[21px] top-10 w-px bg-gradient-to-b from-cyan-400/40 via-violet-400/30 to-transparent" />
+                            <div className="absolute bottom-10 left-[21px] top-10 w-px bg-gradient-to-b from-[#A8C7FA]/40 via-violet-400/30 to-transparent" />
 
                             {workflowSteps.map((step, index) => {
                                 const Icon = step.icon;
@@ -688,7 +688,7 @@ export default function Solutions() {
                                         }}
                                         className="relative flex gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:gap-5 sm:p-6"
                                     >
-                                        <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-[#0b1220] text-cyan-300">
+                                        <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-[#1E1F20] text-[#A8C7FA]">
                                             <Icon size={20} />
                                         </div>
 
@@ -752,7 +752,7 @@ export default function Solutions() {
 
                             <Link
                                 to="/ai-automation"
-                                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-400 to-blue-500 px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+                                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-400 to-[#8AB4F8] px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5"
                             >
                                 Explore AI & Automation
                                 <ArrowRight size={16} />
@@ -780,8 +780,8 @@ export default function Solutions() {
                             </div>
 
                             <div className="relative mt-5 space-y-4">
-                                <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-sm border border-cyan-400/15 bg-cyan-400/[0.06] p-4">
-                                    <p className="text-xs text-cyan-200">You · Hinglish</p>
+                                <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-sm border border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.06] p-4">
+                                    <p className="text-xs text-[#C2E7FF]">You · Hinglish</p>
                                     <p className="mt-2 text-sm leading-6 text-slate-300">
                                         Mujhe academic administration ka workflow samjhao.
                                     </p>
@@ -804,8 +804,8 @@ export default function Solutions() {
                                     </div>
                                 </div>
 
-                                <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-slate-950/50 p-3">
-                                    <Zap size={16} className="text-cyan-300" />
+                                <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#282A2C]/80 p-3">
+                                    <Zap size={16} className="text-[#A8C7FA]" />
                                     <p className="text-xs leading-5 text-slate-400">
                                         Illustrative preview. Live AI responses require the
                                         configured AI service.
@@ -883,7 +883,7 @@ export default function Solutions() {
 
                         <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
                             <div className="max-w-2xl">
-                                <div className="mb-4 text-cyan-300">
+                                <div className="mb-4 text-[#A8C7FA]">
                                     <Sparkles size={25} />
                                 </div>
                                 <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -898,7 +898,7 @@ export default function Solutions() {
                             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                                 <Link
                                     to="/book-demo"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-5 py-3.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
                                 >
                                     Explore Smart ERP
                                     <ArrowRight size={16} />

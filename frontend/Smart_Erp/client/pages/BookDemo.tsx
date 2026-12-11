@@ -123,12 +123,12 @@ export default function BookDemo() {
     }
 
     const inputClass =
-        "w-full rounded-xl border border-white/10 bg-[#090f20]/90 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10";
+        "w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#A8C7FA]/50 focus:ring-2 focus:ring-cyan-300/10";
 
     const labelClass = "mb-2 block text-sm font-medium text-slate-300";
 
     return (
-        <div className="min-h-screen overflow-hidden bg-[#070b17] text-slate-100">
+        <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
             <LandingHeader />
 
             <main>
@@ -147,7 +147,7 @@ export default function BookDemo() {
                             transition={{ duration: 0.6 }}
                             className="mx-auto max-w-3xl text-center"
                         >
-                            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-4 py-2 text-sm font-medium text-cyan-200">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/25 bg-cyan-300/[0.07] px-4 py-2 text-sm font-medium text-[#C2E7FF]">
                                 <Sparkles size={15} />
                                 Experience Smart ERP
                             </span>
@@ -167,15 +167,15 @@ export default function BookDemo() {
 
                             <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-400">
                                 <span className="inline-flex items-center gap-2">
-                                    <CheckCircle2 size={16} className="text-cyan-300" />
+                                    <CheckCircle2 size={16} className="text-[#A8C7FA]" />
                                     Institution-focused walkthrough
                                 </span>
                                 <span className="inline-flex items-center gap-2">
-                                    <CheckCircle2 size={16} className="text-cyan-300" />
+                                    <CheckCircle2 size={16} className="text-[#A8C7FA]" />
                                     Explore relevant modules
                                 </span>
                                 <span className="inline-flex items-center gap-2">
-                                    <CheckCircle2 size={16} className="text-cyan-300" />
+                                    <CheckCircle2 size={16} className="text-[#A8C7FA]" />
                                     Discuss your requirements
                                 </span>
                             </div>
@@ -198,8 +198,8 @@ export default function BookDemo() {
                             <div className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-blue-400/[0.09] blur-[80px]" />
 
                             <div className="relative">
-                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.08]">
-                                    <GraduationCap size={29} className="text-cyan-200" />
+                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-cyan-300/[0.08]">
+                                    <GraduationCap size={29} className="text-[#C2E7FF]" />
                                 </div>
 
                                 <h2 className="mt-6 text-3xl font-bold leading-tight">
@@ -214,7 +214,7 @@ export default function BookDemo() {
                                 <div className="mt-8 space-y-5">
                                     <div className="flex gap-4">
                                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
-                                            <Layers3 size={19} className="text-cyan-200" />
+                                            <Layers3 size={19} className="text-[#C2E7FF]" />
                                         </div>
                                         <div>
                                             <h3 className="font-medium">Explore ERP modules</h3>
@@ -252,9 +252,9 @@ export default function BookDemo() {
                                     </div>
                                 </div>
 
-                                <div className="mt-9 rounded-2xl border border-white/10 bg-[#080d1b]/70 p-5">
+                                <div className="mt-9 rounded-2xl border border-white/10 bg-[#1E1F20]/70 p-5">
                                     <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-                                        <ShieldCheck size={17} className="text-cyan-300" />
+                                        <ShieldCheck size={17} className="text-[#A8C7FA]" />
                                         Your institution's requirements
                                     </div>
                                     <p className="mt-2 text-sm leading-6 text-slate-400">
@@ -266,7 +266,7 @@ export default function BookDemo() {
 
                                 <Link
                                     to="/solutions"
-                                    className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-cyan-300 transition hover:text-cyan-200"
+                                    className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#A8C7FA] transition hover:text-[#C2E7FF]"
                                 >
                                     Explore our solutions
                                     <ArrowUpRight size={16} />
@@ -284,7 +284,7 @@ export default function BookDemo() {
                             className="rounded-3xl border border-white/10 bg-white/[0.025] p-5 backdrop-blur-xl sm:p-8 lg:p-10"
                         >
                             <div className="mb-8">
-                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A8C7FA]">
                                     Demo request
                                 </p>
                                 <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
@@ -299,7 +299,7 @@ export default function BookDemo() {
                                 {/* Personal information */}
                                 <div>
                                     <h3 className="mb-5 flex items-center gap-2 font-semibold">
-                                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-cyan-200">
+                                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-[#C2E7FF]">
                                             01
                                         </span>
                                         Contact information
@@ -308,7 +308,7 @@ export default function BookDemo() {
                                     <div className="grid gap-5 sm:grid-cols-2">
                                         <div>
                                             <label htmlFor="demo-name" className={labelClass}>
-                                                Full name <span className="text-cyan-300">*</span>
+                                                Full name <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             <input
                                                 id="demo-name"
@@ -325,7 +325,7 @@ export default function BookDemo() {
 
                                         <div>
                                             <label htmlFor="demo-email" className={labelClass}>
-                                                Work email <span className="text-cyan-300">*</span>
+                                                Work email <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             <input
                                                 id="demo-email"
@@ -360,7 +360,7 @@ export default function BookDemo() {
 
                                         <div>
                                             <label htmlFor="demo-role" className={labelClass}>
-                                                Your role <span className="text-cyan-300">*</span>
+                                                Your role <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             <select
                                                 id="demo-role"
@@ -398,7 +398,7 @@ export default function BookDemo() {
                                 {/* Institution details */}
                                 <div>
                                     <h3 className="mb-5 flex items-center gap-2 font-semibold">
-                                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-cyan-200">
+                                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-[#C2E7FF]">
                                             02
                                         </span>
                                         Institution details
@@ -411,7 +411,7 @@ export default function BookDemo() {
                                                 className={labelClass}
                                             >
                                                 Institution name{" "}
-                                                <span className="text-cyan-300">*</span>
+                                                <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             <input
                                                 id="demo-institution"
@@ -435,7 +435,7 @@ export default function BookDemo() {
                                                     className={labelClass}
                                                 >
                                                     Institution type{" "}
-                                                    <span className="text-cyan-300">*</span>
+                                                    <span className="text-[#A8C7FA]">*</span>
                                                 </label>
                                                 <select
                                                     id="demo-institution-type"
@@ -493,7 +493,7 @@ export default function BookDemo() {
                                 {/* Demo preferences */}
                                 <div>
                                     <h3 className="mb-5 flex items-center gap-2 font-semibold">
-                                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-cyan-200">
+                                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-[#C2E7FF]">
                                             03
                                         </span>
                                         Demo preferences
@@ -523,7 +523,7 @@ export default function BookDemo() {
                                                                 size={20}
                                                                 className={
                                                                     selected
-                                                                        ? "text-cyan-200"
+                                                                        ? "text-[#C2E7FF]"
                                                                         : "text-slate-400"
                                                                 }
                                                             />
@@ -532,7 +532,7 @@ export default function BookDemo() {
                                                         {selected && (
                                                             <CheckCircle2
                                                                 size={19}
-                                                                className="text-cyan-300"
+                                                                className="text-[#A8C7FA]"
                                                             />
                                                         )}
                                                     </div>
@@ -616,7 +616,7 @@ export default function BookDemo() {
                                     <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                                         <div>
                                             <h3 className="flex items-center gap-2 font-semibold">
-                                                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-cyan-200">
+                                                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-[#C2E7FF]">
                                                     04
                                                 </span>
                                                 Modules to explore
@@ -626,7 +626,7 @@ export default function BookDemo() {
                                             </p>
                                         </div>
 
-                                        <span className="text-xs text-cyan-200">
+                                        <span className="text-xs text-[#C2E7FF]">
                                             {form.selectedModules.length} selected
                                         </span>
                                     </div>
@@ -643,7 +643,7 @@ export default function BookDemo() {
                                                     key={module}
                                                     htmlFor={checkboxId}
                                                     className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${selected
-                                                            ? "border-cyan-300/30 bg-cyan-300/[0.06]"
+                                                            ? "border-[#A8C7FA]/35 bg-cyan-300/[0.06]"
                                                             : "border-white/[0.08] bg-white/[0.015] hover:border-white/20"
                                                         }`}
                                                 >
@@ -668,7 +668,7 @@ export default function BookDemo() {
                                 {/* Requirements */}
                                 <div>
                                     <h3 className="mb-5 flex items-center gap-2 font-semibold">
-                                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-cyan-200">
+                                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-[#C2E7FF]">
                                             05
                                         </span>
                                         Additional requirements
@@ -715,7 +715,7 @@ export default function BookDemo() {
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+                                    className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-[#8AB4F8] px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
                                 >
                                     Request a demo
                                     <ArrowRight

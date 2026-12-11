@@ -221,7 +221,7 @@ function StatusBadge({ active }: { active: boolean }) {
 function TypeBadge({ type }: { type: ScholarshipType }) {
     let classes = "border-violet-400/25 bg-violet-500/10 text-violet-300";
     if (type === "ENROLLMENT") {
-        classes = "border-cyan-400/25 bg-cyan-500/10 text-cyan-300";
+        classes = "border-[#A8C7FA]/30 bg-[#004A77]/45 text-[#A8C7FA]";
     } else if (type === "ONE_TIME") {
         classes = "border-amber-400/25 bg-amber-500/10 text-amber-300";
     }
@@ -244,7 +244,7 @@ function GlassCard({
 }) {
     return (
         <div
-            className={`overflow-hidden rounded-2xl border border-white/10 bg-slate-900/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl ${className}`}
+            className={`overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl ${className}`}
         >
             {children}
         </div>
@@ -470,7 +470,7 @@ function ScholarshipDialog({
                 onClick={() => {
                     if (!busy) onClose();
                 }}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
 
             {/* Dialog Container */}
@@ -482,12 +482,12 @@ function ScholarshipDialog({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 14 }}
                 transition={{ duration: 0.2 }}
-                className="relative z-10 flex max-h-[94vh] sm:max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/80"
+                className="relative z-10 flex max-h-[94vh] sm:max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl shadow-black/80"
             >
                 {/* Header */}
-                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-900/95 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
+                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#282A2C]/95 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
                     <div className="min-w-0">
-                        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Finance & Grants · Financial Aid
                         </p>
                         <h2
@@ -552,7 +552,7 @@ function ScholarshipDialog({
                                         <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
                                             Are you sure you want to permanently delete scholarship{" "}
                                             <strong className="text-white">{scholarship?.name}</strong>{" "}
-                                            (<span className="font-mono text-cyan-300">{scholarship?.code}</span>)?
+                                            (<span className="font-mono text-[#A8C7FA]">{scholarship?.code}</span>)?
                                         </p>
                                     </div>
                                 </div>
@@ -580,10 +580,10 @@ function ScholarshipDialog({
                                                 htmlFor="scholarship-university"
                                                 className="text-xs font-semibold text-slate-300"
                                             >
-                                                Institutional University <span className="text-cyan-400">*</span>
+                                                Institutional University <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             {universitiesLoading && (
-                                                <span className="flex items-center gap-1 text-[11px] text-cyan-400">
+                                                <span className="flex items-center gap-1 text-[11px] text-[#A8C7FA]">
                                                     <LoaderCircle size={11} className="animate-spin" /> Loading universities...
                                                 </span>
                                             )}
@@ -603,20 +603,20 @@ function ScholarshipDialog({
                                                     setDialogError("");
                                                 }}
                                                 disabled={busy || universitiesLoading || universities.length === 0}
-                                                className={`w-full appearance-none rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition ${
+                                                className={`w-full appearance-none rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition ${
                                                     fieldErrors.universityId
                                                         ? "border-rose-500/60 focus:border-rose-400"
                                                         : "border-white/10 focus:border-cyan-400/60"
                                                 }`}
                                             >
-                                                <option value="" className="bg-slate-900 text-slate-400">
+                                                <option value="" className="bg-[#282A2C] text-slate-400">
                                                     Select university...
                                                 </option>
                                                 {universities.map((uni) => (
                                                     <option
                                                         key={uni.id}
                                                         value={uni.id}
-                                                        className="bg-slate-900 text-white"
+                                                        className="bg-[#282A2C] text-white"
                                                     >
                                                         {uni.name} ({uni.code || `ID #${uni.id}`})
                                                     </option>
@@ -628,13 +628,13 @@ function ScholarshipDialog({
                                     </div>
                                 ) : (
                                     /* Read-only hierarchy card in EDIT / VIEW */
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-1">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-1">
                                         <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                             Institutional University Context
                                         </p>
                                         <div className="flex items-center justify-between text-xs pt-1">
                                             <div className="flex items-center gap-2">
-                                                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-300">
+                                                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#004A77]/45 text-[#A8C7FA]">
                                                     <Building2 size={14} />
                                                 </div>
                                                 <div>
@@ -646,7 +646,7 @@ function ScholarshipDialog({
                                                     </p>
                                                 </div>
                                             </div>
-                                            <span className="rounded-md border border-cyan-400/20 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] text-cyan-200">
+                                            <span className="rounded-md border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-0.5 font-mono text-[11px] text-[#C2E7FF]">
                                                 Prefix: {prefix || scholarship?.university?.code || "—"}
                                             </span>
                                         </div>
@@ -660,7 +660,7 @@ function ScholarshipDialog({
                                             htmlFor="scholarship-name"
                                             className="text-xs font-semibold text-slate-300"
                                         >
-                                            Scholarship Program Name <span className="text-cyan-400">*</span>
+                                            Scholarship Program Name <span className="text-[#A8C7FA]">*</span>
                                         </label>
                                         <span className="text-[11px] text-slate-500">{form.name.length}/150</span>
                                     </div>
@@ -675,7 +675,7 @@ function ScholarshipDialog({
                                         readOnly={readOnly || busy}
                                         maxLength={150}
                                         placeholder="e.g. Academic Merit Excellence Grant"
-                                        className={`w-full rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
+                                        className={`w-full rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
                                             fieldErrors.name
                                                 ? "border-rose-500/60 focus:border-rose-400"
                                                 : "border-white/10 focus:border-cyan-400/60"
@@ -692,19 +692,19 @@ function ScholarshipDialog({
                                                 htmlFor="scholarship-code-suffix"
                                                 className="text-xs font-semibold text-slate-300"
                                             >
-                                                Scholarship Code (Suffix) <span className="text-cyan-400">*</span>
+                                                Scholarship Code (Suffix) <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             {prefixLoading && (
-                                                <span className="flex items-center gap-1 text-[11px] text-cyan-400">
+                                                <span className="flex items-center gap-1 text-[11px] text-[#A8C7FA]">
                                                     <LoaderCircle size={11} className="animate-spin" /> Resolving prefix...
                                                 </span>
                                             )}
                                         </div>
 
-                                        <div className="flex rounded-xl border border-white/10 bg-slate-950/60 overflow-hidden focus-within:border-cyan-400/60">
+                                        <div className="flex rounded-xl border border-white/10 bg-[#282A2C]/90 overflow-hidden focus-within:border-cyan-400/60">
                                             {/* Fixed Prefix Badge */}
-                                            <div className="flex items-center gap-1 bg-white/[0.04] px-3 border-r border-white/10 text-xs font-mono text-cyan-300 shrink-0 select-none">
-                                                <Hash size={13} className="text-cyan-400" />
+                                            <div className="flex items-center gap-1 bg-white/[0.04] px-3 border-r border-white/10 text-xs font-mono text-[#A8C7FA] shrink-0 select-none">
+                                                <Hash size={13} className="text-[#A8C7FA]" />
                                                 <span>{prefix || "PREFIX-"}</span>
                                             </div>
                                             {/* Editable Suffix */}
@@ -733,32 +733,32 @@ function ScholarshipDialog({
                                         {/* Live Preview Pill */}
                                         <div className="flex items-center justify-between rounded-lg border border-cyan-500/20 bg-cyan-500/5 px-3 py-1.5 text-xs">
                                             <span className="text-slate-400 text-[11px]">System Full Code Preview:</span>
-                                            <span className="font-mono font-bold text-cyan-200">{fullCodePreview}</span>
+                                            <span className="font-mono font-bold text-[#C2E7FF]">{fullCodePreview}</span>
                                         </div>
                                     </div>
                                 )}
 
                                 {/* Code Architecture Showcase in VIEW mode */}
                                 {isView && viewCodeDecomposition && (
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                         <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                             Code Architecture
                                         </p>
                                         <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">University Prefix</p>
                                                 <p className="mt-1 font-mono font-bold text-slate-300 truncate">
                                                     {viewCodeDecomposition.prefix}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">Scholarship Suffix</p>
-                                                <p className="mt-1 font-mono font-bold text-cyan-300 truncate">
+                                                <p className="mt-1 font-mono font-bold text-[#A8C7FA] truncate">
                                                     {viewCodeDecomposition.suffix}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/10 p-2">
-                                                <p className="text-[10px] text-cyan-300 uppercase">Composite System Code</p>
+                                            <div className="rounded-lg border border-cyan-500/20 bg-[#004A77]/45 p-2">
+                                                <p className="text-[10px] text-[#A8C7FA] uppercase">Composite System Code</p>
                                                 <p className="mt-1 font-mono font-bold text-white truncate">
                                                     {viewCodeDecomposition.fullCode}
                                                 </p>
@@ -775,7 +775,7 @@ function ScholarshipDialog({
                                             htmlFor="scholarship-amount-type"
                                             className="block text-xs font-semibold text-slate-300 mb-1"
                                         >
-                                            Grant Calculation <span className="text-cyan-400">*</span>
+                                            Grant Calculation <span className="text-[#A8C7FA]">*</span>
                                         </label>
                                         {isView ? (
                                             <div className="pt-1 text-xs font-medium text-slate-200">
@@ -794,10 +794,10 @@ function ScholarshipDialog({
                                                         setDialogError("");
                                                     }}
                                                     disabled={busy}
-                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50"
+                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50"
                                                 >
-                                                    <option value="PERCENTAGE" className="bg-slate-900 text-white">Percentage (%)</option>
-                                                    <option value="NUMBER" className="bg-slate-900 text-white">Fixed Amount (₹)</option>
+                                                    <option value="PERCENTAGE" className="bg-[#282A2C] text-white">Percentage (%)</option>
+                                                    <option value="NUMBER" className="bg-[#282A2C] text-white">Fixed Amount (₹)</option>
                                                 </select>
                                                 <SelectChevron />
                                             </div>
@@ -826,7 +826,7 @@ function ScholarshipDialog({
                                             }}
                                             readOnly={readOnly || busy}
                                             placeholder={form.amountType === "PERCENTAGE" ? "e.g. 25" : "e.g. 50000"}
-                                            className={`w-full rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
+                                            className={`w-full rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
                                                 fieldErrors.number
                                                     ? "border-rose-500/60 focus:border-rose-400"
                                                     : "border-white/10 focus:border-cyan-400/60"
@@ -844,7 +844,7 @@ function ScholarshipDialog({
                                             htmlFor="scholarship-type"
                                             className="block text-xs font-semibold text-slate-300 mb-1"
                                         >
-                                            Grant Frequency <span className="text-cyan-400">*</span>
+                                            Grant Frequency <span className="text-[#A8C7FA]">*</span>
                                         </label>
                                         {isView ? (
                                             <div className="pt-1">
@@ -863,11 +863,11 @@ function ScholarshipDialog({
                                                         setDialogError("");
                                                     }}
                                                     disabled={busy}
-                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50"
+                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50"
                                                 >
-                                                    <option value="PERMANENT" className="bg-slate-900 text-white">Permanent (All Sems)</option>
-                                                    <option value="ENROLLMENT" className="bg-slate-900 text-white">Enrollment Period</option>
-                                                    <option value="ONE_TIME" className="bg-slate-900 text-white">One Time</option>
+                                                    <option value="PERMANENT" className="bg-[#282A2C] text-white">Permanent (All Sems)</option>
+                                                    <option value="ENROLLMENT" className="bg-[#282A2C] text-white">Enrollment Period</option>
+                                                    <option value="ONE_TIME" className="bg-[#282A2C] text-white">One Time</option>
                                                 </select>
                                                 <SelectChevron />
                                             </div>
@@ -898,14 +898,14 @@ function ScholarshipDialog({
                                         readOnly={readOnly || busy}
                                         maxLength={2000}
                                         placeholder="Outline scholarship criteria, academic thresholds, and renewal conditions..."
-                                        className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 read-only:opacity-75 disabled:opacity-50 resize-y"
+                                        className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 read-only:opacity-75 disabled:opacity-50 resize-y"
                                     />
                                     <FieldError>{fieldErrors.description}</FieldError>
                                 </div>
 
                                 {/* Status Switch in EDIT / VIEW */}
                                 {!isCreate && (
-                                    <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/40 p-3">
+                                    <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3">
                                         <div>
                                             <p className="text-xs font-semibold text-white">
                                                 Scholarship Active Status
@@ -940,7 +940,7 @@ function ScholarshipDialog({
 
                                 {/* VIEW ONLY: Exact University.tsx Audit Trail & Governance Showcase */}
                                 {isView && scholarship && (
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2.5 pt-3 border-t border-white/10">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2.5 pt-3 border-t border-white/10">
                                         <div className="flex items-center justify-between">
                                             <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                                 <ShieldCheck size={13} className="text-emerald-400" />
@@ -991,7 +991,7 @@ function ScholarshipDialog({
 
                                             {/* Last Modified By Card */}
                                             <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                                <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                                <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                                     <span className="flex items-center gap-1">
                                                         <RotateCcw size={11} /> Last Modified By
                                                     </span>
@@ -1002,7 +1002,7 @@ function ScholarshipDialog({
                                                     )}
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                         {getInitials(scholarship.updatedBy?.name || scholarship.createdBy?.name || "System")}
                                                     </div>
                                                     <div className="min-w-0 flex-1">
@@ -1324,12 +1324,12 @@ export default function Scholarships() {
                 <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-400 sm:text-sm">
                     <span className="truncate">Financial Administration</span>
                     <ChevronRight size={14} className="text-slate-500 shrink-0" />
-                    <span className="text-cyan-300 shrink-0">Scholarships</span>
+                    <span className="text-[#A8C7FA] shrink-0">Scholarships</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Grants & Financial Aid Allocations
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -1346,9 +1346,9 @@ export default function Scholarships() {
                             onClick={() => void loadData(true)}
                             disabled={loading || refreshing}
                             title="Refresh scholarships list"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
                         >
-                            <RefreshCw size={15} className={refreshing || loading ? "animate-spin text-cyan-400" : ""} />
+                            <RefreshCw size={15} className={refreshing || loading ? "animate-spin text-[#A8C7FA]" : ""} />
                             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
                         </button>
                         <button
@@ -1425,7 +1425,7 @@ export default function Scholarships() {
                         value: metrics.total,
                         sub: "Across all institutions",
                         icon: Award,
-                        color: "from-blue-500/20 to-cyan-500/20 text-cyan-300 border-cyan-500/30",
+                        color: "from-blue-500/20 to-cyan-500/20 text-[#A8C7FA] border-cyan-500/30",
                     },
                     {
                         label: "Active Schemes",
@@ -1480,7 +1480,7 @@ export default function Scholarships() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search scholarship name, code, description, university..."
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
                             />
                             {search && (
                                 <button
@@ -1501,11 +1501,11 @@ export default function Scholarships() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setUniversityFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Universities</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Universities</option>
                                 {universityOptions.map((u) => (
-                                    <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                    <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                         {u.name}
                                     </option>
                                 ))}
@@ -1518,13 +1518,13 @@ export default function Scholarships() {
                             <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="NEWEST" className="bg-slate-900 text-white">Newest First</option>
-                                <option value="NAME_ASC" className="bg-slate-900 text-white">Name (A-Z)</option>
-                                <option value="NAME_DESC" className="bg-slate-900 text-white">Name (Z-A)</option>
-                                <option value="AMOUNT_DESC" className="bg-slate-900 text-white">Award (High-Low)</option>
-                                <option value="AMOUNT_ASC" className="bg-slate-900 text-white">Award (Low-High)</option>
+                                <option value="NEWEST" className="bg-[#282A2C] text-white">Newest First</option>
+                                <option value="NAME_ASC" className="bg-[#282A2C] text-white">Name (A-Z)</option>
+                                <option value="NAME_DESC" className="bg-[#282A2C] text-white">Name (Z-A)</option>
+                                <option value="AMOUNT_DESC" className="bg-[#282A2C] text-white">Award (High-Low)</option>
+                                <option value="AMOUNT_ASC" className="bg-[#282A2C] text-white">Award (Low-High)</option>
                             </select>
                             <ArrowDownUp size={13} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
                         </div>
@@ -1550,11 +1550,11 @@ export default function Scholarships() {
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Statuses</option>
-                                <option value="ACTIVE" className="bg-slate-900 text-white">Active Only</option>
-                                <option value="INACTIVE" className="bg-slate-900 text-white">Inactive Only</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Statuses</option>
+                                <option value="ACTIVE" className="bg-[#282A2C] text-white">Active Only</option>
+                                <option value="INACTIVE" className="bg-[#282A2C] text-white">Inactive Only</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1564,12 +1564,12 @@ export default function Scholarships() {
                             <select
                                 value={typeFilter}
                                 onChange={(e) => setTypeFilter(e.target.value)}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Frequencies</option>
-                                <option value="PERMANENT" className="bg-slate-900 text-white">Permanent</option>
-                                <option value="ENROLLMENT" className="bg-slate-900 text-white">Enrollment</option>
-                                <option value="ONE_TIME" className="bg-slate-900 text-white">One Time</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Frequencies</option>
+                                <option value="PERMANENT" className="bg-[#282A2C] text-white">Permanent</option>
+                                <option value="ENROLLMENT" className="bg-[#282A2C] text-white">Enrollment</option>
+                                <option value="ONE_TIME" className="bg-[#282A2C] text-white">One Time</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1579,11 +1579,11 @@ export default function Scholarships() {
                             <select
                                 value={amountTypeFilter}
                                 onChange={(e) => setAmountTypeFilter(e.target.value as AmountFilter)}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Types</option>
-                                <option value="PERCENTAGE" className="bg-slate-900 text-white">Percentage (%)</option>
-                                <option value="NUMBER" className="bg-slate-900 text-white">Fixed Amount (₹)</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Types</option>
+                                <option value="PERCENTAGE" className="bg-[#282A2C] text-white">Percentage (%)</option>
+                                <option value="NUMBER" className="bg-[#282A2C] text-white">Fixed Amount (₹)</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1613,7 +1613,7 @@ export default function Scholarships() {
                                 <tr>
                                     <td colSpan={8} className="px-6 py-20 text-center">
                                         <div className="inline-flex flex-col items-center justify-center gap-3">
-                                            <LoaderCircle size={32} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={32} className="animate-spin text-[#A8C7FA]" />
                                             <p className="font-semibold text-slate-200">Loading scholarships...</p>
                                             <p className="text-xs text-slate-400">Fetching financial aid schemes and grant criteria</p>
                                         </div>
@@ -1630,7 +1630,7 @@ export default function Scholarships() {
                                         <button
                                             type="button"
                                             onClick={() => void loadData()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-sm font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={15} />
                                             Try Again
@@ -1647,7 +1647,7 @@ export default function Scholarships() {
                                             key={s.id}
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="group transition-colors hover:bg-cyan-400/[0.035]"
+                                            className="group transition-colors hover:bg-[#A8C7FA]/[0.035]"
                                         >
                                             {/* Index */}
                                             <td className="px-5 py-4 text-slate-500 text-xs text-center">
@@ -1657,7 +1657,7 @@ export default function Scholarships() {
                                             {/* Name & Creator Pill (Matching University.tsx) */}
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                                         {getInitials(s.name)}
                                                     </div>
                                                     <div className="min-w-0">
@@ -1685,7 +1685,7 @@ export default function Scholarships() {
 
                                             {/* Code Badge */}
                                             <td className="px-4 py-4">
-                                                <span className="inline-flex rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-cyan-200">
+                                                <span className="inline-flex rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-1 font-mono text-xs font-semibold text-[#C2E7FF]">
                                                     {s.code || "—"}
                                                 </span>
                                             </td>
@@ -1740,7 +1740,7 @@ export default function Scholarships() {
                                                             onClick={() => openDialog("EDIT", s)}
                                                             aria-label={`Edit ${s.name}`}
                                                             title="Edit scholarship"
-                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45"
                                                         >
                                                             <Pencil size={15} />
                                                         </button>
@@ -1807,7 +1807,7 @@ export default function Scholarships() {
                 <div className="divide-y divide-white/5 sm:hidden">
                     {loading ? (
                         <div className="p-8 text-center">
-                            <LoaderCircle size={28} className="animate-spin text-cyan-400 mx-auto" />
+                            <LoaderCircle size={28} className="animate-spin text-[#A8C7FA] mx-auto" />
                             <p className="mt-3 text-xs font-semibold text-slate-200">Loading scholarships...</p>
                         </div>
                     ) : pageError && scholarships.length === 0 ? (
@@ -1817,7 +1817,7 @@ export default function Scholarships() {
                             <button
                                 type="button"
                                 onClick={() => void loadData()}
-                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300"
+                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA]"
                             >
                                 <RefreshCw size={13} /> Retry
                             </button>
@@ -1834,7 +1834,7 @@ export default function Scholarships() {
                                         <div className="min-w-0">
                                             <p className="font-semibold text-white text-sm truncate">{s.name}</p>
                                             <div className="flex items-center gap-2 mt-0.5">
-                                                <span className="font-mono text-xs text-cyan-300 font-semibold">{s.code}</span>
+                                                <span className="font-mono text-xs text-[#A8C7FA] font-semibold">{s.code}</span>
                                                 <span className="text-slate-500 text-xs">·</span>
                                                 <span className="text-slate-400 font-mono text-[11px]">ID #{s.id}</span>
                                             </div>
@@ -1843,7 +1843,7 @@ export default function Scholarships() {
                                     </div>
 
                                     {/* University & Award Details */}
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/40 p-2.5 text-xs space-y-1">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 text-xs space-y-1">
                                         <div className="flex items-center justify-between text-slate-300">
                                             <span className="text-slate-400 text-[11px]">University:</span>
                                             <span className="font-medium text-white truncate max-w-[200px]">{s.university?.name || "—"}</span>
@@ -1866,7 +1866,7 @@ export default function Scholarships() {
                                     )}
 
                                     {/* Mobile Audit Showcase Pill (matching University.tsx) */}
-                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-slate-950/30 px-3 py-2 text-[11px] text-slate-400">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-[#1B1C1E]/30 px-3 py-2 text-[11px] text-slate-400">
                                         <div className="flex items-center gap-1.5 min-w-0">
                                             <UserCheck size={12} className="text-emerald-400 shrink-0" />
                                             <span className="text-slate-500">Created:</span>
@@ -1881,7 +1881,7 @@ export default function Scholarships() {
                                         </div>
                                         {s.updatedBy?.name && (
                                             <div className="flex items-center gap-1.5 min-w-0">
-                                                <RotateCcw size={11} className="text-cyan-400 shrink-0" />
+                                                <RotateCcw size={11} className="text-[#A8C7FA] shrink-0" />
                                                 <span className="text-slate-500">Updated:</span>
                                                 <span className="font-medium text-slate-200 truncate max-w-[120px]">
                                                     {s.updatedBy.name}
@@ -1895,7 +1895,7 @@ export default function Scholarships() {
                                         <button
                                             type="button"
                                             onClick={() => openDialog("VIEW", s)}
-                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition"
+                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20 transition"
                                         >
                                             <Eye size={13} /> Details
                                         </button>

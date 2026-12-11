@@ -394,14 +394,14 @@ export default function TimetableOverridesPage() {
                 </header>
 
                 {/* Filter and Date Selector Bar */}
-                <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-wrap items-center gap-3">
                         <div className="relative min-w-[200px]">
                             <select
                                 aria-label="Select Section"
                                 value={selectedSectionId}
                                 onChange={(e) => setSelectedSectionId(Number(e.target.value) || "")}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white focus:border-rose-400 focus:outline-none"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2 text-xs text-white focus:border-rose-400 focus:outline-none"
                             >
                                 <option value="">Select Section...</option>
                                 {sections.map((s) => (
@@ -419,13 +419,13 @@ export default function TimetableOverridesPage() {
                                 placeholder="Group ID (Optional)"
                                 value={selectedGroupId}
                                 onChange={(e) => setSelectedGroupId(Number(e.target.value) || "")}
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none"
+                                className="w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none"
                             />
                         </div>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5">
-                        <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-slate-950/60 p-1 text-xs">
+                        <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-[#282A2C]/90 p-1 text-xs">
                             <button
                                 type="button"
                                 onClick={setToday}
@@ -448,7 +448,7 @@ export default function TimetableOverridesPage() {
                                 aria-label="Selected Date"
                                 value={selectedDate}
                                 onChange={(e) => setSelectedDate(e.target.value)}
-                                className="rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white focus:border-rose-400 focus:outline-none"
+                                className="rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2 text-xs text-white focus:border-rose-400 focus:outline-none"
                             />
                         </div>
                     </div>
@@ -456,7 +456,7 @@ export default function TimetableOverridesPage() {
 
                 {/* Operating Status Banner */}
                 {dailySchedule && (
-                    <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex items-center gap-3">
                                 <div
@@ -502,7 +502,7 @@ export default function TimetableOverridesPage() {
                             </div>
 
                             <div className="flex items-center gap-2 text-xs">
-                                <span className="rounded-lg border border-white/5 bg-slate-950/40 px-3 py-1.5 text-slate-300">
+                                <span className="rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-3 py-1.5 text-slate-300">
                                     Total Periods:{" "}
                                     <strong className="text-white font-mono">
                                         {dailySchedule.slots.length}
@@ -521,12 +521,12 @@ export default function TimetableOverridesPage() {
 
                 {/* Schedule Slots List */}
                 {loading ? (
-                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-slate-400">
+                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#282A2C]/40 p-8 text-slate-400">
                         <LoaderCircle size={32} className="animate-spin text-rose-400" />
                         <p className="mt-3 text-sm">Loading daily resolved schedule...</p>
                     </div>
                 ) : !dailySchedule || dailySchedule.slots.length === 0 ? (
-                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-center text-slate-400">
+                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#282A2C]/40 p-8 text-center text-slate-400">
                         <CalendarCheck size={40} className="text-slate-600" />
                         <p className="mt-3 text-base font-semibold text-slate-200">
                             No classes scheduled for {selectedDate}
@@ -548,12 +548,12 @@ export default function TimetableOverridesPage() {
                                     className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 backdrop-blur-md transition sm:flex-row sm:items-center ${
                                         slot.overridden
                                             ? "border-amber-400/40 bg-amber-500/[0.08]"
-                                            : "border-white/10 bg-slate-900/70 hover:border-white/20"
+                                            : "border-white/10 bg-[#282A2C]/85 hover:border-white/20"
                                     }`}
                                 >
                                     <div className="flex items-start gap-4">
                                         {/* Sequence & Period Number */}
-                                        <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-slate-950/70 p-2.5 min-w-[64px]">
+                                        <div className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-[#1E1F20]/85 p-2.5 min-w-[64px]">
                                             <span className="text-[10px] uppercase font-bold text-slate-500">
                                                 Slot
                                             </span>
@@ -646,14 +646,14 @@ export default function TimetableOverridesPage() {
                 createPortal(
                     <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
                         <div
-                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+                            className="absolute inset-0 bg-[#1E1F20]/90 backdrop-blur-sm"
                             onClick={() => setIsOverrideModalOpen(false)}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl"
+                            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl"
                         >
                             <header className="flex items-start justify-between border-b border-white/10 bg-gradient-to-r from-slate-900 via-slate-900 to-rose-950/40 p-5">
                                 <div className="flex items-center gap-3">
@@ -695,7 +695,7 @@ export default function TimetableOverridesPage() {
                                                         action: e.target.value as OverrideAction,
                                                     }))
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
                                             >
                                                 {OVERRIDE_ACTIONS.map((a) => (
                                                     <option key={a} value={a}>
@@ -724,7 +724,7 @@ export default function TimetableOverridesPage() {
                                                         approvalMode: e.target.value as OverrideApprovalMode,
                                                     }))
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
                                             >
                                                 <option value="IMMEDIATE">Immediate (Apply Now)</option>
                                                 <option value="REQUIRES_APPROVAL">Requires Approval</option>
@@ -745,7 +745,7 @@ export default function TimetableOverridesPage() {
                                         onChange={(e) =>
                                             setOverrideForm((prev) => ({ ...prev, reason: e.target.value }))
                                         }
-                                        className="mt-1 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none"
+                                        className="mt-1 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2 text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none"
                                     />
                                     <FieldError>{formErrors.reason}</FieldError>
                                 </div>
@@ -766,7 +766,7 @@ export default function TimetableOverridesPage() {
                                                                 subjectId: Number(e.target.value) || "",
                                                             }))
                                                         }
-                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
+                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
                                                     >
                                                         <option value="">Select Subject...</option>
                                                         {subjects.map((s) => (
@@ -793,7 +793,7 @@ export default function TimetableOverridesPage() {
                                                                 teacherEnrollmentId: Number(e.target.value) || "",
                                                             }))
                                                         }
-                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
+                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
                                                     >
                                                         <option value="">Select Faculty...</option>
                                                         {teachers.map((t) => (
@@ -820,7 +820,7 @@ export default function TimetableOverridesPage() {
                                                                 roomId: Number(e.target.value) || "",
                                                             }))
                                                         }
-                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
+                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
                                                     >
                                                         <option value="">Select Classroom...</option>
                                                         {rooms.map((r) => (
@@ -844,7 +844,7 @@ export default function TimetableOverridesPage() {
                                                                 entryType: e.target.value as TimetableEntryType,
                                                             }))
                                                         }
-                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
+                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-rose-400 focus:outline-none"
                                                     >
                                                         {TIMETABLE_ENTRY_TYPES.map((t) => (
                                                             <option key={t} value={t}>
@@ -868,7 +868,7 @@ export default function TimetableOverridesPage() {
                                         onChange={(e) =>
                                             setOverrideForm((prev) => ({ ...prev, remarks: e.target.value }))
                                         }
-                                        className="mt-1 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none"
+                                        className="mt-1 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2 text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none"
                                     />
                                 </div>
 

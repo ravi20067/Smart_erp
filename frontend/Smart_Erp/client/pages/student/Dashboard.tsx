@@ -61,10 +61,10 @@ export default function StudentDashboard() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-slate-100 p-4 dark:bg-slate-950 md:p-8">
+        <div className="min-h-screen bg-slate-100 p-4 dark:bg-[#1B1C1E] md:p-8">
             <div className="mx-auto max-w-7xl space-y-6">
                 {/* Student Profile Hero Header */}
-                <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#282A2C]">
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                         <div className="flex items-center gap-4">
                             {photoUrl ? (
@@ -127,7 +127,7 @@ export default function StudentDashboard() {
                     <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <Link
                             to="/student/attendance"
-                            className="flex items-center gap-2.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-sm font-semibold text-cyan-700 transition hover:bg-cyan-500/20 dark:text-cyan-300"
+                            className="flex items-center gap-2.5 rounded-xl border border-cyan-500/30 bg-[#004A77]/45 px-4 py-3 text-sm font-semibold text-cyan-700 transition hover:bg-cyan-500/20 dark:text-[#A8C7FA]"
                         >
                             <ScanLine size={18} />
                             <span>Mark QR Attendance</span>
@@ -160,7 +160,7 @@ export default function StudentDashboard() {
                 <StatsCards overview={overview} loading={loading} />
 
                 {/* Today's Classes Snapshot */}
-                <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#282A2C]">
                     <div className="mb-4 flex items-center justify-between">
                         <h2 className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                             <Clock size={18} className="text-indigo-500" />
@@ -189,7 +189,7 @@ export default function StudentDashboard() {
                             {overview.todaySchedule.slots.map((slot, idx) => (
                                 <div
                                     key={slot.entryId ?? idx}
-                                    className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60"
+                                    className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-[#282A2C]/90"
                                 >
                                     <div className="flex items-center justify-between text-xs text-slate-500">
                                         <span className="font-mono font-semibold text-indigo-600 dark:text-indigo-400">

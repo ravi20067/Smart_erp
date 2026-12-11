@@ -75,7 +75,7 @@ function statusTone(status: string) {
         case "ACTIVE":
             return "border-emerald-400/30 bg-emerald-500/10 text-emerald-300";
         case "COMPLETED":
-            return "border-cyan-400/30 bg-cyan-500/10 text-cyan-300";
+            return "border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]";
         case "SUSPENDED":
             return "border-amber-400/30 bg-amber-500/10 text-amber-300";
         case "WITHDRAWN":
@@ -100,7 +100,7 @@ function GlassCard({
 }) {
     return (
         <div
-            className={`rounded-2xl border border-white/10 bg-slate-900/60 shadow-xl backdrop-blur-xl ${className}`}
+            className={`rounded-2xl border border-white/10 bg-[#282A2C]/80 shadow-xl backdrop-blur-xl ${className}`}
         >
             {children}
         </div>
@@ -150,7 +150,7 @@ function ModalShell({
     }, [onClose, busy]);
 
     const toneClasses = {
-        cyan: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
+        cyan: "bg-[#004A77]/45 text-[#A8C7FA] border-cyan-500/30",
         emerald: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
         rose: "bg-rose-500/10 text-rose-400 border-rose-500/30",
         purple: "bg-purple-500/10 text-purple-400 border-purple-500/30",
@@ -170,18 +170,18 @@ function ModalShell({
                 onClick={() => {
                     if (!busy) onClose();
                 }}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
             <motion.section
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 14 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 14 }}
                 transition={{ duration: 0.2 }}
-                className={`relative z-10 my-auto flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/70 ${wide ? "max-w-3xl" : "max-w-xl"
+                className={`relative z-10 my-auto flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl shadow-black/70 ${wide ? "max-w-3xl" : "max-w-xl"
                     }`}
             >
                 {/* Header */}
-                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-900/95 px-5 py-4 backdrop-blur-md">
+                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#282A2C]/95 px-5 py-4 backdrop-blur-md">
                     <div className="flex items-center gap-3 min-w-0">
                         <div className={`rounded-xl border p-2 shrink-0 ${toneClasses[iconTone]}`}>
                             <Icon size={20} />
@@ -623,12 +623,12 @@ export default function TeacherEnrollment() {
                 <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-400 sm:text-sm">
                     <span className="truncate">User Management</span>
                     <ChevronRight size={14} className="text-slate-500 shrink-0" />
-                    <span className="text-cyan-300 shrink-0">Teacher Subject Enrollments</span>
+                    <span className="text-[#A8C7FA] shrink-0">Teacher Subject Enrollments</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Faculty Workload &amp; Academic Course Allocation
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -645,11 +645,11 @@ export default function TeacherEnrollment() {
                             onClick={() => void loadData(true)}
                             disabled={loading || refreshing}
                             title="Refresh allocations"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
                         >
                             <RefreshCw
                                 size={15}
-                                className={refreshing || loading ? "animate-spin text-cyan-400" : ""}
+                                className={refreshing || loading ? "animate-spin text-[#A8C7FA]" : ""}
                             />
                             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
                         </button>
@@ -742,7 +742,7 @@ export default function TeacherEnrollment() {
                         value: loading ? "—" : metrics.totalAllocations.toLocaleString("en-IN"),
                         sub: "Active teaching blocks",
                         icon: Layers,
-                        color: "border-cyan-400/30 bg-cyan-500/10 text-cyan-300",
+                        color: "border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]",
                     },
                     {
                         label: "Active Allocations",
@@ -794,7 +794,7 @@ export default function TeacherEnrollment() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search faculty name, code, subject..."
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
                             />
                             {search && (
                                 <button
@@ -815,13 +815,13 @@ export default function TeacherEnrollment() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setUniversityFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Institutions
                                 </option>
                                 {universityOptions.map((u) => (
-                                    <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                    <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                         {u.name}
                                     </option>
                                 ))}
@@ -837,13 +837,13 @@ export default function TeacherEnrollment() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setSubjectFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Subjects
                                 </option>
                                 {subjectOptions.map((s) => (
-                                    <option key={s.id} value={s.id} className="bg-slate-900 text-white">
+                                    <option key={s.id} value={s.id} className="bg-[#282A2C] text-white">
                                         {s.name} {s.code ? `(${s.code})` : ""}
                                     </option>
                                 ))}
@@ -857,18 +857,18 @@ export default function TeacherEnrollment() {
                                 <select
                                     value={sortBy}
                                     onChange={(e) => setSortBy(e.target.value as SortMode)}
-                                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                                 >
-                                    <option value="NAME_ASC" className="bg-slate-900 text-white">
+                                    <option value="NAME_ASC" className="bg-[#282A2C] text-white">
                                         Faculty (A-Z)
                                     </option>
-                                    <option value="NAME_DESC" className="bg-slate-900 text-white">
+                                    <option value="NAME_DESC" className="bg-[#282A2C] text-white">
                                         Faculty (Z-A)
                                     </option>
-                                    <option value="SUBJECTS_DESC" className="bg-slate-900 text-white">
+                                    <option value="SUBJECTS_DESC" className="bg-[#282A2C] text-white">
                                         Most Subjects
                                     </option>
-                                    <option value="ENROLLMENTS_DESC" className="bg-slate-900 text-white">
+                                    <option value="ENROLLMENTS_DESC" className="bg-[#282A2C] text-white">
                                         Most Allocations
                                     </option>
                                 </select>
@@ -926,7 +926,7 @@ export default function TeacherEnrollment() {
                                 <tr>
                                     <td colSpan={6} className="px-6 py-20 text-center">
                                         <div className="inline-flex flex-col items-center justify-center gap-3">
-                                            <LoaderCircle size={32} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={32} className="animate-spin text-[#A8C7FA]" />
                                             <p className="font-semibold text-slate-200">
                                                 Loading teacher enrollments...
                                             </p>
@@ -951,7 +951,7 @@ export default function TeacherEnrollment() {
                                         <button
                                             type="button"
                                             onClick={() => void loadData()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-sm font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={15} />
                                             Try Again
@@ -971,7 +971,7 @@ export default function TeacherEnrollment() {
                                             key={entry.teacher.id}
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="group transition-colors hover:bg-cyan-400/[0.035]"
+                                            className="group transition-colors hover:bg-[#A8C7FA]/[0.035]"
                                         >
                                             {/* Index */}
                                             <td className="px-5 py-4 text-slate-500 text-xs text-center font-mono">
@@ -981,7 +981,7 @@ export default function TeacherEnrollment() {
                                             {/* Faculty Profile & Creator Pill (Exact University.tsx Matching) */}
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                                         {getInitials(entry.teacher.name)}
                                                     </div>
                                                     <div className="min-w-0">
@@ -995,7 +995,7 @@ export default function TeacherEnrollment() {
                                                             {entry.teacher.code && (
                                                                 <>
                                                                     <span className="text-slate-600">·</span>
-                                                                    <span className="font-mono text-[11px] text-cyan-400 truncate max-w-[100px]">
+                                                                    <span className="font-mono text-[11px] text-[#A8C7FA] truncate max-w-[100px]">
                                                                         @{entry.teacher.code}
                                                                     </span>
                                                                 </>
@@ -1037,7 +1037,7 @@ export default function TeacherEnrollment() {
                                             {/* Institution */}
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-1.5">
-                                                    <Building2 size={13} className="text-cyan-400 shrink-0" />
+                                                    <Building2 size={13} className="text-[#A8C7FA] shrink-0" />
                                                     <span className="font-medium text-slate-200 truncate max-w-[160px]">
                                                         {entry.university?.name || "—"}
                                                     </span>
@@ -1047,7 +1047,7 @@ export default function TeacherEnrollment() {
                                             {/* Allocations & Status */}
                                             <td className="px-4 py-4">
                                                 <div className="space-y-1">
-                                                    <span className="text-xs font-semibold text-cyan-300">
+                                                    <span className="text-xs font-semibold text-[#A8C7FA]">
                                                         {entry.enrollmentResponses.length} allocation(s)
                                                     </span>
                                                     <div className="flex flex-wrap gap-1">
@@ -1074,7 +1074,7 @@ export default function TeacherEnrollment() {
                                                         .map((s) => (
                                                             <span
                                                                 key={s.id}
-                                                                className="rounded-md border border-cyan-400/20 bg-cyan-500/10 px-2 py-0.5 text-xs text-cyan-200 truncate max-w-[120px]"
+                                                                className="rounded-md border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-0.5 text-xs text-[#C2E7FF] truncate max-w-[120px]"
                                                                 title={s.name}
                                                             >
                                                                 {s.name}
@@ -1122,7 +1122,7 @@ export default function TeacherEnrollment() {
                                                             }
                                                             aria-label={`Add subject for ${entry.teacher.name}`}
                                                             title="Add Subject to Allocation"
-                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45"
                                                         >
                                                             <Plus size={15} />
                                                         </button>
@@ -1205,7 +1205,7 @@ export default function TeacherEnrollment() {
                 <div className="divide-y divide-white/5 sm:hidden">
                     {loading ? (
                         <div className="p-8 text-center">
-                            <LoaderCircle size={28} className="animate-spin text-cyan-400 mx-auto" />
+                            <LoaderCircle size={28} className="animate-spin text-[#A8C7FA] mx-auto" />
                             <p className="mt-3 text-xs font-semibold text-slate-200">
                                 Loading teacher enrollments...
                             </p>
@@ -1219,7 +1219,7 @@ export default function TeacherEnrollment() {
                             <button
                                 type="button"
                                 onClick={() => void loadData()}
-                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300"
+                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA]"
                             >
                                 <RefreshCw size={13} /> Retry
                             </button>
@@ -1237,7 +1237,7 @@ export default function TeacherEnrollment() {
                                     {/* Header: Faculty + Institution */}
                                     <div className="flex items-start justify-between gap-2.5">
                                         <div className="flex items-center gap-2.5 min-w-0">
-                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                                 {getInitials(entry.teacher.name)}
                                             </div>
                                             <div className="min-w-0">
@@ -1251,7 +1251,7 @@ export default function TeacherEnrollment() {
                                                     {entry.teacher.code && (
                                                         <>
                                                             <span>·</span>
-                                                            <span className="font-mono text-[11px] text-cyan-400 truncate">
+                                                            <span className="font-mono text-[11px] text-[#A8C7FA] truncate">
                                                                 @{entry.teacher.code}
                                                             </span>
                                                         </>
@@ -1260,17 +1260,17 @@ export default function TeacherEnrollment() {
                                             </div>
                                         </div>
                                         {entry.university && (
-                                            <span className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold text-cyan-300 truncate max-w-[120px]">
+                                            <span className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-0.5 text-[10px] font-semibold text-[#A8C7FA] truncate max-w-[120px]">
                                                 {entry.university.name}
                                             </span>
                                         )}
                                     </div>
 
                                     {/* Breakdown Grid */}
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/40 p-2.5 text-xs space-y-1">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 text-xs space-y-1">
                                         <div className="flex items-center justify-between text-slate-300">
                                             <span className="text-slate-400 text-[11px]">Allocations:</span>
-                                            <span className="font-semibold text-cyan-300">
+                                            <span className="font-semibold text-[#A8C7FA]">
                                                 {entry.enrollmentResponses.length} active
                                             </span>
                                         </div>
@@ -1290,7 +1290,7 @@ export default function TeacherEnrollment() {
                                             .map((s) => (
                                                 <span
                                                     key={s.id}
-                                                    className="rounded border border-cyan-400/20 bg-cyan-500/10 px-2 py-0.5 text-[11px] text-cyan-200"
+                                                    className="rounded border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-0.5 text-[11px] text-[#C2E7FF]"
                                                 >
                                                     {s.name}
                                                 </span>
@@ -1304,7 +1304,7 @@ export default function TeacherEnrollment() {
 
                                     {/* Mobile Audit Showcase Bar (Matching University.tsx) */}
                                     {primaryEnr?.createdBy?.name && (
-                                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-slate-950/30 px-3 py-2 text-[11px] text-slate-400">
+                                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-[#1B1C1E]/30 px-3 py-2 text-[11px] text-slate-400">
                                             <div className="flex items-center gap-1.5 min-w-0">
                                                 <UserCheck size={12} className="text-emerald-400 shrink-0" />
                                                 <span className="text-slate-500">Allocated:</span>
@@ -1319,7 +1319,7 @@ export default function TeacherEnrollment() {
                                             </div>
                                             {primaryEnr.updatedBy?.name && (
                                                 <div className="flex items-center gap-1.5 min-w-0">
-                                                    <RotateCcw size={11} className="text-cyan-400 shrink-0" />
+                                                    <RotateCcw size={11} className="text-[#A8C7FA] shrink-0" />
                                                     <span className="text-slate-500">Updated:</span>
                                                     <span className="font-medium text-slate-200 truncate max-w-[120px]">
                                                         {primaryEnr.updatedBy.name}
@@ -1340,7 +1340,7 @@ export default function TeacherEnrollment() {
                                                     teacherEnrollment: entry,
                                                 });
                                             }}
-                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition"
+                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20 transition"
                                         >
                                             <Eye size={13} /> Details
                                         </button>
@@ -1457,7 +1457,7 @@ export default function TeacherEnrollment() {
                     >
                         <form onSubmit={handleCreateEnrollment} className="space-y-4">
                             {/* Step 1: Select Faculty Member */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-2">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-2">
                                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
                                     Faculty Member <span className="text-rose-400">*</span>
                                 </label>
@@ -1467,16 +1467,16 @@ export default function TeacherEnrollment() {
                                         disabled={busy}
                                         value={selectedTeacherId}
                                         onChange={(e) => void handleTeacherSelect(e.target.value)}
-                                        className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                        className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                     >
-                                        <option value="" className="bg-slate-900 text-white">
+                                        <option value="" className="bg-[#282A2C] text-white">
                                             Select Faculty Member...
                                         </option>
                                         {teachersList.map((t) => (
                                             <option
                                                 key={t.id}
                                                 value={t.id}
-                                                className="bg-slate-900 text-white"
+                                                className="bg-[#282A2C] text-white"
                                             >
                                                 {t.basicDetailRequest.firstName}{" "}
                                                 {t.basicDetailRequest.lastName}{" "}
@@ -1494,7 +1494,7 @@ export default function TeacherEnrollment() {
 
                             {/* Step 2: Subject Picker */}
                             {selectedTeacherId && (
-                                <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <label className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                                             Select Subjects to Assign <span className="text-rose-400">*</span>
@@ -1504,7 +1504,7 @@ export default function TeacherEnrollment() {
                                                 <button
                                                     type="button"
                                                     onClick={toggleSelectAllSubjects}
-                                                    className="text-xs text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition"
+                                                    className="text-xs text-[#A8C7FA] hover:text-[#A8C7FA] underline underline-offset-2 transition"
                                                 >
                                                     {selectedSubjectIds.length ===
                                                         filteredAvailableSubjects.length
@@ -1512,7 +1512,7 @@ export default function TeacherEnrollment() {
                                                         : "Select All"}
                                                 </button>
                                             )}
-                                            <span className="rounded-full bg-cyan-500/20 border border-cyan-400/30 px-2 py-0.5 text-xs text-cyan-300 font-semibold">
+                                            <span className="rounded-full bg-cyan-500/20 border border-[#A8C7FA]/35 px-2 py-0.5 text-xs text-[#A8C7FA] font-semibold">
                                                 {selectedSubjectIds.length} selected
                                             </span>
                                         </div>
@@ -1528,13 +1528,13 @@ export default function TeacherEnrollment() {
                                             value={subjectSearch}
                                             onChange={(e) => setSubjectSearch(e.target.value)}
                                             placeholder="Filter subjects by name or code..."
-                                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 py-2 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                                         />
                                     </div>
 
                                     {subjectsLoading ? (
                                         <div className="flex items-center justify-center p-8 text-xs text-slate-400 gap-2">
-                                            <LoaderCircle size={16} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={16} className="animate-spin text-[#A8C7FA]" />
                                             Loading eligible subjects...
                                         </div>
                                     ) : availableSubjects.length === 0 ? (
@@ -1542,15 +1542,15 @@ export default function TeacherEnrollment() {
                                             No available subjects found for this faculty member&apos;s institution.
                                         </div>
                                     ) : (
-                                        <div className="max-h-56 space-y-1.5 overflow-y-auto rounded-xl border border-white/10 bg-slate-950/60 p-2.5 custom-scrollbar">
+                                        <div className="max-h-56 space-y-1.5 overflow-y-auto rounded-xl border border-white/10 bg-[#282A2C]/90 p-2.5 custom-scrollbar">
                                             {filteredAvailableSubjects.map((subject) => {
                                                 const checked = selectedSubjectIds.includes(subject.id);
                                                 return (
                                                     <label
                                                         key={subject.id}
                                                         className={`flex cursor-pointer items-center gap-2.5 rounded-xl p-2.5 transition ${checked
-                                                                ? "border border-cyan-400/40 bg-cyan-500/15"
-                                                                : "border border-transparent bg-slate-900/60 hover:bg-white/5"
+                                                                ? "border border-[#A8C7FA]/40 bg-cyan-500/15"
+                                                                : "border border-transparent bg-[#282A2C]/80 hover:bg-white/5"
                                                             }`}
                                                     >
                                                         <input
@@ -1565,20 +1565,20 @@ export default function TeacherEnrollment() {
                                                                         )
                                                                 )
                                                             }
-                                                            className="h-4 w-4 rounded border-slate-600 bg-slate-900 text-cyan-500 focus:ring-cyan-500/30"
+                                                            className="h-4 w-4 rounded border-slate-600 bg-[#282A2C] text-cyan-500 focus:ring-cyan-500/30"
                                                         />
                                                         <div className="min-w-0 flex-1">
                                                             <span className="block truncate text-xs sm:text-sm font-semibold text-slate-100">
                                                                 {subject.name}
                                                             </span>
                                                             {subject.code && (
-                                                                <span className="block text-[10px] font-mono text-cyan-300">
+                                                                <span className="block text-[10px] font-mono text-[#A8C7FA]">
                                                                     {subject.code}
                                                                 </span>
                                                             )}
                                                         </div>
                                                         {checked && (
-                                                            <Check size={16} className="shrink-0 text-cyan-400" />
+                                                            <Check size={16} className="shrink-0 text-[#A8C7FA]" />
                                                         )}
                                                     </label>
                                                 );
@@ -1640,7 +1640,7 @@ export default function TeacherEnrollment() {
                             busy={busy}
                         >
                             <form onSubmit={handleAddSubjectSubmit} className="space-y-4">
-                                <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-3 text-xs text-cyan-200">
+                                <div className="rounded-xl border border-[#A8C7FA]/25 bg-[#004A77]/45 p-3 text-xs text-[#C2E7FF]">
                                     Adding a subject to this active faculty allocation binds the subject syllabus and classroom workload to this teacher.
                                 </div>
 
@@ -1650,7 +1650,7 @@ export default function TeacherEnrollment() {
                                     </label>
                                     {subjectsLoading ? (
                                         <div className="flex items-center justify-center p-6 text-xs text-slate-400 gap-2">
-                                            <LoaderCircle size={15} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={15} className="animate-spin text-[#A8C7FA]" />
                                             Loading eligible subjects...
                                         </div>
                                     ) : (
@@ -1664,16 +1664,16 @@ export default function TeacherEnrollment() {
                                                         e.target.value ? Number(e.target.value) : ""
                                                     )
                                                 }
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                             >
-                                                <option value="" className="bg-slate-900 text-white">
+                                                <option value="" className="bg-[#282A2C] text-white">
                                                     Select a subject to add...
                                                 </option>
                                                 {availableSubjects.map((s) => (
                                                     <option
                                                         key={s.id}
                                                         value={s.id}
-                                                        className="bg-slate-900 text-white"
+                                                        className="bg-[#282A2C] text-white"
                                                     >
                                                         {s.name} {s.code ? `(${s.code})` : ""}
                                                     </option>
@@ -1878,10 +1878,10 @@ export default function TeacherEnrollment() {
                     >
                         <div className="space-y-4">
                             {/* Identity Header */}
-                            <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-4">
+                            <div className="rounded-2xl border border-white/10 bg-[#282A2C]/90 p-4">
                                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                                     <div className="flex items-center gap-3">
-                                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 font-bold text-sm text-cyan-200">
+                                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 font-bold text-sm text-[#C2E7FF]">
                                             {getInitials(dialog.teacherEnrollment.teacher.name)}
                                         </div>
                                         <div>
@@ -1897,11 +1897,11 @@ export default function TeacherEnrollment() {
                                     </div>
                                     <div className="flex flex-wrap items-center gap-2">
                                         {dialog.teacherEnrollment.university && (
-                                            <span className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300">
+                                            <span className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-1 text-xs font-semibold text-[#A8C7FA]">
                                                 {dialog.teacherEnrollment.university.name}
                                             </span>
                                         )}
-                                        <span className="rounded-lg border border-white/10 bg-slate-900/60 px-2.5 py-1 text-xs font-medium text-slate-300">
+                                        <span className="rounded-lg border border-white/10 bg-[#282A2C]/80 px-2.5 py-1 text-xs font-medium text-slate-300">
                                             {dialog.teacherEnrollment.enrollmentResponses.length} Allocation(s)
                                         </span>
                                     </div>
@@ -1915,13 +1915,13 @@ export default function TeacherEnrollment() {
                                     onClick={() => setViewTab("allocations")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 flex items-center gap-1.5 ${
                                         viewTab === "allocations"
-                                            ? "border-cyan-400 text-cyan-300"
+                                            ? "border-cyan-400 text-[#A8C7FA]"
                                             : "border-transparent text-slate-400 hover:text-white"
                                     }`}
                                 >
                                     <BookOpen size={13} />
                                     <span>Allocations &amp; Workload</span>
-                                    <span className="rounded-full bg-cyan-500/20 px-1.5 py-0.2 text-[10px] text-cyan-300 font-mono">
+                                    <span className="rounded-full bg-cyan-500/20 px-1.5 py-0.2 text-[10px] text-[#A8C7FA] font-mono">
                                         {dialog.teacherEnrollment.enrollmentResponses.length}
                                     </span>
                                 </button>
@@ -1930,7 +1930,7 @@ export default function TeacherEnrollment() {
                                     onClick={() => setViewTab("audit")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 flex items-center gap-1.5 ${
                                         viewTab === "audit"
-                                            ? "border-cyan-400 text-cyan-300"
+                                            ? "border-cyan-400 text-[#A8C7FA]"
                                             : "border-transparent text-slate-400 hover:text-white"
                                     }`}
                                 >
@@ -1950,7 +1950,7 @@ export default function TeacherEnrollment() {
                                         dialog.teacherEnrollment.enrollmentResponses.map((item) => (
                                             <div
                                                 key={item.id}
-                                                className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-3"
+                                                className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-3"
                                             >
                                                 {/* Allocation Header */}
                                                 <div className="flex items-center justify-between border-b border-white/5 pb-2.5">
@@ -1978,7 +1978,7 @@ export default function TeacherEnrollment() {
                                                                             item
                                                                         )
                                                                     }
-                                                                    className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2 py-1 text-[11px] font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                                                    className="inline-flex items-center gap-1 rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-1 text-[11px] font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                                                     title="Add subject to this allocation"
                                                                 >
                                                                     <Plus size={12} />
@@ -2024,11 +2024,11 @@ export default function TeacherEnrollment() {
                                                             {item.subjects.map((sub) => (
                                                                 <div
                                                                     key={sub.id}
-                                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-1 text-xs text-cyan-200"
+                                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-1 text-xs text-[#C2E7FF]"
                                                                 >
                                                                     <span className="font-medium">{sub.name}</span>
                                                                     {sub.code && (
-                                                                        <span className="font-mono text-cyan-300 text-[10px]">
+                                                                        <span className="font-mono text-[#A8C7FA] text-[10px]">
                                                                             ({sub.code})
                                                                         </span>
                                                                     )}
@@ -2044,7 +2044,7 @@ export default function TeacherEnrollment() {
                                                                                 })
                                                                             }
                                                                             title={`Remove ${sub.name} from this allocation`}
-                                                                            className="ml-0.5 rounded p-0.5 text-cyan-400/70 hover:bg-rose-500/20 hover:text-rose-300 transition"
+                                                                            className="ml-0.5 rounded p-0.5 text-[#A8C7FA]/70 hover:bg-rose-500/20 hover:text-rose-300 transition"
                                                                         >
                                                                             <X size={12} />
                                                                         </button>
@@ -2056,7 +2056,7 @@ export default function TeacherEnrollment() {
                                                 </div>
 
                                                 {/* Audit Trail & Governance Showcase (EXACT University.tsx Match) */}
-                                                <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2.5">
+                                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2.5">
                                                 <div className="flex items-center justify-between">
                                                     <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                                         <ShieldCheck size={13} className="text-emerald-400" />
@@ -2109,7 +2109,7 @@ export default function TeacherEnrollment() {
 
                                                     {/* Updated By Card */}
                                                     <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                                        <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                                        <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                                             <span className="flex items-center gap-1">
                                                                 <RotateCcw size={11} /> Last Modified By
                                                             </span>
@@ -2120,7 +2120,7 @@ export default function TeacherEnrollment() {
                                                             )}
                                                         </div>
                                                         <div className="flex items-center gap-2">
-                                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                                 {getInitials(
                                                                     item.updatedBy?.name ||
                                                                     item.createdBy?.name ||
@@ -2166,7 +2166,7 @@ export default function TeacherEnrollment() {
                         {viewTab === "audit" && (
                             <div className="space-y-4">
                                 {/* Institutional Governance Authority Card */}
-                                <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-3">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-3">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                             <ShieldCheck size={14} className="text-emerald-400" />
@@ -2178,19 +2178,19 @@ export default function TeacherEnrollment() {
                                     </div>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                                        <div className="rounded-lg bg-slate-900/60 p-2.5 space-y-1">
+                                        <div className="rounded-lg bg-[#282A2C]/80 p-2.5 space-y-1">
                                             <span className="text-[10px] uppercase text-slate-500 block">Affiliated Institution</span>
                                             <span className="font-semibold text-white block">
                                                 {dialog.teacherEnrollment.university?.name || "Global University System"}
                                             </span>
                                             {dialog.teacherEnrollment.university?.code && (
-                                                <span className="font-mono text-[10px] text-cyan-300 block">
+                                                <span className="font-mono text-[10px] text-[#A8C7FA] block">
                                                     Code: {dialog.teacherEnrollment.university.code}
                                                 </span>
                                             )}
                                         </div>
 
-                                        <div className="rounded-lg bg-slate-900/60 p-2.5 space-y-1">
+                                        <div className="rounded-lg bg-[#282A2C]/80 p-2.5 space-y-1">
                                             <span className="text-[10px] uppercase text-slate-500 block">Target Resource</span>
                                             <span className="font-semibold text-white block">
                                                 TEACHER · #{dialog.teacherEnrollment.teacher.id}
@@ -2221,7 +2221,7 @@ export default function TeacherEnrollment() {
                                         dialog.teacherEnrollment.enrollmentResponses.map((item) => (
                                             <div
                                                 key={item.id}
-                                                className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-3"
+                                                className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-3"
                                             >
                                                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2">
                                                     <div className="flex items-center gap-2">
@@ -2243,7 +2243,7 @@ export default function TeacherEnrollment() {
                                                         {item.permissionActions.map((perm) => (
                                                             <span
                                                                 key={perm}
-                                                                className="rounded border border-cyan-400/30 bg-cyan-500/10 px-1.5 py-0.2 text-[10px] font-mono text-cyan-300"
+                                                                className="rounded border border-[#A8C7FA]/35 bg-[#004A77]/45 px-1.5 py-0.2 text-[10px] font-mono text-[#A8C7FA]"
                                                             >
                                                                 {perm}
                                                             </span>
@@ -2294,7 +2294,7 @@ export default function TeacherEnrollment() {
 
                                                     {/* Last Modified By */}
                                                     <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                                        <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                                        <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                                             <span className="flex items-center gap-1">
                                                                 <RotateCcw size={11} /> Last Modified By
                                                             </span>
@@ -2305,7 +2305,7 @@ export default function TeacherEnrollment() {
                                                             )}
                                                         </div>
                                                         <div className="flex items-center gap-2">
-                                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                                 {getInitials(
                                                                     item.updatedBy?.name ||
                                                                         item.createdBy?.name ||
@@ -2346,7 +2346,7 @@ export default function TeacherEnrollment() {
                                 </div>
 
                                 {/* Audit Compliance Footer Note */}
-                                <div className="rounded-xl border border-white/5 bg-slate-950/30 p-3 text-xs text-slate-400 flex items-start gap-2.5">
+                                <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/30 p-3 text-xs text-slate-400 flex items-start gap-2.5">
                                     <ShieldCheck size={16} className="text-emerald-400 shrink-0 mt-0.5" />
                                     <p className="leading-relaxed">
                                         All teacher enrollments and subject assignments adhere to system-wide audit logging. Each modification record persists the operator ID, role authority, and timestamp for institutional accreditation and inspection.

@@ -176,7 +176,7 @@ function PeriodTypeBadge({ type }: { type: BasePeriodType }) {
     switch (type) {
         case "CLASS":
             return (
-                <span className="inline-flex items-center gap-1 rounded-md border border-cyan-400/20 bg-cyan-500/10 px-2 py-0.5 text-[11px] font-medium text-cyan-300">
+                <span className="inline-flex items-center gap-1 rounded-md border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-0.5 text-[11px] font-medium text-[#A8C7FA]">
                     <Clock size={11} /> Class
                 </span>
             );
@@ -702,7 +702,7 @@ export default function BaseTimeTablePage() {
                 <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300 shadow-lg shadow-cyan-500/10">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA] shadow-lg shadow-cyan-500/10">
                                 <CalendarDays size={24} />
                             </div>
                             <div>
@@ -731,7 +731,7 @@ export default function BaseTimeTablePage() {
                         <button
                             type="button"
                             onClick={openCreateDialog}
-                            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110 active:scale-95"
+                            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-[#8AB4F8] px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110 active:scale-95"
                         >
                             <Plus size={16} />
                             <span>New Template</span>
@@ -751,10 +751,10 @@ export default function BaseTimeTablePage() {
 
                 {/* Stat Cards */}
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                    <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md">
                         <div className="flex items-center justify-between text-slate-400">
                             <span className="text-xs font-medium uppercase tracking-wider">Templates</span>
-                            <div className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 p-2 text-cyan-300">
+                            <div className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 p-2 text-[#A8C7FA]">
                                 <CalendarDays size={16} />
                             </div>
                         </div>
@@ -762,7 +762,7 @@ export default function BaseTimeTablePage() {
                         <p className="mt-0.5 text-xs text-slate-400">Total registered</p>
                     </div>
 
-                    <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md">
                         <div className="flex items-center justify-between text-slate-400">
                             <span className="text-xs font-medium uppercase tracking-wider">Active</span>
                             <div className="rounded-lg border border-emerald-400/20 bg-emerald-500/10 p-2 text-emerald-300">
@@ -773,7 +773,7 @@ export default function BaseTimeTablePage() {
                         <p className="mt-0.5 text-xs text-slate-400">Currently in use</p>
                     </div>
 
-                    <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md">
                         <div className="flex items-center justify-between text-slate-400">
                             <span className="text-xs font-medium uppercase tracking-wider">Avg Periods</span>
                             <div className="rounded-lg border border-purple-400/20 bg-purple-500/10 p-2 text-purple-300">
@@ -784,7 +784,7 @@ export default function BaseTimeTablePage() {
                         <p className="mt-0.5 text-xs text-slate-400">Periods / day</p>
                     </div>
 
-                    <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md">
                         <div className="flex items-center justify-between text-slate-400">
                             <span className="text-xs font-medium uppercase tracking-wider">Schools</span>
                             <div className="rounded-lg border border-amber-400/20 bg-amber-500/10 p-2 text-amber-300">
@@ -797,7 +797,7 @@ export default function BaseTimeTablePage() {
                 </div>
 
                 {/* Filter & Search Bar */}
-                <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
                     <div className="relative flex-1">
                         <Search
                             size={16}
@@ -808,7 +808,7 @@ export default function BaseTimeTablePage() {
                             placeholder="Search by template name, description, school..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 py-2.5 pl-10 pr-4 text-xs text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 sm:text-sm"
+                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 py-2.5 pl-10 pr-4 text-xs text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 sm:text-sm"
                         />
                     </div>
 
@@ -821,7 +821,7 @@ export default function BaseTimeTablePage() {
                                 onChange={(e) =>
                                     setSchoolFilter(e.target.value === "ALL" ? "ALL" : Number(e.target.value))
                                 }
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2.5 pr-8 text-xs text-slate-200 transition focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2.5 pr-8 text-xs text-slate-200 transition focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
                             >
                                 <option value="ALL">All Schools</option>
                                 {schools.map((s) => (
@@ -839,7 +839,7 @@ export default function BaseTimeTablePage() {
                                 aria-label="Filter by Status"
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2.5 pr-8 text-xs text-slate-200 transition focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2.5 pr-8 text-xs text-slate-200 transition focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
                             >
                                 <option value="ALL">All Status</option>
                                 <option value="ACTIVE">Active only</option>
@@ -854,7 +854,7 @@ export default function BaseTimeTablePage() {
                                 aria-label="Sort by"
                                 value={sortOption}
                                 onChange={(e) => setSortOption(e.target.value as SortOption)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2.5 pr-8 text-xs text-slate-200 transition focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3 py-2.5 pr-8 text-xs text-slate-200 transition focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
                             >
                                 <option value="NEWEST">Newest first</option>
                                 <option value="NAME_ASC">Name (A-Z)</option>
@@ -868,12 +868,12 @@ export default function BaseTimeTablePage() {
 
                 {/* Templates Grid / Cards */}
                 {loading ? (
-                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-slate-400">
-                        <LoaderCircle size={32} className="animate-spin text-cyan-400" />
+                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#282A2C]/40 p-8 text-slate-400">
+                        <LoaderCircle size={32} className="animate-spin text-[#A8C7FA]" />
                         <p className="mt-3 text-sm">Loading base timetable templates...</p>
                     </div>
                 ) : paginatedTemplates.length === 0 ? (
-                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-center text-slate-400">
+                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#282A2C]/40 p-8 text-center text-slate-400">
                         <CalendarDays size={40} className="text-slate-600" />
                         <p className="mt-3 text-base font-semibold text-slate-200">No timetable templates found</p>
                         <p className="mt-1 text-xs text-slate-500">
@@ -904,19 +904,19 @@ export default function BaseTimeTablePage() {
                                     initial={{ opacity: 0, y: 12 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, scale: 0.96 }}
-                                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 p-5 backdrop-blur-md transition-all hover:border-cyan-400/40 hover:bg-slate-900/90 hover:shadow-xl hover:shadow-cyan-500/5"
+                                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/85 p-5 backdrop-blur-md transition-all hover:border-[#A8C7FA]/40 hover:bg-[#282A2C]/90 hover:shadow-xl hover:shadow-cyan-500/5"
                                 >
                                     <div>
                                         {/* Card Top: School & Status */}
                                         <div className="flex items-start justify-between gap-2">
                                             <div className="min-w-0">
-                                                <div className="flex items-center gap-1.5 text-xs text-cyan-400">
+                                                <div className="flex items-center gap-1.5 text-xs text-[#A8C7FA]">
                                                     <SchoolIcon size={13} className="shrink-0" />
                                                     <span className="truncate font-medium">
                                                         {template.school?.name || "Unassigned School"}
                                                     </span>
                                                 </div>
-                                                <h3 className="mt-1 truncate text-lg font-bold text-white transition group-hover:text-cyan-200">
+                                                <h3 className="mt-1 truncate text-lg font-bold text-white transition group-hover:text-[#C2E7FF]">
                                                     {template.name}
                                                 </h3>
                                             </div>
@@ -930,7 +930,7 @@ export default function BaseTimeTablePage() {
                                         )}
 
                                         {/* Timing details */}
-                                        <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-white/5 bg-slate-950/50 p-2.5 text-xs">
+                                        <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-white/5 bg-[#282A2C]/80 p-2.5 text-xs">
                                             <div>
                                                 <span className="block text-[11px] text-slate-500">Day Timing</span>
                                                 <span className="font-semibold text-slate-200">
@@ -939,7 +939,7 @@ export default function BaseTimeTablePage() {
                                             </div>
                                             <div>
                                                 <span className="block text-[11px] text-slate-500">Periods / Day</span>
-                                                <span className="font-semibold text-cyan-300">
+                                                <span className="font-semibold text-[#A8C7FA]">
                                                     {template.periodsPerDay} periods ({template.defaultPeriodDurationMinutes}m)
                                                 </span>
                                             </div>
@@ -967,7 +967,7 @@ export default function BaseTimeTablePage() {
                                                         key={idx}
                                                         className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
                                                             p.periodType === "CLASS"
-                                                                ? "bg-cyan-500/10 text-cyan-300 border border-cyan-400/20"
+                                                                ? "bg-[#004A77]/45 text-[#A8C7FA] border border-[#A8C7FA]/25"
                                                                 : p.periodType === "LUNCH"
                                                                 ? "bg-rose-500/10 text-rose-300 border border-rose-400/20"
                                                                 : "bg-amber-500/10 text-amber-300 border border-amber-400/20"
@@ -993,7 +993,7 @@ export default function BaseTimeTablePage() {
                                         <button
                                             type="button"
                                             onClick={() => openViewDialog(template)}
-                                            className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <Eye size={13} />
                                             <span>View Details</span>
@@ -1007,7 +1007,7 @@ export default function BaseTimeTablePage() {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-900/60 p-4 text-xs text-slate-400">
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#282A2C]/80 p-4 text-xs text-slate-400">
                         <span>
                             Showing {(currentPage - 1) * PAGE_SIZE + 1} to{" "}
                             {Math.min(currentPage * PAGE_SIZE, sortedTemplates.length)} of{" "}
@@ -1065,18 +1065,18 @@ export default function BaseTimeTablePage() {
                 createPortal(
                     <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
                         <div
-                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+                            className="absolute inset-0 bg-[#1E1F20]/90 backdrop-blur-sm"
                             onClick={closeDialog}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl"
+                            className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl"
                         >
                             <header className="flex items-start justify-between border-b border-white/10 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/40 p-5">
                                 <div className="flex items-center gap-3">
-                                    <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-2.5 text-cyan-300">
+                                    <div className="rounded-xl border border-[#A8C7FA]/25 bg-[#004A77]/45 p-2.5 text-[#A8C7FA]">
                                         <CalendarDays size={22} />
                                     </div>
                                     <div>
@@ -1100,25 +1100,25 @@ export default function BaseTimeTablePage() {
                             <div className="min-h-0 flex-1 overflow-y-auto p-5 space-y-6">
                                 {/* Summary banner */}
                                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/50 p-3">
+                                    <div className="rounded-xl border border-white/5 bg-[#282A2C]/80 p-3">
                                         <span className="text-[11px] text-slate-500">Day Operating Hours</span>
                                         <p className="mt-1 font-semibold text-slate-100">
                                             {formatTimeDisplay(selectedTemplate.dayStartTime)} – {formatTimeDisplay(selectedTemplate.dayEndTime)}
                                         </p>
                                     </div>
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/50 p-3">
+                                    <div className="rounded-xl border border-white/5 bg-[#282A2C]/80 p-3">
                                         <span className="text-[11px] text-slate-500">Class Periods / Day</span>
-                                        <p className="mt-1 font-semibold text-cyan-300">
+                                        <p className="mt-1 font-semibold text-[#A8C7FA]">
                                             {selectedTemplate.periodsPerDay} periods
                                         </p>
                                     </div>
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/50 p-3">
+                                    <div className="rounded-xl border border-white/5 bg-[#282A2C]/80 p-3">
                                         <span className="text-[11px] text-slate-500">Period Duration</span>
                                         <p className="mt-1 font-semibold text-purple-300">
                                             {selectedTemplate.defaultPeriodDurationMinutes} minutes
                                         </p>
                                     </div>
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/50 p-3">
+                                    <div className="rounded-xl border border-white/5 bg-[#282A2C]/80 p-3">
                                         <span className="text-[11px] text-slate-500">Break Duration</span>
                                         <p className="mt-1 font-semibold text-amber-300">
                                             {selectedTemplate.defaultBreakDurationMinutes ?? 15} minutes
@@ -1127,7 +1127,7 @@ export default function BaseTimeTablePage() {
                                 </div>
 
                                 {selectedTemplate.description && (
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/30 p-3.5 text-xs text-slate-300">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/30 p-3.5 text-xs text-slate-300">
                                         <span className="font-semibold text-white">Description: </span>
                                         {selectedTemplate.description}
                                     </div>
@@ -1140,7 +1140,7 @@ export default function BaseTimeTablePage() {
                                     </h3>
                                     <div className="overflow-x-auto rounded-xl border border-white/10">
                                         <table className="w-full text-left text-xs">
-                                            <thead className="bg-slate-950 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                            <thead className="bg-[#1B1C1E] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                                                 <tr>
                                                     <th className="px-4 py-2.5">Seq #</th>
                                                     <th className="px-4 py-2.5">Class Period</th>
@@ -1159,7 +1159,7 @@ export default function BaseTimeTablePage() {
                                                         </td>
                                                         <td className="px-4 py-2.5">
                                                             {p.periodNumber ? (
-                                                                <span className="font-semibold text-cyan-300">
+                                                                <span className="font-semibold text-[#A8C7FA]">
                                                                     Period {p.periodNumber}
                                                                 </span>
                                                             ) : (
@@ -1189,7 +1189,7 @@ export default function BaseTimeTablePage() {
                                 </div>
 
                                 {/* Audit footer */}
-                                <div className="rounded-xl border border-white/5 bg-slate-950/40 p-3 text-[11px] text-slate-400 flex flex-wrap justify-between gap-2">
+                                <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-3 text-[11px] text-slate-400 flex flex-wrap justify-between gap-2">
                                     <span>Created by: {formatAuditActor(selectedTemplate.createdBy)}</span>
                                     <span>Created: {formatDate(selectedTemplate.createdAt)}</span>
                                     {selectedTemplate.updatedAt && (
@@ -1198,7 +1198,7 @@ export default function BaseTimeTablePage() {
                                 </div>
                             </div>
 
-                            <footer className="flex justify-end border-t border-white/10 bg-slate-900/90 p-4">
+                            <footer className="flex justify-end border-t border-white/10 bg-[#282A2C]/90 p-4">
                                 <button
                                     type="button"
                                     onClick={closeDialog}
@@ -1220,18 +1220,18 @@ export default function BaseTimeTablePage() {
                 createPortal(
                     <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
                         <div
-                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+                            className="absolute inset-0 bg-[#1E1F20]/90 backdrop-blur-sm"
                             onClick={closeDialog}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl"
+                            className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl"
                         >
                             <header className="flex items-start justify-between border-b border-white/10 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/40 p-5">
                                 <div className="flex items-center gap-3">
-                                    <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-2.5 text-cyan-300">
+                                    <div className="rounded-xl border border-[#A8C7FA]/25 bg-[#004A77]/45 p-2.5 text-[#A8C7FA]">
                                         <Plus size={22} />
                                     </div>
                                     <div>
@@ -1267,7 +1267,7 @@ export default function BaseTimeTablePage() {
                                                             schoolId: Number(e.target.value) || "",
                                                         }))
                                                     }
-                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 pr-8 text-xs text-white focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2.5 pr-8 text-xs text-white focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
                                                 >
                                                     <option value="">Select a School...</option>
                                                     {schools.map((s) => (
@@ -1292,7 +1292,7 @@ export default function BaseTimeTablePage() {
                                                 onChange={(e) =>
                                                     setFormState((prev) => ({ ...prev, name: e.target.value }))
                                                 }
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
                                             />
                                             <FieldError>{formErrors.name}</FieldError>
                                         </div>
@@ -1307,13 +1307,13 @@ export default function BaseTimeTablePage() {
                                             onChange={(e) =>
                                                 setFormState((prev) => ({ ...prev, description: e.target.value }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 p-3 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 p-3 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
                                         />
                                     </div>
 
                                     {/* Day Timings & Rules */}
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
-                                        <h3 className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4">
+                                        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#A8C7FA]">
                                             Timing & Period Defaults
                                         </h3>
 
@@ -1331,7 +1331,7 @@ export default function BaseTimeTablePage() {
                                                             dayStartTime: e.target.value,
                                                         }))
                                                     }
-                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#282A2C] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                 />
                                                 <FieldError>{formErrors.dayStartTime}</FieldError>
                                             </div>
@@ -1349,7 +1349,7 @@ export default function BaseTimeTablePage() {
                                                             dayEndTime: e.target.value,
                                                         }))
                                                     }
-                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#282A2C] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                 />
                                                 <FieldError>{formErrors.dayEndTime}</FieldError>
                                             </div>
@@ -1369,7 +1369,7 @@ export default function BaseTimeTablePage() {
                                                             periodsPerDay: Number(e.target.value) || "",
                                                         }))
                                                     }
-                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#282A2C] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                 />
                                                 <FieldError>{formErrors.periodsPerDay}</FieldError>
                                             </div>
@@ -1389,7 +1389,7 @@ export default function BaseTimeTablePage() {
                                                             defaultPeriodDurationMinutes: Number(e.target.value) || "",
                                                         }))
                                                     }
-                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#282A2C] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                 />
                                             </div>
                                         </div>
@@ -1410,7 +1410,7 @@ export default function BaseTimeTablePage() {
                                                             defaultBreakDurationMinutes: Number(e.target.value) || "",
                                                         }))
                                                     }
-                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#282A2C] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                 />
                                             </div>
 
@@ -1427,7 +1427,7 @@ export default function BaseTimeTablePage() {
                                                             assemblyStartTime: e.target.value,
                                                         }))
                                                     }
-                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#282A2C] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                 />
                                             </div>
 
@@ -1444,7 +1444,7 @@ export default function BaseTimeTablePage() {
                                                             assemblyEndTime: e.target.value,
                                                         }))
                                                     }
-                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                    className="mt-1 w-full rounded-lg border border-white/10 bg-[#282A2C] px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                 />
                                             </div>
                                         </div>
@@ -1457,9 +1457,9 @@ export default function BaseTimeTablePage() {
                                             <button
                                                 type="button"
                                                 onClick={handleAutoGeneratePeriods}
-                                                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/30 bg-cyan-500/15 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 active:scale-95"
+                                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#A8C7FA]/35 bg-cyan-500/15 px-3.5 py-1.5 text-xs font-semibold text-[#C2E7FF] transition hover:bg-cyan-500/25 active:scale-95"
                                             >
-                                                <Sparkles size={14} className="text-cyan-300" />
+                                                <Sparkles size={14} className="text-[#A8C7FA]" />
                                                 <span>Auto-Generate Period Schedule</span>
                                             </button>
                                         </div>
@@ -1491,7 +1491,7 @@ export default function BaseTimeTablePage() {
                                         {formState.periods.length === 0 ? (
                                             <div className="mt-3 rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-slate-500">
                                                 No periods configured yet. Click{" "}
-                                                <strong className="text-cyan-300">
+                                                <strong className="text-[#A8C7FA]">
                                                     "Auto-Generate Period Schedule"
                                                 </strong>{" "}
                                                 above to create slots instantly.
@@ -1501,7 +1501,7 @@ export default function BaseTimeTablePage() {
                                                 {formState.periods.map((period, index) => (
                                                     <div
                                                         key={period.id}
-                                                        className="flex flex-wrap items-center gap-2 rounded-xl border border-white/5 bg-slate-950/60 p-2.5 text-xs sm:flex-nowrap"
+                                                        className="flex flex-wrap items-center gap-2 rounded-xl border border-white/5 bg-[#282A2C]/90 p-2.5 text-xs sm:flex-nowrap"
                                                     >
                                                         <span className="w-8 shrink-0 font-mono font-medium text-slate-400">
                                                             #{period.sequenceNumber}
@@ -1518,7 +1518,7 @@ export default function BaseTimeTablePage() {
                                                                         e.target.value as BasePeriodType
                                                                     )
                                                                 }
-                                                                className="w-full rounded-lg border border-white/10 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                                className="w-full rounded-lg border border-white/10 bg-[#282A2C] px-2 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                             >
                                                                 {BASE_PERIOD_TYPES.map((type) => (
                                                                     <option key={type} value={type}>
@@ -1536,7 +1536,7 @@ export default function BaseTimeTablePage() {
                                                                 onChange={(e) =>
                                                                     updatePeriodField(index, "label", e.target.value)
                                                                 }
-                                                                className="w-full rounded-lg border border-white/10 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                                className="w-full rounded-lg border border-white/10 bg-[#282A2C] px-2.5 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                             />
                                                         </div>
 
@@ -1548,7 +1548,7 @@ export default function BaseTimeTablePage() {
                                                                 onChange={(e) =>
                                                                     updatePeriodField(index, "startTime", e.target.value)
                                                                 }
-                                                                className="w-full rounded-lg border border-white/10 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                                className="w-full rounded-lg border border-white/10 bg-[#282A2C] px-2 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                             />
                                                         </div>
 
@@ -1562,7 +1562,7 @@ export default function BaseTimeTablePage() {
                                                                 onChange={(e) =>
                                                                     updatePeriodField(index, "endTime", e.target.value)
                                                                 }
-                                                                className="w-full rounded-lg border border-white/10 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                                                                className="w-full rounded-lg border border-white/10 bg-[#282A2C] px-2 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
                                                             />
                                                         </div>
 
@@ -1585,7 +1585,7 @@ export default function BaseTimeTablePage() {
                                     </div>
                                 </div>
 
-                                <footer className="flex items-center justify-end gap-3 border-t border-white/10 bg-slate-900/90 p-4">
+                                <footer className="flex items-center justify-end gap-3 border-t border-white/10 bg-[#282A2C]/90 p-4">
                                     <button
                                         type="button"
                                         onClick={closeDialog}
@@ -1597,7 +1597,7 @@ export default function BaseTimeTablePage() {
                                     <button
                                         type="submit"
                                         disabled={busy}
-                                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110 disabled:opacity-50"
+                                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-[#8AB4F8] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110 disabled:opacity-50"
                                     >
                                         {busy ? (
                                             <>

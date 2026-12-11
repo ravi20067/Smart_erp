@@ -188,7 +188,7 @@ function GlassCard({
 }) {
     return (
         <div
-            className={`overflow-hidden rounded-2xl border border-white/10 bg-slate-900/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl ${className}`}
+            className={`overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl ${className}`}
         >
             {children}
         </div>
@@ -266,7 +266,7 @@ function InfoField({
     subValue?: string;
 }) {
     return (
-        <div className="rounded-xl border border-white/5 bg-slate-950/40 p-3 text-xs">
+        <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-3 text-xs">
             <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 {label}
             </span>
@@ -290,10 +290,10 @@ function AssociationList({
     emptyText?: string;
 }) {
     return (
-        <div className="rounded-xl border border-white/5 bg-slate-950/30 p-3 text-xs">
+        <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/30 p-3 text-xs">
             <div className="flex items-center justify-between pb-1.5 border-b border-white/5">
                 <span className="font-semibold text-slate-300">{title}</span>
-                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-cyan-300">
+                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-[#A8C7FA]">
                     {items.length}
                 </span>
             </div>
@@ -309,7 +309,7 @@ function AssociationList({
                         >
                             <span>{item.name}</span>
                             {item.code && (
-                                <span className="text-[10px] text-cyan-300 font-mono">
+                                <span className="text-[10px] text-[#A8C7FA] font-mono">
                                     ({item.code})
                                 </span>
                             )}
@@ -568,7 +568,7 @@ function CourseDialog({
     }
 
     const inputClass =
-        "w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-xs sm:text-sm text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50";
+        "w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-4 py-3 text-xs sm:text-sm text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50";
 
     const hasDependents =
         course &&
@@ -578,7 +578,7 @@ function CourseDialog({
 
     return (
         <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/80 p-3 sm:p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#1E1F20]/90 p-3 sm:p-4 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -596,12 +596,12 @@ function CourseDialog({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.98 }}
                 transition={{ duration: 0.2 }}
-                className="my-auto w-full max-w-xl overflow-hidden rounded-2xl border border-cyan-300/20 bg-[#0c1530] shadow-[0_0_70px_rgba(59,130,246,0.16)]"
+                className="my-auto w-full max-w-xl overflow-hidden rounded-2xl border border-[#A8C7FA]/25 bg-[#0c1530] shadow-[0_0_70px_rgba(59,130,246,0.16)]"
             >
                 {/* Dialog Header */}
                 <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6 sm:py-5">
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Smart ERP · Academic Management
                         </p>
                         <h2
@@ -673,7 +673,7 @@ function CourseDialog({
                                         </strong>
                                         ? This action cannot be reversed.
                                     </p>
-                                    <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-cyan-300">
+                                    <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-[#A8C7FA]">
                                         <span>Code: {course?.code}</span>
                                         <span>·</span>
                                         <span>ID #{course?.id}</span>
@@ -714,7 +714,7 @@ function CourseDialog({
                                         className="mb-2 block text-xs sm:text-sm font-medium text-slate-300"
                                     >
                                         Department{" "}
-                                        <span className="text-cyan-400">*</span>
+                                        <span className="text-[#A8C7FA]">*</span>
                                     </label>
 
                                     <div className="relative">
@@ -787,7 +787,7 @@ function CourseDialog({
                                         htmlFor="course-name"
                                         className="text-xs sm:text-sm font-medium text-slate-300"
                                     >
-                                        Course Name <span className="text-cyan-400">*</span>
+                                        Course Name <span className="text-[#A8C7FA]">*</span>
                                     </label>
                                     <span className="text-[11px] text-slate-500">
                                         {form.name.length}/150
@@ -802,7 +802,7 @@ function CourseDialog({
                                     readOnly={readOnly || busy}
                                     maxLength={150}
                                     placeholder="e.g. Bachelor of Technology (Computer Science)"
-                                    className={`w-full rounded-xl border bg-slate-950/60 px-4 py-3 text-xs sm:text-sm text-white outline-none transition placeholder:text-slate-500 ${
+                                    className={`w-full rounded-xl border bg-[#282A2C]/90 px-4 py-3 text-xs sm:text-sm text-white outline-none transition placeholder:text-slate-500 ${
                                         fieldErrors.name
                                             ? "border-rose-500/60 focus:border-rose-400"
                                             : "border-white/10 focus:border-cyan-400/60"
@@ -817,10 +817,10 @@ function CourseDialog({
                                     htmlFor="course-code"
                                     className="mb-1.5 block text-xs sm:text-sm font-medium text-slate-300"
                                 >
-                                    Course Code <span className="text-cyan-400">*</span>
+                                    Course Code <span className="text-[#A8C7FA]">*</span>
                                 </label>
-                                <div className="flex overflow-hidden rounded-xl border border-white/10 bg-slate-950/60 focus-within:border-cyan-400/60">
-                                    <div className="flex max-w-[55%] items-center border-r border-white/10 bg-white/[0.04] px-3 font-mono text-xs sm:text-sm text-cyan-300 sm:px-4">
+                                <div className="flex overflow-hidden rounded-xl border border-white/10 bg-[#282A2C]/90 focus-within:border-cyan-400/60">
+                                    <div className="flex max-w-[55%] items-center border-r border-white/10 bg-white/[0.04] px-3 font-mono text-xs sm:text-sm text-[#A8C7FA] sm:px-4">
                                         <span className="truncate">
                                             {prefixLoading
                                                 ? "Loading..."
@@ -848,7 +848,7 @@ function CourseDialog({
                                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500">
                                     <span>Fixed department prefix is auto-applied by backend.</span>
                                     {(prefix || departmentCode) && form.code.trim() && (
-                                        <span className="font-mono text-cyan-400">
+                                        <span className="font-mono text-[#A8C7FA]">
                                             Resulting Code: <strong>{prefix || departmentCode}{form.code.trim()}</strong>
                                         </span>
                                     )}
@@ -876,7 +876,7 @@ function CourseDialog({
                                                     )
                                                 }
                                                 disabled={readOnly || busy}
-                                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 pr-10 text-xs sm:text-sm text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-70"
+                                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-4 py-3 pr-10 text-xs sm:text-sm text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-70"
                                             >
                                                 <option value="ENABLE">
                                                     Active (Enable)
@@ -980,7 +980,7 @@ function CourseDialog({
                                     </div>
 
                                     {/* Audit Trail & Governance Showcase */}
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2.5">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2.5">
                                         <div className="flex items-center justify-between">
                                             <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                                 <ShieldCheck size={13} className="text-emerald-400" />
@@ -1029,7 +1029,7 @@ function CourseDialog({
 
                                             {/* Updated By Card */}
                                             <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                                <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                                <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                                     <span className="flex items-center gap-1">
                                                         <RotateCcw size={11} /> Last Modified By
                                                     </span>
@@ -1040,7 +1040,7 @@ function CourseDialog({
                                                     )}
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                         {getInitials(course.updatedBy?.name || course.createdBy?.name || "System")}
                                                     </div>
                                                     <div className="min-w-0 flex-1">
@@ -1065,7 +1065,7 @@ function CourseDialog({
                                     </div>
 
                                     {/* Permission Pills */}
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/30 p-3">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/30 p-3">
                                         <p className="mb-2 text-[11px] font-medium text-slate-400 uppercase tracking-wider">
                                             Assigned User Permissions
                                         </p>
@@ -1074,7 +1074,7 @@ function CourseDialog({
                                                 course.permissionActions.map((action) => (
                                                     <span
                                                         key={action}
-                                                        className="rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] text-cyan-300"
+                                                        className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-1 font-mono text-[11px] text-[#A8C7FA]"
                                                     >
                                                         {action}
                                                     </span>
@@ -1522,7 +1522,7 @@ export default function Courses() {
     }
 
     const tones: Record<string, string> = {
-        cyan: "border-cyan-400/20 from-cyan-500/10 to-blue-500/5 text-cyan-300",
+        cyan: "border-[#A8C7FA]/25 from-cyan-500/10 to-[#8AB4F8]/5 text-[#A8C7FA]",
         green: "border-emerald-400/20 from-emerald-500/10 to-teal-500/5 text-emerald-300",
         purple: "border-purple-400/20 from-purple-500/10 to-pink-500/5 text-purple-300",
         blue: "border-blue-400/20 from-blue-500/10 to-indigo-500/5 text-sky-300",
@@ -1544,12 +1544,12 @@ export default function Courses() {
                 <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-400 sm:text-sm">
                     <span className="truncate">Academic Management</span>
                     <ChevronRight size={14} className="text-slate-500 shrink-0" />
-                    <span className="text-cyan-300 shrink-0">Courses</span>
+                    <span className="text-[#A8C7FA] shrink-0">Courses</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Academic Infrastructure &amp; Curriculum
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -1569,13 +1569,13 @@ export default function Courses() {
                             }}
                             disabled={loading || refreshing}
                             title="Refresh course list"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
                         >
                             <RefreshCw
                                 size={15}
                                 className={
                                     refreshing || loading
-                                        ? "animate-spin text-cyan-400"
+                                        ? "animate-spin text-[#A8C7FA]"
                                         : ""
                                 }
                             />
@@ -1691,7 +1691,7 @@ export default function Courses() {
                                         )}
                                     </p>
                                 </div>
-                                <div className="rounded-xl border border-white/10 bg-slate-950/30 p-2 sm:p-3 shrink-0">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/30 p-2 sm:p-3 shrink-0">
                                     <Icon size={18} className="sm:w-[22px] sm:h-[22px]" />
                                 </div>
                             </div>
@@ -1728,7 +1728,7 @@ export default function Courses() {
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Search name, code, author..."
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/50 py-2.5 pl-9 pr-8 text-xs sm:text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400/50"
+                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/80 py-2.5 pl-9 pr-8 text-xs sm:text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-[#A8C7FA]/50"
                         />
                         {search && (
                             <button
@@ -1750,7 +1750,7 @@ export default function Courses() {
                             onChange={(event) =>
                                 setDepartmentFilter(event.target.value)
                             }
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-cyan-400/50"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-[#A8C7FA]/50"
                         >
                             <option value="ALL">All Departments</option>
                             {tableDepartments.map((item) => (
@@ -1769,7 +1769,7 @@ export default function Courses() {
                             aria-label="Filter by school"
                             value={schoolFilter}
                             onChange={(event) => setSchoolFilter(event.target.value)}
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-cyan-400/50"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-[#A8C7FA]/50"
                         >
                             <option value="ALL">All Schools</option>
                             {tableSchools.map((item) => (
@@ -1790,7 +1790,7 @@ export default function Courses() {
                             onChange={(event) =>
                                 setStatusFilter(event.target.value as StatusFilter)
                             }
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-cyan-400/50"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-[#A8C7FA]/50"
                         >
                             <option value="ALL">All Statuses</option>
                             <option value="ENABLE">Active</option>
@@ -1807,7 +1807,7 @@ export default function Courses() {
                             onChange={(event) =>
                                 setEnrollmentFilter(event.target.value as EnrollmentFilter)
                             }
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-cyan-400/50"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-[#A8C7FA]/50"
                         >
                             <option value="ALL">All Enrollments</option>
                             <option value="ALLOWED">Enrollment Open</option>
@@ -1825,7 +1825,7 @@ export default function Courses() {
                                 onChange={(event) =>
                                     setSort(event.target.value as SortOption)
                                 }
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-cyan-400/50"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3 py-2.5 pr-8 text-xs sm:text-sm text-white outline-none focus:border-[#A8C7FA]/50"
                             >
                                 <option value="NEWEST">Newest First</option>
                                 <option value="NAME_ASC">Name (A to Z)</option>
@@ -1895,7 +1895,7 @@ export default function Courses() {
                                         <button
                                             type="button"
                                             onClick={() => void loadCourses()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-sm font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={15} />
                                             Try Again
@@ -1917,7 +1917,7 @@ export default function Courses() {
                                             key={course.id}
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="group transition-colors hover:bg-cyan-400/[0.035]"
+                                            className="group transition-colors hover:bg-[#A8C7FA]/[0.035]"
                                         >
                                             <td className="px-5 py-4 text-slate-500 text-xs font-mono">
                                                 {(currentPage - 1) * PAGE_SIZE + index + 1}
@@ -1926,7 +1926,7 @@ export default function Courses() {
                                             {/* Course Name & Audit Pill */}
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                                         {initials}
                                                     </div>
                                                     <div className="min-w-0 max-w-[240px]">
@@ -1953,7 +1953,7 @@ export default function Courses() {
                                             </td>
 
                                             <td className="px-4 py-4">
-                                                <span className="inline-flex rounded-lg border border-white/10 bg-white/[0.035] px-2.5 py-1 font-mono text-xs text-cyan-200">
+                                                <span className="inline-flex rounded-lg border border-white/10 bg-white/[0.035] px-2.5 py-1 font-mono text-xs text-[#C2E7FF]">
                                                     {course.code || "—"}
                                                 </span>
                                             </td>
@@ -1964,7 +1964,7 @@ export default function Courses() {
                                                         {course.department?.name || "—"}
                                                     </p>
                                                     {course.department?.code && (
-                                                        <span className="font-mono text-[11px] text-cyan-400">
+                                                        <span className="font-mono text-[11px] text-[#A8C7FA]">
                                                             {course.department.code}
                                                         </span>
                                                     )}
@@ -2007,10 +2007,10 @@ export default function Courses() {
 
                                             <td className="px-4 py-4">
                                                 <span
-                                                    className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-slate-950/40 px-2 py-0.5 text-xs text-slate-300"
+                                                    className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#1B1C1E]/40 px-2 py-0.5 text-xs text-slate-300"
                                                     title={`${course.subjects.length} Subjects, ${course.sections.length} Sections, ${course.specializations.length} Specializations`}
                                                 >
-                                                    <Layers size={12} className="text-cyan-400" />
+                                                    <Layers size={12} className="text-[#A8C7FA]" />
                                                     {curriculaCount} units
                                                 </span>
                                             </td>
@@ -2033,7 +2033,7 @@ export default function Courses() {
                                                             onClick={() => openDialog("EDIT", course)}
                                                             aria-label={`Edit ${course.name}`}
                                                             title="Edit course"
-                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10 active:scale-95"
+                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45 active:scale-95"
                                                         >
                                                             <Pencil size={15} />
                                                         </button>
@@ -2139,7 +2139,7 @@ export default function Courses() {
                                 >
                                     {/* Card Top Header */}
                                     <div className="flex items-start gap-3">
-                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                             {initials}
                                         </div>
                                         <div className="min-w-0 flex-1">
@@ -2152,7 +2152,7 @@ export default function Courses() {
                                             </div>
                                             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400 font-mono">
                                                 <span>
-                                                    Code: <strong className="text-cyan-300">{course.code}</strong>
+                                                    Code: <strong className="text-[#A8C7FA]">{course.code}</strong>
                                                 </span>
                                                 <span>·</span>
                                                 <span>ID #{course.id}</span>
@@ -2161,7 +2161,7 @@ export default function Courses() {
                                     </div>
 
                                     {/* Summary 4-cell Grid */}
-                                    <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/5 bg-slate-950/40 p-2.5 text-xs sm:grid-cols-4 sm:p-3">
+                                    <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 text-xs sm:grid-cols-4 sm:p-3">
                                         <div>
                                             <p className="text-[10px] text-slate-400 uppercase">Department</p>
                                             <p className="font-semibold text-white mt-0.5 truncate">
@@ -2182,14 +2182,14 @@ export default function Courses() {
                                         </div>
                                         <div>
                                             <p className="text-[10px] text-slate-400 uppercase">Curricula</p>
-                                            <p className="font-semibold text-cyan-300 mt-0.5">
+                                            <p className="font-semibold text-[#A8C7FA] mt-0.5">
                                                 {course.subjects.length} sub · {course.sections.length} sec
                                             </p>
                                         </div>
                                     </div>
 
                                     {/* Card Audit Bar */}
-                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-slate-950/30 px-3 py-1.5 text-[11px] text-slate-400">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-[#1B1C1E]/30 px-3 py-1.5 text-[11px] text-slate-400">
                                         <div className="flex items-center gap-1.5 min-w-0">
                                             <UserCheck size={12} className="text-emerald-400 shrink-0" />
                                             <span className="text-slate-500">Created:</span>
@@ -2204,7 +2204,7 @@ export default function Courses() {
                                         </div>
                                         {course.updatedBy?.name && (
                                             <div className="flex items-center gap-1.5 min-w-0">
-                                                <RotateCcw size={11} className="text-cyan-400 shrink-0" />
+                                                <RotateCcw size={11} className="text-[#A8C7FA] shrink-0" />
                                                 <span className="text-slate-500">Updated:</span>
                                                 <span className="font-medium text-slate-200 truncate max-w-[120px]">
                                                     {course.updatedBy.name}
@@ -2229,7 +2229,7 @@ export default function Courses() {
                                                     type="button"
                                                     onClick={() => openDialog("EDIT", course)}
                                                     aria-label={`Edit ${course.name}`}
-                                                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300"
+                                                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA]"
                                                 >
                                                     <Pencil size={15} />
                                                 </button>
@@ -2290,7 +2290,7 @@ export default function Courses() {
                         </button>
 
                         {/* Compact on mobile (<sm), full buttons on sm+ */}
-                        <span className="flex sm:hidden items-center px-2 text-xs font-semibold text-cyan-300">
+                        <span className="flex sm:hidden items-center px-2 text-xs font-semibold text-[#A8C7FA]">
                             {currentPage} / {totalPages}
                         </span>
 
@@ -2318,7 +2318,7 @@ export default function Courses() {
                                             }
                                             className={`flex h-8 min-w-8 items-center justify-center rounded-lg border px-2.5 text-xs font-semibold transition ${
                                                 currentPage === n
-                                                    ? "border-cyan-300/40 bg-gradient-to-r from-violet-600 to-blue-500 text-white shadow-md shadow-blue-500/20"
+                                                    ? "border-cyan-300/40 bg-gradient-to-r from-violet-600 to-[#8AB4F8] text-white shadow-md shadow-blue-500/20"
                                                     : "border-white/10 bg-white/[0.035] text-slate-300 hover:bg-white/10"
                                             }`}
                                         >

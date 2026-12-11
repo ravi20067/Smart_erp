@@ -43,14 +43,7 @@ export default function SuperAdminLayout() {
     }, [sidebarOpen, closeSidebar]);
 
     return (
-        <div className="fixed inset-0 isolate h-dvh w-full overflow-hidden bg-[#060D1A] text-slate-100">
-            {/* Ambient background; never participates in scrolling */}
-            <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-                <div className="absolute -top-32 left-[10%] h-[500px] w-[500px] rounded-full bg-cyan-500/[0.08] blur-[150px]" />
-                <div className="absolute top-1/4 -right-20 h-[600px] w-[600px] rounded-full bg-violet-600/[0.07] blur-[160px]" />
-                <div className="absolute -bottom-20 left-1/3 h-[450px] w-[500px] rounded-full bg-blue-600/[0.06] blur-[140px]" />
-            </div>
-
+        <div className="fixed inset-0 isolate h-dvh w-full overflow-hidden bg-[#1B1C1E] text-[#E3E3E3]">
             {/* Fixed header: always stays at the top */}
             <div className="fixed inset-x-0 top-0 z-[100] h-16">
                 <DashboardHeader

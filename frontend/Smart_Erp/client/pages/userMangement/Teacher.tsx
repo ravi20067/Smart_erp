@@ -110,7 +110,7 @@ function GlassCard({
 }) {
     return (
         <div
-            className={`rounded-2xl border border-white/10 bg-slate-900/60 shadow-xl backdrop-blur-xl ${className}`}
+            className={`rounded-2xl border border-white/10 bg-[#282A2C]/80 shadow-xl backdrop-blur-xl ${className}`}
         >
             {children}
         </div>
@@ -173,7 +173,7 @@ function AvatarBadge({
 
     return (
         <div
-            className={`flex ${sizeClasses[size]} shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 font-bold text-cyan-200 shadow-md`}
+            className={`flex ${sizeClasses[size]} shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/25 to-violet-500/20 font-bold text-[#C2E7FF] shadow-md`}
         >
             {getInitials(name)}
         </div>
@@ -214,7 +214,7 @@ function ModalShell({
     }, [onClose, busy]);
 
     const toneClasses = {
-        cyan: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
+        cyan: "bg-[#004A77]/45 text-[#A8C7FA] border-cyan-500/30",
         emerald: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
         rose: "bg-rose-500/10 text-rose-400 border-rose-500/30",
         purple: "bg-purple-500/10 text-purple-400 border-purple-500/30",
@@ -234,19 +234,19 @@ function ModalShell({
                 onClick={() => {
                     if (!busy) onClose();
                 }}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
             <motion.section
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 14 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 14 }}
                 transition={{ duration: 0.2 }}
-                className={`relative z-10 my-auto flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/70 ${
+                className={`relative z-10 my-auto flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl shadow-black/70 ${
                     wide ? "max-w-4xl" : "max-w-xl"
                 }`}
             >
                 {/* Header */}
-                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-900/95 px-5 py-4 backdrop-blur-md">
+                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#282A2C]/95 px-5 py-4 backdrop-blur-md">
                     <div className="flex items-center gap-3 min-w-0">
                         <div className={`rounded-xl border p-2 shrink-0 ${toneClasses[iconTone]}`}>
                             <Icon size={20} />
@@ -309,7 +309,7 @@ function ProfileFields({
                         onChange((p) => ({ ...p, firstName: e.target.value }))
                     }
                     placeholder="e.g. John"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
 
@@ -327,7 +327,7 @@ function ProfileFields({
                         onChange((p) => ({ ...p, lastName: e.target.value }))
                     }
                     placeholder="e.g. Doe"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
 
@@ -342,7 +342,7 @@ function ProfileFields({
                         onChange((p) => ({ ...p, email: e.target.value }))
                     }
                     placeholder="teacher@university.edu"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
 
@@ -357,7 +357,7 @@ function ProfileFields({
                         onChange((p) => ({ ...p, phone: e.target.value }))
                     }
                     placeholder="+91 98765 43210"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
 
@@ -371,7 +371,7 @@ function ProfileFields({
                     onChange={(e) =>
                         onChange((p) => ({ ...p, dob: e.target.value }))
                     }
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
 
@@ -386,7 +386,7 @@ function ProfileFields({
                         onChange((p) => ({ ...p, guardianMobileNumber: e.target.value }))
                     }
                     placeholder="Emergency Contact"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
 
@@ -401,7 +401,7 @@ function ProfileFields({
                         onChange((p) => ({ ...p, fatherName: e.target.value }))
                     }
                     placeholder="Father's full name"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
 
@@ -416,7 +416,7 @@ function ProfileFields({
                         onChange((p) => ({ ...p, motherName: e.target.value }))
                     }
                     placeholder="Mother's full name"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
 
@@ -431,7 +431,7 @@ function ProfileFields({
                         onChange((p) => ({ ...p, address: e.target.value }))
                     }
                     placeholder="Street, City, Postal Code"
-                    className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                    className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-cyan-400/60 disabled:opacity-50"
                 />
             </div>
         </div>
@@ -821,12 +821,12 @@ export default function Teacher() {
                 <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-400 sm:text-sm">
                     <span className="truncate">User Management</span>
                     <ChevronRight size={14} className="text-slate-500 shrink-0" />
-                    <span className="text-cyan-300 shrink-0">Teachers</span>
+                    <span className="text-[#A8C7FA] shrink-0">Teachers</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Faculty &amp; Academic Staff Administration
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -843,11 +843,11 @@ export default function Teacher() {
                             onClick={() => void loadTeachers(true)}
                             disabled={loading || refreshing}
                             title="Refresh teacher list"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
                         >
                             <RefreshCw
                                 size={15}
-                                className={refreshing || loading ? "animate-spin text-cyan-400" : ""}
+                                className={refreshing || loading ? "animate-spin text-[#A8C7FA]" : ""}
                             />
                             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
                         </button>
@@ -949,7 +949,7 @@ export default function Teacher() {
                         value: loading ? "—" : metrics.uniqueUnis.toLocaleString("en-IN"),
                         sub: "Affiliated institutions",
                         icon: Building2,
-                        color: "border-cyan-400/30 bg-cyan-500/10 text-cyan-300",
+                        color: "border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]",
                     },
                 ].map((stat) => (
                     <GlassCard key={stat.label} className="p-3.5 sm:p-5">
@@ -987,7 +987,7 @@ export default function Teacher() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search faculty name, username, email, phone..."
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
                             />
                             {search && (
                                 <button
@@ -1008,13 +1008,13 @@ export default function Teacher() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setUniversityFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Universities
                                 </option>
                                 {universityOptions.map((u) => (
-                                    <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                    <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                         {u.name}
                                     </option>
                                 ))}
@@ -1027,15 +1027,15 @@ export default function Teacher() {
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">
+                                <option value="ALL" className="bg-[#282A2C] text-white">
                                     All Statuses
                                 </option>
-                                <option value="ACTIVE" className="bg-slate-900 text-white">
+                                <option value="ACTIVE" className="bg-[#282A2C] text-white">
                                     Active Only
                                 </option>
-                                <option value="INACTIVE" className="bg-slate-900 text-white">
+                                <option value="INACTIVE" className="bg-[#282A2C] text-white">
                                     Disabled Only
                                 </option>
                             </select>
@@ -1048,18 +1048,18 @@ export default function Teacher() {
                                 <select
                                     value={sortBy}
                                     onChange={(e) => setSortBy(e.target.value as SortMode)}
-                                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none transition focus:border-cyan-400/60"
                                 >
-                                    <option value="NEWEST" className="bg-slate-900 text-white">
+                                    <option value="NEWEST" className="bg-[#282A2C] text-white">
                                         Newest First
                                     </option>
-                                    <option value="NAME_ASC" className="bg-slate-900 text-white">
+                                    <option value="NAME_ASC" className="bg-[#282A2C] text-white">
                                         Name (A-Z)
                                     </option>
-                                    <option value="NAME_DESC" className="bg-slate-900 text-white">
+                                    <option value="NAME_DESC" className="bg-[#282A2C] text-white">
                                         Name (Z-A)
                                     </option>
-                                    <option value="USERNAME_ASC" className="bg-slate-900 text-white">
+                                    <option value="USERNAME_ASC" className="bg-[#282A2C] text-white">
                                         Username
                                     </option>
                                 </select>
@@ -1117,7 +1117,7 @@ export default function Teacher() {
                                 <tr>
                                     <td colSpan={6} className="px-6 py-20 text-center">
                                         <div className="inline-flex flex-col items-center justify-center gap-3">
-                                            <LoaderCircle size={32} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={32} className="animate-spin text-[#A8C7FA]" />
                                             <p className="font-semibold text-slate-200">
                                                 Loading faculty records...
                                             </p>
@@ -1142,7 +1142,7 @@ export default function Teacher() {
                                         <button
                                             type="button"
                                             onClick={() => void loadTeachers()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-sm font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={15} />
                                             Try Again
@@ -1161,7 +1161,7 @@ export default function Teacher() {
                                             key={t.id}
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="group transition-colors hover:bg-cyan-400/[0.035]"
+                                            className="group transition-colors hover:bg-[#A8C7FA]/[0.035]"
                                         >
                                             {/* Index */}
                                             <td className="px-5 py-4 text-slate-500 text-xs text-center font-mono">
@@ -1183,7 +1183,7 @@ export default function Teacher() {
                                                             {profile.username && (
                                                                 <>
                                                                     <span className="text-slate-600">·</span>
-                                                                    <span className="font-mono text-[11px] text-cyan-400 truncate max-w-[100px]">
+                                                                    <span className="font-mono text-[11px] text-[#A8C7FA] truncate max-w-[100px]">
                                                                         @{profile.username}
                                                                     </span>
                                                                 </>
@@ -1240,7 +1240,7 @@ export default function Teacher() {
                                             <td className="px-4 py-4">
                                                 <div className="space-y-1 max-w-[240px]">
                                                     <div className="flex items-center gap-1.5">
-                                                        <Building2 size={13} className="text-cyan-400 shrink-0" />
+                                                        <Building2 size={13} className="text-[#A8C7FA] shrink-0" />
                                                         <span
                                                             className="font-medium text-slate-200 truncate"
                                                             title={t.university?.name || ""}
@@ -1254,7 +1254,7 @@ export default function Teacher() {
                                                             {(t.subjects ?? []).slice(0, 2).map((s) => (
                                                                 <span
                                                                     key={s.id}
-                                                                    className="rounded bg-white/5 border border-white/10 px-1.5 py-0.2 text-[10px] font-medium text-cyan-300 truncate max-w-[100px]"
+                                                                    className="rounded bg-white/5 border border-white/10 px-1.5 py-0.2 text-[10px] font-medium text-[#A8C7FA] truncate max-w-[100px]"
                                                                 >
                                                                     {s.name}
                                                                 </span>
@@ -1300,7 +1300,7 @@ export default function Teacher() {
                                                             onClick={() => void openDialog("PROFILE", t)}
                                                             aria-label={`Edit ${name}`}
                                                             title="Edit Profile"
-                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45"
                                                         >
                                                             <Pencil size={15} />
                                                         </button>
@@ -1398,7 +1398,7 @@ export default function Teacher() {
                 <div className="divide-y divide-white/5 sm:hidden">
                     {loading ? (
                         <div className="p-8 text-center">
-                            <LoaderCircle size={28} className="animate-spin text-cyan-400 mx-auto" />
+                            <LoaderCircle size={28} className="animate-spin text-[#A8C7FA] mx-auto" />
                             <p className="mt-3 text-xs font-semibold text-slate-200">
                                 Loading faculty members...
                             </p>
@@ -1412,7 +1412,7 @@ export default function Teacher() {
                             <button
                                 type="button"
                                 onClick={() => void loadTeachers()}
-                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300"
+                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA]"
                             >
                                 <RefreshCw size={13} /> Retry
                             </button>
@@ -1441,7 +1441,7 @@ export default function Teacher() {
                                                     {profile.username && (
                                                         <>
                                                             <span>·</span>
-                                                            <span className="font-mono text-[11px] text-cyan-400 truncate">
+                                                            <span className="font-mono text-[11px] text-[#A8C7FA] truncate">
                                                                 @{profile.username}
                                                             </span>
                                                         </>
@@ -1453,7 +1453,7 @@ export default function Teacher() {
                                     </div>
 
                                     {/* Details Breakdown Grid */}
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/40 p-2.5 text-xs space-y-1">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 text-xs space-y-1">
                                         <div className="flex items-center justify-between text-slate-300">
                                             <span className="text-slate-400 text-[11px]">Institution:</span>
                                             <span className="font-medium text-white truncate max-w-[200px]">
@@ -1472,7 +1472,7 @@ export default function Teacher() {
                                         </div>
                                         <div className="flex items-center justify-between text-slate-300">
                                             <span className="text-slate-400 text-[11px]">Subjects:</span>
-                                            <span className="font-medium text-cyan-300">
+                                            <span className="font-medium text-[#A8C7FA]">
                                                 {(t.subjects ?? []).length > 0
                                                     ? `${t.subjects!.length} assigned`
                                                     : "None"}
@@ -1481,7 +1481,7 @@ export default function Teacher() {
                                     </div>
 
                                     {/* Mobile Audit Showcase Bar (Matching University.tsx) */}
-                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-slate-950/30 px-3 py-2 text-[11px] text-slate-400">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-[#1B1C1E]/30 px-3 py-2 text-[11px] text-slate-400">
                                         <div className="flex items-center gap-1.5 min-w-0">
                                             <UserCheck size={12} className="text-emerald-400 shrink-0" />
                                             <span className="text-slate-500">Created:</span>
@@ -1496,7 +1496,7 @@ export default function Teacher() {
                                         </div>
                                         {t.updatedBy?.name && (
                                             <div className="flex items-center gap-1.5 min-w-0">
-                                                <RotateCcw size={11} className="text-cyan-400 shrink-0" />
+                                                <RotateCcw size={11} className="text-[#A8C7FA] shrink-0" />
                                                 <span className="text-slate-500">Updated:</span>
                                                 <span className="font-medium text-slate-200 truncate max-w-[120px]">
                                                     {t.updatedBy.name}
@@ -1511,7 +1511,7 @@ export default function Teacher() {
                                             type="button"
                                             onClick={() => void openDialog("VIEW", t)}
                                             disabled={!canRead}
-                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition disabled:opacity-40"
+                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20 transition disabled:opacity-40"
                                         >
                                             <Eye size={13} /> Details
                                         </button>
@@ -1641,7 +1641,7 @@ export default function Teacher() {
                     >
                         <div className="space-y-5">
                             {/* Identity Header Card */}
-                            <div className="rounded-2xl border border-white/10 bg-slate-950/60 p-4 sm:p-5">
+                            <div className="rounded-2xl border border-white/10 bg-[#282A2C]/90 p-4 sm:p-5">
                                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                                     <AvatarBadge
                                         name={getTeacherFullName(dialog.teacher)}
@@ -1660,27 +1660,27 @@ export default function Teacher() {
                                         </p>
 
                                         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2 text-center">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2 text-center">
                                                 <span className="text-[10px] text-slate-400 block">Institution</span>
                                                 <span className="font-semibold text-white truncate text-xs block">
                                                     {dialog.teacher.university?.name || "Not assigned"}
                                                 </span>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2 text-center">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2 text-center">
                                                 <span className="text-[10px] text-slate-400 block">Department</span>
                                                 <span className="font-semibold text-white truncate text-xs block">
                                                     {dialog.teacher.department?.name || "Not assigned"}
                                                 </span>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2 text-center">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2 text-center">
                                                 <span className="text-[10px] text-slate-400 block">Username</span>
-                                                <span className="font-mono text-cyan-300 truncate text-xs block">
+                                                <span className="font-mono text-[#A8C7FA] truncate text-xs block">
                                                     {dialog.teacher.basicDetailRequest.username
                                                         ? `@${dialog.teacher.basicDetailRequest.username}`
                                                         : "—"}
                                                 </span>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2 text-center">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2 text-center">
                                                 <span className="text-[10px] text-slate-400 block">Teacher ID</span>
                                                 <span className="font-mono font-semibold text-white text-xs block">
                                                     #{dialog.teacher.id}
@@ -1698,7 +1698,7 @@ export default function Teacher() {
                                     onClick={() => setViewTab("overview")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 ${
                                         viewTab === "overview"
-                                            ? "border-cyan-400 text-cyan-300"
+                                            ? "border-cyan-400 text-[#A8C7FA]"
                                             : "border-transparent text-slate-400 hover:text-white"
                                     }`}
                                 >
@@ -1709,7 +1709,7 @@ export default function Teacher() {
                                     onClick={() => setViewTab("academic")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 ${
                                         viewTab === "academic"
-                                            ? "border-cyan-400 text-cyan-300"
+                                            ? "border-cyan-400 text-[#A8C7FA]"
                                             : "border-transparent text-slate-400 hover:text-white"
                                     }`}
                                 >
@@ -1720,43 +1720,43 @@ export default function Teacher() {
                             {/* Tab 1: Personal & Contact */}
                             {viewTab === "overview" && (
                                 <div className="space-y-4">
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-2.5">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-2.5">
                                         <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                            <CircleUserRound size={13} className="text-cyan-400" />
+                                            <CircleUserRound size={13} className="text-[#A8C7FA]" />
                                             Personal Details
                                         </p>
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                                            <div className="rounded-lg bg-slate-900/60 p-2 flex justify-between">
+                                            <div className="rounded-lg bg-[#282A2C]/80 p-2 flex justify-between">
                                                 <span className="text-slate-400">Phone:</span>
                                                 <span className="font-medium text-white">
                                                     {dialog.teacher.basicDetailRequest.phone || "Not provided"}
                                                 </span>
                                             </div>
-                                            <div className="rounded-lg bg-slate-900/60 p-2 flex justify-between">
+                                            <div className="rounded-lg bg-[#282A2C]/80 p-2 flex justify-between">
                                                 <span className="text-slate-400">Date of Birth:</span>
                                                 <span className="font-medium text-white">
                                                     {formatDate(dialog.teacher.basicDetailRequest.dob)}
                                                 </span>
                                             </div>
-                                            <div className="rounded-lg bg-slate-900/60 p-2 flex justify-between">
+                                            <div className="rounded-lg bg-[#282A2C]/80 p-2 flex justify-between">
                                                 <span className="text-slate-400">Father's Name:</span>
                                                 <span className="font-medium text-white">
                                                     {dialog.teacher.basicDetailRequest.fatherName || "Not provided"}
                                                 </span>
                                             </div>
-                                            <div className="rounded-lg bg-slate-900/60 p-2 flex justify-between">
+                                            <div className="rounded-lg bg-[#282A2C]/80 p-2 flex justify-between">
                                                 <span className="text-slate-400">Mother's Name:</span>
                                                 <span className="font-medium text-white">
                                                     {dialog.teacher.basicDetailRequest.motherName || "Not provided"}
                                                 </span>
                                             </div>
-                                            <div className="rounded-lg bg-slate-900/60 p-2 flex justify-between sm:col-span-2">
+                                            <div className="rounded-lg bg-[#282A2C]/80 p-2 flex justify-between sm:col-span-2">
                                                 <span className="text-slate-400">Emergency / Guardian Mobile:</span>
                                                 <span className="font-medium text-white">
                                                     {dialog.teacher.basicDetailRequest.guardianMobileNumber || "Not provided"}
                                                 </span>
                                             </div>
-                                            <div className="rounded-lg bg-slate-900/60 p-2 flex flex-col gap-0.5 sm:col-span-2">
+                                            <div className="rounded-lg bg-[#282A2C]/80 p-2 flex flex-col gap-0.5 sm:col-span-2">
                                                 <span className="text-slate-400 text-[10px]">Residential Address:</span>
                                                 <span className="font-medium text-white">
                                                     {dialog.teacher.basicDetailRequest.address || "Not provided"}
@@ -1770,13 +1770,13 @@ export default function Teacher() {
                             {/* Tab 2: Academic Subjects */}
                             {viewTab === "academic" && (
                                 <div className="space-y-4">
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-2.5">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-2.5">
                                         <div className="flex items-center justify-between">
                                             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                                <BookOpen size={13} className="text-cyan-400" />
+                                                <BookOpen size={13} className="text-[#A8C7FA]" />
                                                 Assigned Teaching Subjects
                                             </p>
-                                            <span className="rounded-full bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300">
+                                            <span className="rounded-full bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-[#A8C7FA]">
                                                 {dialog.teacher.subjects?.length ?? 0}
                                             </span>
                                         </div>
@@ -1786,13 +1786,13 @@ export default function Teacher() {
                                                 {dialog.teacher.subjects!.map((s) => (
                                                     <div
                                                         key={s.id}
-                                                        className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 p-2.5 flex items-center justify-between text-xs"
+                                                        className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 p-2.5 flex items-center justify-between text-xs"
                                                     >
-                                                        <span className="font-semibold text-cyan-200">
+                                                        <span className="font-semibold text-[#C2E7FF]">
                                                             {s.name}
                                                         </span>
                                                         {s.code && (
-                                                            <span className="font-mono text-[10px] text-cyan-300">
+                                                            <span className="font-mono text-[10px] text-[#A8C7FA]">
                                                                 ({s.code})
                                                             </span>
                                                         )}
@@ -1809,7 +1809,7 @@ export default function Teacher() {
                             )}
 
                             {/* Audit & Governance Showcase (EXACT University.tsx Match) */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2.5">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2.5">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                         <ShieldCheck size={13} className="text-emerald-400" />
@@ -1862,7 +1862,7 @@ export default function Teacher() {
 
                                     {/* Updated By Card */}
                                     <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                        <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                        <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                             <span className="flex items-center gap-1">
                                                 <RotateCcw size={11} /> Last Modified By
                                             </span>
@@ -1873,7 +1873,7 @@ export default function Teacher() {
                                             )}
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                 {getInitials(
                                                     dialog.teacher.updatedBy?.name ||
                                                         dialog.teacher.createdBy?.name ||
@@ -1946,7 +1946,7 @@ export default function Teacher() {
                     >
                         <form onSubmit={handleCreate} className="space-y-4">
                             {/* Photo Upload */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4">
                                 <PassportPhotoUpload
                                     file={selectedFile}
                                     studentName={
@@ -1960,9 +1960,9 @@ export default function Teacher() {
                             </div>
 
                             {/* Institution Assignment */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-2">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-2">
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                    <Building2 size={13} className="text-cyan-400" />
+                                    <Building2 size={13} className="text-[#A8C7FA]" />
                                     Institution Assignment <span className="text-rose-400">*</span>
                                 </p>
                                 <div className="relative">
@@ -1975,16 +1975,16 @@ export default function Teacher() {
                                                 e.target.value ? Number(e.target.value) : ""
                                             )
                                         }
-                                        className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
+                                        className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 pr-9 text-xs text-white outline-none focus:border-cyan-400/60 disabled:opacity-50"
                                     >
-                                        <option value="" className="bg-slate-900 text-white">
+                                        <option value="" className="bg-[#282A2C] text-white">
                                             Select University / Institution
                                         </option>
                                         {universities.map((item) => (
                                             <option
                                                 key={item.id}
                                                 value={item.id}
-                                                className="bg-slate-900 text-white"
+                                                className="bg-[#282A2C] text-white"
                                             >
                                                 {item.name} {item.code ? `(${item.code})` : ""}
                                             </option>
@@ -1995,9 +1995,9 @@ export default function Teacher() {
                             </div>
 
                             {/* Personal & Identity Details */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3">
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                    <CircleUserRound size={13} className="text-cyan-400" />
+                                    <CircleUserRound size={13} className="text-[#A8C7FA]" />
                                     Personal &amp; Identity Details
                                 </p>
                                 <ProfileFields value={profileForm} onChange={setProfileForm} disabled={busy} />
@@ -2048,7 +2048,7 @@ export default function Teacher() {
                     >
                         <form onSubmit={handleProfileSave} className="space-y-4">
                             {/* Photo Upload */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4">
                                 <PassportPhotoUpload
                                     file={selectedFile}
                                     initialPhotoUrl={photoUrl}
@@ -2061,9 +2061,9 @@ export default function Teacher() {
                             </div>
 
                             {/* Personal & Identity Details */}
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-4 space-y-3">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-4 space-y-3">
                                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                    <CircleUserRound size={13} className="text-cyan-400" />
+                                    <CircleUserRound size={13} className="text-[#A8C7FA]" />
                                     Personal &amp; Identity Details
                                 </p>
                                 <ProfileFields value={profileForm} onChange={setProfileForm} disabled={busy} />
@@ -2136,10 +2136,10 @@ export default function Teacher() {
                                 ?
                             </p>
 
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-1.5 text-slate-300">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-1.5 text-slate-300">
                                 <div className="flex justify-between">
                                     <span className="text-slate-400">Username:</span>
-                                    <span className="font-mono text-cyan-300">
+                                    <span className="font-mono text-[#A8C7FA]">
                                         @{dialog.teacher.basicDetailRequest.username || "—"}
                                     </span>
                                 </div>
@@ -2225,10 +2225,10 @@ export default function Teacher() {
                                 ?
                             </p>
 
-                            <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-1.5 text-slate-300">
+                            <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-1.5 text-slate-300">
                                 <div className="flex justify-between">
                                     <span className="text-slate-400">Username:</span>
-                                    <span className="font-mono text-cyan-300">
+                                    <span className="font-mono text-[#A8C7FA]">
                                         @{dialog.teacher.basicDetailRequest.username || "—"}
                                     </span>
                                 </div>

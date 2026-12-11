@@ -46,29 +46,29 @@ export default function MentorDashboard() {
             </motion.section>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-emerald-400/20 bg-slate-900/60 p-4 backdrop-blur-xl">
+                <div className="rounded-2xl border border-emerald-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl">
                     <span className="text-xs font-medium text-slate-400">Assigned Mentees</span>
                     <p className="mt-2 text-2xl font-bold text-white">32</p>
                     <p className="mt-1 text-[11px] text-emerald-400">Batch of 2022-2026</p>
                 </div>
-                <div className="rounded-2xl border border-rose-400/20 bg-slate-900/60 p-4 backdrop-blur-xl">
+                <div className="rounded-2xl border border-rose-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl">
                     <span className="text-xs font-medium text-slate-400">At-Risk Students (&lt;75%)</span>
                     <p className="mt-2 text-2xl font-bold text-white">4</p>
                     <p className="mt-1 text-[11px] text-rose-300">Requires attendance review</p>
                 </div>
-                <div className="rounded-2xl border border-cyan-400/20 bg-slate-900/60 p-4 backdrop-blur-xl">
+                <div className="rounded-2xl border border-[#A8C7FA]/25 bg-[#282A2C]/80 p-4 backdrop-blur-xl">
                     <span className="text-xs font-medium text-slate-400">Guidance Sessions This Month</span>
                     <p className="mt-2 text-2xl font-bold text-white">18</p>
-                    <p className="mt-1 text-[11px] text-cyan-300">Logged in mentor portal</p>
+                    <p className="mt-1 text-[11px] text-[#A8C7FA]">Logged in mentor portal</p>
                 </div>
-                <div className="rounded-2xl border border-blue-400/20 bg-slate-900/60 p-4 backdrop-blur-xl">
+                <div className="rounded-2xl border border-blue-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl">
                     <span className="text-xs font-medium text-slate-400">Average Mentee Attendance</span>
                     <p className="mt-2 text-2xl font-bold text-white">83.5%</p>
                     <p className="mt-1 text-[11px] text-slate-400">Department average: 81.2%</p>
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 backdrop-blur-xl space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-5 backdrop-blur-xl space-y-4">
                 <h3 className="text-sm font-bold text-white">Mentee Risk &amp; Performance Overview</h3>
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs text-slate-300">
@@ -86,7 +86,7 @@ export default function MentorDashboard() {
                                 <tr key={i} className="hover:bg-white/[0.02]">
                                     <td className="py-3 font-medium text-white">{m.name}</td>
                                     <td className="py-3 font-mono text-slate-400">{m.roll}</td>
-                                    <td className="py-3 text-cyan-300 font-semibold">{m.attendance}</td>
+                                    <td className="py-3 text-[#A8C7FA] font-semibold">{m.attendance}</td>
                                     <td className="py-3 text-slate-400">{m.alert}</td>
                                     <td className="py-3 text-right">
                                         <span className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-semibold ${

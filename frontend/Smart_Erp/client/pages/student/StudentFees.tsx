@@ -79,7 +79,7 @@ export default function StudentFees() {
     };
 
     return (
-        <div className="min-h-screen space-y-6 bg-slate-950 p-6 text-slate-100">
+        <div className="min-h-screen space-y-6 bg-[#1B1C1E] p-6 text-slate-100">
             {/* Header */}
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
                 <div>
@@ -94,7 +94,7 @@ export default function StudentFees() {
                 </div>
                 <div className="flex items-center gap-3">
                     {data?.nextDueDate && Number(data.dueAmount || 0) > 0 && (
-                        <div className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-300">
+                        <div className="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#282A2C] px-3 py-1.5 text-xs text-slate-300">
                             <CalendarClock size={14} className="text-amber-400" />
                             <span>Next Due: {data.nextDueDate}</span>
                         </div>
@@ -123,7 +123,7 @@ export default function StudentFees() {
                 <>
                     {/* Portfolio KPI Cards */}
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                        <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-5">
                             <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                                 <IndianRupee size={14} className="text-indigo-400" /> Net Payable Fee
                             </p>
@@ -135,7 +135,7 @@ export default function StudentFees() {
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                        <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-5">
                             <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                                 <CheckCircle2 size={14} className="text-emerald-400" /> Total Paid
                             </p>
@@ -147,7 +147,7 @@ export default function StudentFees() {
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                        <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-5">
                             <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
                                 <Wallet size={14} className="text-rose-400" /> Remaining Due
                             </p>
@@ -163,11 +163,11 @@ export default function StudentFees() {
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                        <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-5">
                             <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                <BadgePercent size={14} className="text-cyan-400" /> Scholarships Saved
+                                <BadgePercent size={14} className="text-[#A8C7FA]" /> Scholarships Saved
                             </p>
-                            <p className="mt-2 text-2xl font-extrabold text-cyan-400">
+                            <p className="mt-2 text-2xl font-extrabold text-[#A8C7FA]">
                                 {formatInr(data.totalScholarshipDiscount)}
                             </p>
                             <p className="mt-1 text-xs text-slate-500">Applied waivers & grants</p>
@@ -190,14 +190,14 @@ export default function StudentFees() {
                                         className={`rounded-2xl border p-4 text-left transition ${
                                             selected
                                                 ? "border-emerald-400/60 bg-emerald-500/10 shadow-lg shadow-emerald-500/5"
-                                                : "border-slate-800 bg-slate-900/70 hover:border-slate-700"
+                                                : "border-slate-800 bg-[#282A2C]/85 hover:border-slate-700"
                                         }`}
                                     >
                                         <div className="flex items-center justify-between gap-2">
                                             <span className="font-semibold text-white">
                                                 Installment #{inst.installmentNo}
                                                 {inst.isCurrent && (
-                                                    <span className="ml-2 rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300">
+                                                    <span className="ml-2 rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-bold text-[#A8C7FA]">
                                                         Current
                                                     </span>
                                                 )}
@@ -232,7 +232,7 @@ export default function StudentFees() {
                     {activeInstallment && (
                         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                             {/* Fee Structure Components */}
-                            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                            <div className="rounded-2xl border border-slate-800 bg-[#282A2C] p-5">
                                 <div className="mb-4 flex items-center justify-between">
                                     <h3 className="flex items-center gap-2 font-bold text-white">
                                         <FileSpreadsheet size={18} className="text-indigo-400" />
@@ -241,7 +241,7 @@ export default function StudentFees() {
                                         </span>
                                     </h3>
                                     {activeInstallment.frequency && (
-                                        <span className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-0.5 text-xs text-slate-300">
+                                        <span className="rounded-lg border border-slate-700 bg-[#1B1C1E] px-2 py-0.5 text-xs text-slate-300">
                                             {activeInstallment.frequency}
                                         </span>
                                     )}
@@ -256,7 +256,7 @@ export default function StudentFees() {
                                         {activeInstallment.components.map((c) => (
                                             <div
                                                 key={c.id}
-                                                className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-sm"
+                                                className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#1E1F20]/85 px-3.5 py-2.5 text-sm"
                                             >
                                                 <div>
                                                     <p className="font-medium text-slate-100">
@@ -280,9 +280,9 @@ export default function StudentFees() {
                             {/* Scholarships & Fee Adjustments */}
                             <div className="space-y-6">
                                 {/* Scholarships */}
-                                <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                                <div className="rounded-2xl border border-slate-800 bg-[#282A2C] p-5">
                                     <h3 className="mb-3 flex items-center gap-2 font-bold text-white">
-                                        <BadgePercent size={18} className="text-cyan-400" />
+                                        <BadgePercent size={18} className="text-[#A8C7FA]" />
                                         <span>Applied Scholarships</span>
                                     </h3>
                                     {activeInstallment.scholarships.length === 0 ? (
@@ -297,7 +297,7 @@ export default function StudentFees() {
                                                     className="flex items-center justify-between rounded-xl border border-cyan-500/20 bg-cyan-500/5 px-3 py-2 text-xs"
                                                 >
                                                     <div>
-                                                        <p className="font-semibold text-cyan-200">
+                                                        <p className="font-semibold text-[#C2E7FF]">
                                                             {s.name} ({s.code})
                                                         </p>
                                                         <p className="text-slate-400">
@@ -317,7 +317,7 @@ export default function StudentFees() {
                                 </div>
 
                                 {/* Adjustments */}
-                                <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                                <div className="rounded-2xl border border-slate-800 bg-[#282A2C] p-5">
                                     <h3 className="mb-3 flex items-center gap-2 font-bold text-white">
                                         <Scale size={18} className="text-amber-400" />
                                         <span>Fines & Adjustments</span>
@@ -331,7 +331,7 @@ export default function StudentFees() {
                                             {activeInstallment.adjustments.map((adj) => (
                                                 <div
                                                     key={adj.id}
-                                                    className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs"
+                                                    className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#1E1F20]/85 px-3 py-2 text-xs"
                                                 >
                                                     <div>
                                                         <p className="font-semibold text-slate-200">
@@ -357,7 +357,7 @@ export default function StudentFees() {
                     )}
 
                     {/* Payment Receipts Ledger */}
-                    <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                    <div className="rounded-2xl border border-slate-800 bg-[#282A2C] p-5">
                         <h3 className="mb-4 flex items-center gap-2 font-bold text-white">
                             <Receipt size={18} className="text-emerald-400" />
                             <span>Payment Receipts & Transaction History</span>

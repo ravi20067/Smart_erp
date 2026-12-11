@@ -220,7 +220,7 @@ function GlassCard({
 }) {
     return (
         <div
-            className={`overflow-hidden rounded-2xl border border-white/10 bg-slate-900/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl ${className}`}
+            className={`overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl ${className}`}
         >
             {children}
         </div>
@@ -595,7 +595,7 @@ function SectionDialog({
                 onClick={() => {
                     if (!busy) onClose();
                 }}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
 
             {/* Dialog Container */}
@@ -607,12 +607,12 @@ function SectionDialog({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 14 }}
                 transition={{ duration: 0.2 }}
-                className="relative z-10 flex max-h-[94vh] sm:max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/80"
+                className="relative z-10 flex max-h-[94vh] sm:max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl shadow-black/80"
             >
                 {/* Header */}
-                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-900/95 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
+                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#282A2C]/95 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
                     <div className="min-w-0">
-                        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Academic Management · Class Cohorts
                         </p>
                         <h2
@@ -677,7 +677,7 @@ function SectionDialog({
                                         <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
                                             Are you sure you want to permanently delete section{" "}
                                             <strong className="text-white">{section?.name}</strong>{" "}
-                                            (<span className="font-mono text-cyan-300">{section?.code}</span>)?
+                                            (<span className="font-mono text-[#A8C7FA]">{section?.code}</span>)?
                                         </p>
                                     </div>
                                 </div>
@@ -695,7 +695,7 @@ function SectionDialog({
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/40 p-3 text-xs text-slate-400 space-y-1">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-3 text-xs text-slate-400 space-y-1">
                                         <p className="font-semibold text-slate-300">Associated Section Groups:</p>
                                         <p>
                                             Deleting this section will also permanently purge all associated specialization group structures and timetable references.
@@ -717,7 +717,7 @@ function SectionDialog({
                                                 htmlFor="section-course"
                                                 className="block text-xs font-semibold text-slate-300 mb-1"
                                             >
-                                                Parent Course <span className="text-cyan-400">*</span>
+                                                Parent Course <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             <div className="relative">
                                                 <select
@@ -736,20 +736,20 @@ function SectionDialog({
                                                         setDialogError("");
                                                     }}
                                                     disabled={busy}
-                                                    className={`w-full appearance-none rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition ${
+                                                    className={`w-full appearance-none rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition ${
                                                         fieldErrors.courseId
                                                             ? "border-rose-500/60 focus:border-rose-400"
                                                             : "border-white/10 focus:border-cyan-400/60"
                                                     }`}
                                                 >
-                                                    <option value="" className="bg-slate-900 text-slate-400">
+                                                    <option value="" className="bg-[#282A2C] text-slate-400">
                                                         Select course...
                                                     </option>
                                                     {courses.map((course) => (
                                                         <option
                                                             key={course.id}
                                                             value={course.id}
-                                                            className="bg-slate-900 text-white"
+                                                            className="bg-[#282A2C] text-white"
                                                         >
                                                             {course.name} ({course.code || `ID #${course.id}`})
                                                         </option>
@@ -767,10 +767,10 @@ function SectionDialog({
                                                     htmlFor="section-academic-year"
                                                     className="block text-xs font-semibold text-slate-300"
                                                 >
-                                                    Academic Year <span className="text-cyan-400">*</span>
+                                                    Academic Year <span className="text-[#A8C7FA]">*</span>
                                                 </label>
                                                 {loadingAcademicYears && (
-                                                    <span className="flex items-center gap-1 text-[11px] text-cyan-400">
+                                                    <span className="flex items-center gap-1 text-[11px] text-[#A8C7FA]">
                                                         <LoaderCircle size={11} className="animate-spin" /> Loading...
                                                     </span>
                                                 )}
@@ -788,13 +788,13 @@ function SectionDialog({
                                                         setDialogError("");
                                                     }}
                                                     disabled={busy || !form.courseId || loadingAcademicYears}
-                                                    className={`w-full appearance-none rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition disabled:opacity-50 ${
+                                                    className={`w-full appearance-none rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition disabled:opacity-50 ${
                                                         fieldErrors.academicYearId
                                                             ? "border-rose-500/60 focus:border-rose-400"
                                                             : "border-white/10 focus:border-cyan-400/60"
                                                     }`}
                                                 >
-                                                    <option value="" className="bg-slate-900 text-slate-400">
+                                                    <option value="" className="bg-[#282A2C] text-slate-400">
                                                         {!form.courseId
                                                             ? "Select course first..."
                                                             : academicYears.length === 0
@@ -805,7 +805,7 @@ function SectionDialog({
                                                         <option
                                                             key={ay.id}
                                                             value={ay.id}
-                                                            className="bg-slate-900 text-white"
+                                                            className="bg-[#282A2C] text-white"
                                                         >
                                                             {ay.name} ({ay.code || `ID #${ay.id}`})
                                                         </option>
@@ -818,30 +818,30 @@ function SectionDialog({
                                     </div>
                                 ) : (
                                     /* Read-only hierarchy display for EDIT / VIEW */
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                         <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                             Institutional Hierarchy Context
                                         </p>
                                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">Course</p>
                                                 <p className="font-semibold text-white truncate mt-0.5">
                                                     {section?.course?.name || "—"}
                                                 </p>
-                                                <p className="text-[10px] text-cyan-300 font-mono">
+                                                <p className="text-[10px] text-[#A8C7FA] font-mono">
                                                     {section?.course?.code || `ID #${section?.course?.id || ""}`}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">Academic Year</p>
                                                 <p className="font-semibold text-white truncate mt-0.5">
                                                     {section?.academicYear?.name || "—"}
                                                 </p>
-                                                <p className="text-[10px] text-cyan-300 font-mono">
+                                                <p className="text-[10px] text-[#A8C7FA] font-mono">
                                                     {section?.academicYear?.code || `ID #${section?.academicYear?.id || ""}`}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">Department</p>
                                                 <p className="font-semibold text-white truncate mt-0.5">
                                                     {section?.department?.name || "—"}
@@ -850,7 +850,7 @@ function SectionDialog({
                                                     {section?.department?.code || `ID #${section?.department?.id || ""}`}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">University</p>
                                                 <p className="font-semibold text-white truncate mt-0.5">
                                                     {section?.university?.name || "—"}
@@ -870,7 +870,7 @@ function SectionDialog({
                                             htmlFor="section-name"
                                             className="text-xs font-semibold text-slate-300"
                                         >
-                                            Section Name <span className="text-cyan-400">*</span>
+                                            Section Name <span className="text-[#A8C7FA]">*</span>
                                         </label>
                                         <span className="text-[11px] text-slate-500">{form.name.length}/150</span>
                                     </div>
@@ -885,7 +885,7 @@ function SectionDialog({
                                         readOnly={readOnly || busy}
                                         maxLength={150}
                                         placeholder="e.g. Section A"
-                                        className={`w-full rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
+                                        className={`w-full rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
                                             fieldErrors.name
                                                 ? "border-rose-500/60 focus:border-rose-400"
                                                 : "border-white/10 focus:border-cyan-400/60"
@@ -902,19 +902,19 @@ function SectionDialog({
                                                 htmlFor="section-code-suffix"
                                                 className="text-xs font-semibold text-slate-300"
                                             >
-                                                Section Code (Suffix) <span className="text-cyan-400">*</span>
+                                                Section Code (Suffix) <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             {prefixLoading && (
-                                                <span className="flex items-center gap-1 text-[11px] text-cyan-400">
+                                                <span className="flex items-center gap-1 text-[11px] text-[#A8C7FA]">
                                                     <LoaderCircle size={11} className="animate-spin" /> Fetching prefix...
                                                 </span>
                                             )}
                                         </div>
 
-                                        <div className="flex rounded-xl border border-white/10 bg-slate-950/60 overflow-hidden focus-within:border-cyan-400/60">
+                                        <div className="flex rounded-xl border border-white/10 bg-[#282A2C]/90 overflow-hidden focus-within:border-cyan-400/60">
                                             {/* Fixed Prefix Badge */}
-                                            <div className="flex items-center gap-1 bg-white/[0.04] px-3 border-r border-white/10 text-xs font-mono text-cyan-300 shrink-0 select-none">
-                                                <Hash size={13} className="text-cyan-400" />
+                                            <div className="flex items-center gap-1 bg-white/[0.04] px-3 border-r border-white/10 text-xs font-mono text-[#A8C7FA] shrink-0 select-none">
+                                                <Hash size={13} className="text-[#A8C7FA]" />
                                                 <span>{prefix || "PREFIX-"}</span>
                                             </div>
                                             {/* Editable Suffix */}
@@ -943,32 +943,32 @@ function SectionDialog({
                                         {/* Live Preview Pill */}
                                         <div className="flex items-center justify-between rounded-lg border border-cyan-500/20 bg-cyan-500/5 px-3 py-1.5 text-xs">
                                             <span className="text-slate-400 text-[11px]">System Full Code Preview:</span>
-                                            <span className="font-mono font-bold text-cyan-200">{fullCodePreview}</span>
+                                            <span className="font-mono font-bold text-[#C2E7FF]">{fullCodePreview}</span>
                                         </div>
                                     </div>
                                 )}
 
                                 {/* Code Architecture Showcase in VIEW mode */}
                                 {isView && viewCodeDecomposition && (
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                         <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                             Code Architecture
                                         </p>
                                         <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">Fixed Prefix</p>
                                                 <p className="mt-1 font-mono font-bold text-slate-300 truncate">
                                                     {viewCodeDecomposition.prefix}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">Section Suffix</p>
-                                                <p className="mt-1 font-mono font-bold text-cyan-300 truncate">
+                                                <p className="mt-1 font-mono font-bold text-[#A8C7FA] truncate">
                                                     {viewCodeDecomposition.suffix}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/10 p-2">
-                                                <p className="text-[10px] text-cyan-300 uppercase">Composite Code</p>
+                                            <div className="rounded-lg border border-cyan-500/20 bg-[#004A77]/45 p-2">
+                                                <p className="text-[10px] text-[#A8C7FA] uppercase">Composite Code</p>
                                                 <p className="mt-1 font-mono font-bold text-white truncate">
                                                     {viewCodeDecomposition.fullCode}
                                                 </p>
@@ -985,7 +985,7 @@ function SectionDialog({
                                             htmlFor="section-capacity"
                                             className="block text-xs font-semibold text-slate-300 mb-1"
                                         >
-                                            Seat Capacity <span className="text-cyan-400">*</span>
+                                            Seat Capacity <span className="text-[#A8C7FA]">*</span>
                                         </label>
                                         <input
                                             id="section-capacity"
@@ -999,7 +999,7 @@ function SectionDialog({
                                             }}
                                             readOnly={readOnly || busy}
                                             placeholder="e.g. 60"
-                                            className={`w-full rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
+                                            className={`w-full rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
                                                 fieldErrors.capacity
                                                     ? "border-rose-500/60 focus:border-rose-400"
                                                     : "border-white/10 focus:border-cyan-400/60"
@@ -1033,10 +1033,10 @@ function SectionDialog({
                                                         setDialogError("");
                                                     }}
                                                     disabled={busy}
-                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50"
+                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50"
                                                 >
-                                                    <option value="ENABLE" className="bg-slate-900 text-white">Active (Enable)</option>
-                                                    <option value="DISABLE" className="bg-slate-900 text-white">Inactive (Disable)</option>
+                                                    <option value="ENABLE" className="bg-[#282A2C] text-white">Active (Enable)</option>
+                                                    <option value="DISABLE" className="bg-[#282A2C] text-white">Inactive (Disable)</option>
                                                 </select>
                                                 <SelectChevron />
                                             </div>
@@ -1048,8 +1048,8 @@ function SectionDialog({
                                 <div className="space-y-1.5">
                                     <div className="flex items-center justify-between">
                                         <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                                            <Layers size={13} className="text-cyan-400" />
-                                            Associated Specialization Groups <span className="text-cyan-400">*</span>
+                                            <Layers size={13} className="text-[#A8C7FA]" />
+                                            Associated Specialization Groups <span className="text-[#A8C7FA]">*</span>
                                         </label>
                                         <span className="text-[11px] text-slate-400">
                                             {form.specializationIds.length} selected
@@ -1058,16 +1058,16 @@ function SectionDialog({
 
                                     {isView ? (
                                         /* Section Groups Breakdown in VIEW */
-                                        <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                                        <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                             {Array.isArray(section?.sectionGroup) && section.sectionGroup.length > 0 ? (
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                                     {section.sectionGroup.map((group) => (
                                                         <div
                                                             key={group.id}
-                                                            className="flex items-center justify-between rounded-lg border border-cyan-400/20 bg-cyan-500/10 p-2.5 text-xs gap-2"
+                                                            className="flex items-center justify-between rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 p-2.5 text-xs gap-2"
                                                         >
                                                             <div className="min-w-0 pr-2">
-                                                                <p className="font-semibold text-cyan-200 truncate">
+                                                                <p className="font-semibold text-[#C2E7FF] truncate">
                                                                     {group.name}
                                                                 </p>
                                                                 <p className="font-mono text-[10px] text-slate-400 truncate">
@@ -1085,7 +1085,7 @@ function SectionDialog({
                                                                         : "No fee structure mapped"}
                                                                 </p>
                                                             </div>
-                                                            <div className="flex items-center gap-1 rounded-md bg-cyan-400/20 px-2 py-0.5 text-[11px] font-bold text-cyan-100 shrink-0">
+                                                            <div className="flex items-center gap-1 rounded-md bg-[#A8C7FA]/20 px-2 py-0.5 text-[11px] font-bold text-cyan-100 shrink-0">
                                                                 <Users size={11} />
                                                                 <span>{group.studentCount ?? 0}</span>
                                                             </div>
@@ -1098,9 +1098,9 @@ function SectionDialog({
                                         </div>
                                     ) : (
                                         /* Multi-select chips in CREATE / EDIT */
-                                        <div className="rounded-xl border border-white/10 bg-slate-950/60 p-3 max-h-40 overflow-y-auto custom-scrollbar">
+                                        <div className="rounded-xl border border-white/10 bg-[#282A2C]/90 p-3 max-h-40 overflow-y-auto custom-scrollbar">
                                             {loadingSpecializations ? (
-                                                <div className="flex items-center gap-2 text-xs text-cyan-300 py-1">
+                                                <div className="flex items-center gap-2 text-xs text-[#A8C7FA] py-1">
                                                     <LoaderCircle size={13} className="animate-spin" />
                                                     <span>Loading specializations with mapped fee structures...</span>
                                                 </div>
@@ -1116,18 +1116,18 @@ function SectionDialog({
                                                                 disabled={busy}
                                                                 className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition ${
                                                                     isSelected
-                                                                        ? "border-cyan-400/50 bg-cyan-500/20 text-cyan-200 shadow-sm shadow-cyan-500/20"
-                                                                        : "border-white/10 bg-slate-900/60 text-slate-400 hover:border-white/20 hover:text-slate-200"
+                                                                        ? "border-[#A8C7FA]/50 bg-cyan-500/20 text-[#C2E7FF] shadow-sm shadow-cyan-500/20"
+                                                                        : "border-white/10 bg-[#282A2C]/80 text-slate-400 hover:border-white/20 hover:text-slate-200"
                                                                 }`}
                                                             >
                                                                 <span
                                                                     className={`h-1.5 w-1.5 rounded-full ${
-                                                                        isSelected ? "bg-cyan-400" : "bg-slate-600"
+                                                                        isSelected ? "bg-[#A8C7FA]" : "bg-slate-600"
                                                                     }`}
                                                                 />
                                                                 <span>{spec.name}</span>
                                                                 {spec.code && (
-                                                                    <span className="font-mono text-[10px] text-cyan-400/70">
+                                                                    <span className="font-mono text-[10px] text-[#A8C7FA]/70">
                                                                         ({spec.code})
                                                                     </span>
                                                                 )}
@@ -1149,7 +1149,7 @@ function SectionDialog({
 
                                 {/* VIEW ONLY: Exact University.tsx Audit Trail & Governance Showcase */}
                                 {isView && section && (
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2.5 pt-3 border-t border-white/10">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2.5 pt-3 border-t border-white/10">
                                         <div className="flex items-center justify-between">
                                             <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                                 <ShieldCheck size={13} className="text-emerald-400" />
@@ -1200,7 +1200,7 @@ function SectionDialog({
 
                                             {/* Last Modified By Card */}
                                             <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                                <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                                <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                                     <span className="flex items-center gap-1">
                                                         <RotateCcw size={11} /> Last Modified By
                                                     </span>
@@ -1211,7 +1211,7 @@ function SectionDialog({
                                                     )}
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                         {getInitials(section.updatedBy?.name || section.createdBy?.name || "System")}
                                                     </div>
                                                     <div className="min-w-0 flex-1">
@@ -1671,12 +1671,12 @@ export default function Sections() {
                 <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-400 sm:text-sm">
                     <span className="truncate">Academic Management</span>
                     <ChevronRight size={14} className="text-slate-500 shrink-0" />
-                    <span className="text-cyan-300 shrink-0">Sections</span>
+                    <span className="text-[#A8C7FA] shrink-0">Sections</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Course Cohorts & Group Allocation
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -1693,9 +1693,9 @@ export default function Sections() {
                             onClick={() => void loadSections(true)}
                             disabled={loading || refreshing}
                             title="Refresh sections list"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
                         >
-                            <RefreshCw size={15} className={refreshing || loading ? "animate-spin text-cyan-400" : ""} />
+                            <RefreshCw size={15} className={refreshing || loading ? "animate-spin text-[#A8C7FA]" : ""} />
                             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
                         </button>
                         <button
@@ -1772,7 +1772,7 @@ export default function Sections() {
                         value: formatNumber(metrics.total),
                         sub: "Across all courses",
                         icon: Layers,
-                        color: "from-blue-500/20 to-cyan-500/20 text-cyan-300 border-cyan-500/30",
+                        color: "from-blue-500/20 to-cyan-500/20 text-[#A8C7FA] border-cyan-500/30",
                     },
                     {
                         label: "Active Cohorts",
@@ -1827,7 +1827,7 @@ export default function Sections() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search section name, code, course, academic year..."
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
                             />
                             {search && (
                                 <button
@@ -1845,11 +1845,11 @@ export default function Sections() {
                             <select
                                 value={statusFilter}
                                 onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Statuses</option>
-                                <option value="ENABLE" className="bg-slate-900 text-white">Active Only</option>
-                                <option value="DISABLE" className="bg-slate-900 text-white">Inactive Only</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Statuses</option>
+                                <option value="ENABLE" className="bg-[#282A2C] text-white">Active Only</option>
+                                <option value="DISABLE" className="bg-[#282A2C] text-white">Inactive Only</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1859,15 +1859,15 @@ export default function Sections() {
                             <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="NEWEST" className="bg-slate-900 text-white">Newest First</option>
-                                <option value="NAME_ASC" className="bg-slate-900 text-white">Name (A-Z)</option>
-                                <option value="NAME_DESC" className="bg-slate-900 text-white">Name (Z-A)</option>
-                                <option value="CODE_ASC" className="bg-slate-900 text-white">Code (A-Z)</option>
-                                <option value="CODE_DESC" className="bg-slate-900 text-white">Code (Z-A)</option>
-                                <option value="CAPACITY_DESC" className="bg-slate-900 text-white">Capacity (High-Low)</option>
-                                <option value="CAPACITY_ASC" className="bg-slate-900 text-white">Capacity (Low-High)</option>
+                                <option value="NEWEST" className="bg-[#282A2C] text-white">Newest First</option>
+                                <option value="NAME_ASC" className="bg-[#282A2C] text-white">Name (A-Z)</option>
+                                <option value="NAME_DESC" className="bg-[#282A2C] text-white">Name (Z-A)</option>
+                                <option value="CODE_ASC" className="bg-[#282A2C] text-white">Code (A-Z)</option>
+                                <option value="CODE_DESC" className="bg-[#282A2C] text-white">Code (Z-A)</option>
+                                <option value="CAPACITY_DESC" className="bg-[#282A2C] text-white">Capacity (High-Low)</option>
+                                <option value="CAPACITY_ASC" className="bg-[#282A2C] text-white">Capacity (Low-High)</option>
                             </select>
                             <ArrowDownUp size={13} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
                         </div>
@@ -1901,11 +1901,11 @@ export default function Sections() {
                                     setSelectedCourseId("ALL");
                                     setSelectedSpecializationId("ALL");
                                 }}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Universities</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Universities</option>
                                 {universityOptions.map((u) => (
-                                    <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                    <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                         {u.name}
                                     </option>
                                 ))}
@@ -1924,11 +1924,11 @@ export default function Sections() {
                                     setSelectedCourseId("ALL");
                                     setSelectedSpecializationId("ALL");
                                 }}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Schools</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Schools</option>
                                 {schoolOptions.map((s) => (
-                                    <option key={s.id} value={s.id} className="bg-slate-900 text-white">
+                                    <option key={s.id} value={s.id} className="bg-[#282A2C] text-white">
                                         {s.name}
                                     </option>
                                 ))}
@@ -1946,11 +1946,11 @@ export default function Sections() {
                                     setSelectedCourseId("ALL");
                                     setSelectedSpecializationId("ALL");
                                 }}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Departments</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Departments</option>
                                 {departmentOptions.map((d) => (
-                                    <option key={d.id} value={d.id} className="bg-slate-900 text-white">
+                                    <option key={d.id} value={d.id} className="bg-[#282A2C] text-white">
                                         {d.name}
                                     </option>
                                 ))}
@@ -1966,11 +1966,11 @@ export default function Sections() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setSelectedAcademicYearId(val);
                                 }}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Academic Years</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Academic Years</option>
                                 {academicYearOptions.map((ay) => (
-                                    <option key={ay.id} value={ay.id} className="bg-slate-900 text-white">
+                                    <option key={ay.id} value={ay.id} className="bg-[#282A2C] text-white">
                                         {ay.name}
                                     </option>
                                 ))}
@@ -1987,11 +1987,11 @@ export default function Sections() {
                                     setSelectedCourseId(val);
                                     setSelectedSpecializationId("ALL");
                                 }}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Courses</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Courses</option>
                                 {courseOptions.map((c) => (
-                                    <option key={c.id} value={c.id} className="bg-slate-900 text-white">
+                                    <option key={c.id} value={c.id} className="bg-[#282A2C] text-white">
                                         {c.name}
                                     </option>
                                 ))}
@@ -2007,11 +2007,11 @@ export default function Sections() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setSelectedSpecializationId(val);
                                 }}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Specializations</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Specializations</option>
                                 {specializationFilterOptions.map((sp) => (
-                                    <option key={sp.id} value={sp.id} className="bg-slate-900 text-white">
+                                    <option key={sp.id} value={sp.id} className="bg-[#282A2C] text-white">
                                         {sp.name}
                                     </option>
                                 ))}
@@ -2026,12 +2026,12 @@ export default function Sections() {
                                 type="checkbox"
                                 checked={eligibleGroupsOnly}
                                 onChange={(e) => setEligibleGroupsOnly(e.target.checked)}
-                                className="rounded border-white/20 bg-slate-950 text-cyan-400 focus:ring-cyan-400/40"
+                                className="rounded border-white/20 bg-[#1B1C1E] text-[#A8C7FA] focus:ring-cyan-400/40"
                             />
                             <span>Show only sections having groups eligible with a valid mapped fee structure</span>
                         </label>
                         {(selectedSpecializationId !== "ALL" || eligibleGroupsOnly) && (
-                            <span className="font-mono text-cyan-300">
+                            <span className="font-mono text-[#A8C7FA]">
                                 {eligibleGroups.length} eligible section group{eligibleGroups.length === 1 ? "" : "s"}
                             </span>
                         )}
@@ -2062,7 +2062,7 @@ export default function Sections() {
                                 <tr>
                                     <td colSpan={9} className="px-6 py-20 text-center">
                                         <div className="inline-flex flex-col items-center justify-center gap-3">
-                                            <LoaderCircle size={32} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={32} className="animate-spin text-[#A8C7FA]" />
                                             <p className="font-semibold text-slate-200">Loading sections...</p>
                                             <p className="text-xs text-slate-400">Fetching academic cohorts and allocations</p>
                                         </div>
@@ -2079,7 +2079,7 @@ export default function Sections() {
                                         <button
                                             type="button"
                                             onClick={() => void loadSections()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-sm font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={15} />
                                             Try Again
@@ -2112,7 +2112,7 @@ export default function Sections() {
                                             key={s.id}
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="group transition-colors hover:bg-cyan-400/[0.035]"
+                                            className="group transition-colors hover:bg-[#A8C7FA]/[0.035]"
                                         >
                                             {/* Index */}
                                             <td className="px-5 py-4 text-slate-500 text-xs text-center">
@@ -2122,7 +2122,7 @@ export default function Sections() {
                                             {/* Name & Creator Pill (Matching University.tsx) */}
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                                         {getInitials(s.name)}
                                                     </div>
                                                     <div className="min-w-0">
@@ -2150,7 +2150,7 @@ export default function Sections() {
 
                                             {/* Section Code */}
                                             <td className="px-4 py-4">
-                                                <span className="inline-flex rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-cyan-200">
+                                                <span className="inline-flex rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-1 font-mono text-xs font-semibold text-[#C2E7FF]">
                                                     {s.code || "—"}
                                                 </span>
                                             </td>
@@ -2196,7 +2196,7 @@ export default function Sections() {
                                                             className={`h-full ${
                                                                 s.capacity && totalStudents > s.capacity
                                                                     ? "bg-rose-500"
-                                                                    : "bg-cyan-400"
+                                                                    : "bg-[#A8C7FA]"
                                                             }`}
                                                             style={{
                                                                 width: `${Math.min(100, s.capacity ? (totalStudents / s.capacity) * 100 : 0)}%`,
@@ -2208,8 +2208,8 @@ export default function Sections() {
 
                                             {/* Groups Count */}
                                             <td className="px-4 py-4 text-center">
-                                                <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-slate-950/40 px-2 py-0.5 text-xs text-slate-300">
-                                                    <Layers size={12} className="text-cyan-400" />
+                                                <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#1B1C1E]/40 px-2 py-0.5 text-xs text-slate-300">
+                                                    <Layers size={12} className="text-[#A8C7FA]" />
                                                     {groupsCount}
                                                 </span>
                                             </td>
@@ -2232,7 +2232,7 @@ export default function Sections() {
                                                             onClick={() => openDialog("EDIT", s)}
                                                             aria-label={`Edit ${s.name}`}
                                                             title="Edit section"
-                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45"
                                                         >
                                                             <Pencil size={15} />
                                                         </button>
@@ -2299,7 +2299,7 @@ export default function Sections() {
                 <div className="divide-y divide-white/5 sm:hidden">
                     {loading ? (
                         <div className="p-8 text-center">
-                            <LoaderCircle size={28} className="animate-spin text-cyan-400 mx-auto" />
+                            <LoaderCircle size={28} className="animate-spin text-[#A8C7FA] mx-auto" />
                             <p className="mt-3 text-xs font-semibold text-slate-200">Loading sections...</p>
                         </div>
                     ) : pageError && sections.length === 0 ? (
@@ -2309,7 +2309,7 @@ export default function Sections() {
                             <button
                                 type="button"
                                 onClick={() => void loadSections()}
-                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300"
+                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA]"
                             >
                                 <RefreshCw size={13} /> Retry
                             </button>
@@ -2342,7 +2342,7 @@ export default function Sections() {
                                         <div className="min-w-0">
                                             <p className="font-semibold text-white text-sm truncate">{s.name}</p>
                                             <div className="flex items-center gap-2 mt-0.5">
-                                                <span className="font-mono text-xs text-cyan-300 font-semibold">{s.code}</span>
+                                                <span className="font-mono text-xs text-[#A8C7FA] font-semibold">{s.code}</span>
                                                 <span className="text-slate-500 text-xs">·</span>
                                                 <span className="text-slate-400 font-mono text-[11px]">ID #{s.id}</span>
                                             </div>
@@ -2351,14 +2351,14 @@ export default function Sections() {
                                     </div>
 
                                     {/* Hierarchy & Course Info */}
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/40 p-2.5 text-xs space-y-1">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 text-xs space-y-1">
                                         <div className="flex items-center justify-between text-slate-300">
                                             <span className="text-slate-400 text-[11px]">Course:</span>
                                             <span className="font-medium text-white truncate max-w-[200px]">{s.course?.name || "—"}</span>
                                         </div>
                                         <div className="flex items-center justify-between text-slate-300">
                                             <span className="text-slate-400 text-[11px]">Academic Year:</span>
-                                            <span className="font-mono text-cyan-300">{s.academicYear?.name || "—"}</span>
+                                            <span className="font-mono text-[#A8C7FA]">{s.academicYear?.name || "—"}</span>
                                         </div>
                                         <div className="flex items-center justify-between text-slate-300">
                                             <span className="text-slate-400 text-[11px]">Department:</span>
@@ -2368,20 +2368,20 @@ export default function Sections() {
 
                                     {/* Capacity & Groups Grid */}
                                     <div className="grid grid-cols-2 gap-2 text-xs">
-                                        <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                        <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                             <span className="text-[10px] text-slate-400 uppercase">Enrollment</span>
                                             <p className="font-bold text-white mt-0.5">
                                                 {formatNumber(totalStudents)} / {formatNumber(s.capacity)} seats
                                             </p>
                                         </div>
-                                        <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                        <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                             <span className="text-[10px] text-slate-400 uppercase">Specialization Groups</span>
-                                            <p className="font-bold text-cyan-300 mt-0.5">{groupsCount} assigned</p>
+                                            <p className="font-bold text-[#A8C7FA] mt-0.5">{groupsCount} assigned</p>
                                         </div>
                                     </div>
 
                                     {/* Mobile Audit Showcase Pill (matching University.tsx) */}
-                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-slate-950/30 px-3 py-2 text-[11px] text-slate-400">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-[#1B1C1E]/30 px-3 py-2 text-[11px] text-slate-400">
                                         <div className="flex items-center gap-1.5 min-w-0">
                                             <UserCheck size={12} className="text-emerald-400 shrink-0" />
                                             <span className="text-slate-500">Created:</span>
@@ -2396,7 +2396,7 @@ export default function Sections() {
                                         </div>
                                         {s.updatedBy?.name && (
                                             <div className="flex items-center gap-1.5 min-w-0">
-                                                <RotateCcw size={11} className="text-cyan-400 shrink-0" />
+                                                <RotateCcw size={11} className="text-[#A8C7FA] shrink-0" />
                                                 <span className="text-slate-500">Updated:</span>
                                                 <span className="font-medium text-slate-200 truncate max-w-[120px]">
                                                     {s.updatedBy.name}
@@ -2410,7 +2410,7 @@ export default function Sections() {
                                         <button
                                             type="button"
                                             onClick={() => openDialog("VIEW", s)}
-                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition"
+                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20 transition"
                                         >
                                             <Eye size={13} /> Details
                                         </button>

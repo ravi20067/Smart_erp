@@ -153,7 +153,7 @@ const aboutFaqs = [
 ];
 
 const iconColor: Record<string, string> = {
-  cyan: "border-cyan-300/15 bg-cyan-300/[0.08] text-cyan-300",
+  cyan: "border-[#A8C7FA]/20 bg-cyan-300/[0.08] text-[#A8C7FA]",
   violet: "border-violet-300/15 bg-violet-300/[0.08] text-violet-300",
   blue: "border-blue-300/15 bg-blue-300/[0.08] text-blue-300",
   emerald:
@@ -167,7 +167,7 @@ const revealVariants = {
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.055] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.17em] text-cyan-200">
+    <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/20 bg-cyan-300/[0.055] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.17em] text-[#C2E7FF]">
       <Sparkles size={14} />
       {children}
     </div>
@@ -189,7 +189,7 @@ function SectionTitle({
 }) {
   return (
     <div className={`${centered ? "mx-auto text-center" : ""} max-w-3xl`}>
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.23em] text-cyan-300 sm:text-sm">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.23em] text-[#A8C7FA] sm:text-sm">
         {eyebrow}
       </p>
 
@@ -255,7 +255,7 @@ export default function About() {
     };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#050816] text-slate-100 selection:bg-cyan-300/30">
+    <div className="min-h-screen overflow-x-clip bg-[#1B1C1E] text-slate-100 selection:bg-cyan-300/30">
       <LandingHeader />
 
       <main>
@@ -298,7 +298,7 @@ export default function About() {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link
                   to="/features"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-blue-500 px-6 py-3 font-semibold text-[#06101d] shadow-lg shadow-cyan-500/15 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-[#8AB4F8] px-6 py-3 font-semibold text-[#06101d] shadow-lg shadow-cyan-500/15 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
                 >
                   Explore our features
                   <ArrowUpRight
@@ -318,15 +318,15 @@ export default function About() {
 
               <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-xs text-slate-500 sm:text-sm">
                 <span className="inline-flex items-center gap-2">
-                  <Check size={15} className="text-cyan-300" />
+                  <Check size={15} className="text-[#A8C7FA]" />
                   Connected workflows
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <Check size={15} className="text-cyan-300" />
+                  <Check size={15} className="text-[#A8C7FA]" />
                   Modular thinking
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <Check size={15} className="text-cyan-300" />
+                  <Check size={15} className="text-[#A8C7FA]" />
                   Responsible AI direction
                 </span>
               </div>
@@ -348,10 +348,10 @@ export default function About() {
             >
               <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-cyan-500/10 via-blue-500/[0.05] to-violet-500/10 blur-2xl" />
 
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-white/[0.12] bg-[#0a1020]/90 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-7">
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-white/[0.12] bg-[#1E1F20]/90 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-7">
                 <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-300 to-blue-500 text-slate-950">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-300 to-[#8AB4F8] text-slate-950">
                       <GraduationCap size={23} />
                     </div>
                     <div>
@@ -362,7 +362,7 @@ export default function About() {
                     </div>
                   </div>
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] text-cyan-300">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.035] text-[#A8C7FA]">
                     <Sparkles size={17} />
                   </div>
                 </div>
@@ -373,7 +373,7 @@ export default function About() {
                   </p>
                   <h2 className="mt-3 text-2xl font-bold leading-tight text-white sm:text-3xl">
                     Connect the pieces.
-                    <span className="block text-cyan-300">
+                    <span className="block text-[#A8C7FA]">
                       Simplify the picture.
                     </span>
                   </h2>
@@ -524,7 +524,7 @@ export default function About() {
                       {item.description}
                     </p>
 
-                    <div className="pointer-events-none absolute -bottom-16 -right-12 h-32 w-32 rounded-full bg-cyan-400/[0.035] blur-3xl transition duration-500 group-hover:bg-cyan-400/[0.08]" />
+                    <div className="pointer-events-none absolute -bottom-16 -right-12 h-32 w-32 rounded-full bg-[#A8C7FA]/[0.035] blur-3xl transition duration-500 group-hover:bg-[#A8C7FA]/[0.08]" />
                   </motion.article>
                 );
               })}
@@ -556,16 +556,16 @@ export default function About() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5 }}
-                className="relative overflow-hidden rounded-3xl border border-cyan-300/15 bg-gradient-to-br from-cyan-300/[0.07] via-[#0a1423] to-[#080d19] p-7 sm:p-9 lg:p-10"
+                className="relative overflow-hidden rounded-3xl border border-[#A8C7FA]/20 bg-gradient-to-br from-cyan-300/[0.07] via-[#0a1423] to-[#080d19] p-7 sm:p-9 lg:p-10"
               >
-                <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-cyan-400/[0.08] blur-3xl" />
+                <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#A8C7FA]/[0.08] blur-3xl" />
 
                 <div className="relative">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-300">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-cyan-300/10 text-[#A8C7FA]">
                     <Target size={27} />
                   </div>
 
-                  <p className="mt-7 text-xs font-semibold uppercase tracking-[0.23em] text-cyan-300">
+                  <p className="mt-7 text-xs font-semibold uppercase tracking-[0.23em] text-[#A8C7FA]">
                     Our mission
                   </p>
 
@@ -700,7 +700,7 @@ export default function About() {
                     key={text}
                     className="flex items-start gap-3 text-sm leading-6 text-slate-300"
                   >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-300/10 text-cyan-300">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-300/10 text-[#A8C7FA]">
                       <Check size={13} />
                     </span>
                     {text}
@@ -710,7 +710,7 @@ export default function About() {
 
               <Link
                 to="/modules"
-                className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 Explore the modules
                 <ArrowRight
@@ -732,7 +732,7 @@ export default function About() {
             >
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-cyan-500/[0.08] to-violet-500/[0.08] blur-2xl" />
 
-              <div className="relative rounded-3xl border border-white/10 bg-[#0a1020]/95 p-5 shadow-2xl shadow-black/30 sm:p-7">
+              <div className="relative rounded-3xl border border-white/10 bg-[#1E1F20]/95 p-5 shadow-2xl shadow-black/30 sm:p-7">
                 <div className="mb-6 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
@@ -742,12 +742,12 @@ export default function About() {
                       Connected by relationships
                     </h3>
                   </div>
-                  <Network size={23} className="text-cyan-300" />
+                  <Network size={23} className="text-[#A8C7FA]" />
                 </div>
 
-                <div className="rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.055] p-4 sm:p-5">
+                <div className="rounded-2xl border border-[#A8C7FA]/25 bg-cyan-300/[0.055] p-4 sm:p-5">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-300">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/10 text-[#A8C7FA]">
                       <Building2 size={22} />
                     </div>
                     <div>
@@ -801,7 +801,7 @@ export default function About() {
                           size={21}
                           className={
                             item.color === "cyan"
-                              ? "text-cyan-300"
+                              ? "text-[#A8C7FA]"
                               : item.color === "violet"
                                 ? "text-violet-300"
                                 : item.color === "blue"
@@ -856,7 +856,7 @@ export default function About() {
             className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-violet-300/15 bg-gradient-to-br from-[#11132b] via-[#0b1223] to-[#07101b] p-6 sm:p-10 lg:p-14"
           >
             <div className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-violet-500/15 blur-[110px]" />
-            <div className="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]" />
+            <div className="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-[#004A77]/45 blur-[100px]" />
 
             <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
               <div>
@@ -927,7 +927,7 @@ export default function About() {
                           duration: 0.4,
                           delay: reduceMotion ? 0 : index * 0.08,
                         }}
-                        className="flex items-center gap-3 rounded-xl border border-white/[0.09] bg-[#0a1020]/85 p-4 sm:gap-4 sm:p-5"
+                        className="flex items-center gap-3 rounded-xl border border-white/[0.09] bg-[#1E1F20]/85 p-4 sm:gap-4 sm:p-5"
                       >
                         <div
                           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${iconColor[item.color]}`}
@@ -1113,7 +1113,7 @@ export default function About() {
                     }}
                     className="rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.04] to-transparent p-5 sm:p-6"
                   >
-                    <Icon size={23} className="text-cyan-300" />
+                    <Icon size={23} className="text-[#A8C7FA]" />
                     <h3 className="mt-5 font-semibold text-white">
                       {item.title}
                     </h3>
@@ -1147,7 +1147,7 @@ export default function About() {
 
               <Link
                 to="/contact"
-                className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 Have another question?
                 <ArrowRight
@@ -1175,7 +1175,7 @@ export default function About() {
                       delay: reduceMotion ? 0 : index * 0.05,
                     }}
                     className={`overflow-hidden rounded-xl border transition-colors duration-300 ${isOpen
-                      ? "border-cyan-300/20 bg-cyan-300/[0.035]"
+                      ? "border-[#A8C7FA]/25 bg-cyan-300/[0.035]"
                       : "border-white/[0.08] bg-white/[0.02] hover:border-white/[0.15]"
                       }`}
                   >
@@ -1194,7 +1194,7 @@ export default function About() {
 
                       <ChevronDown
                         size={19}
-                        className={`shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-cyan-300" : ""
+                        className={`shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#A8C7FA]" : ""
                           }`}
                       />
                     </button>
@@ -1236,17 +1236,17 @@ export default function About() {
         <section className="relative z-10 px-4 pb-24 pt-4 sm:px-6 lg:px-8 lg:pb-32">
           <motion.div
             {...revealProps}
-            className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-cyan-300/15 bg-[#0b1324] px-6 py-12 text-center shadow-2xl shadow-black/20 sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+            className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-[#A8C7FA]/20 bg-[#1E1F20] px-6 py-12 text-center shadow-2xl shadow-black/20 sm:px-10 sm:py-16 lg:px-16 lg:py-20"
           >
-            <div className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full bg-cyan-500/10 blur-[110px]" />
+            <div className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full bg-[#004A77]/45 blur-[110px]" />
             <div className="pointer-events-none absolute -bottom-32 -right-20 h-80 w-80 rounded-full bg-violet-500/15 blur-[110px]" />
 
             <div className="relative mx-auto max-w-3xl">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-300">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-cyan-300/10 text-[#A8C7FA]">
                 <Sparkles size={26} />
               </div>
 
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300 sm:text-sm">
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-[#A8C7FA] sm:text-sm">
                 Let's build a connected future
               </p>
 
@@ -1266,7 +1266,7 @@ export default function About() {
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                   to="/book-demo"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-blue-500 px-6 py-3 font-semibold text-[#06101d] transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1324]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-[#8AB4F8] px-6 py-3 font-semibold text-[#06101d] transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1324]"
                 >
                   Book a Demo
                   <ArrowUpRight

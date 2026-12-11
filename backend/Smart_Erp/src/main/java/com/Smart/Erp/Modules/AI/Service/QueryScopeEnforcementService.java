@@ -7,7 +7,6 @@ import net.sf.jsqlparser.expression.Expression;
 import net.sf.jsqlparser.expression.JdbcNamedParameter;
 import net.sf.jsqlparser.expression.operators.conditional.AndExpression;
 import net.sf.jsqlparser.expression.operators.relational.EqualsTo;
-import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
 import net.sf.jsqlparser.expression.operators.relational.InExpression;
 import net.sf.jsqlparser.expression.operators.relational.ParenthesedExpressionList;
 import net.sf.jsqlparser.schema.Column;
@@ -21,8 +20,10 @@ import java.util.*;
 
 /**
  * Server-controlled data scope enforcement.
- * Injects parameterized WHERE predicates into the validated JSqlParser AST so that
- * LLM-generated SQL can never expand user permissions or bypass tenant/role isolation.
+ * Injects parameterized WHERE predicates into the validated JSqlParser AST so
+ * that
+ * LLM-generated SQL can never expand user permissions or bypass tenant/role
+ * isolation.
  */
 @Service
 public class QueryScopeEnforcementService {
@@ -53,7 +54,8 @@ public class QueryScopeEnforcementService {
                     "Query cannot be safely scoped to your authorized records.");
         }
 
-        // Combine existing WHERE (wrapped in parentheses to defeat OR bypass) with mandatory predicates
+        // Combine existing WHERE (wrapped in parentheses to defeat OR bypass) with
+        // mandatory predicates
         Expression combinedWhere = plainSelect.getWhere();
         if (combinedWhere != null) {
             combinedWhere = new ParenthesedExpressionList<>(combinedWhere);
@@ -72,8 +74,7 @@ public class QueryScopeEnforcementService {
             Map<String, String> tableAliases,
             UserQueryContext context,
             List<Expression> predicates,
-            Map<String, Object> parameters
-    ) {
+            Map<String, Object> parameters) {
         Long universityId = context.getUniversityId();
         if (universityId == null) {
             throw new SqlValidationException("MISSING_TENANT_SCOPE", "University tenant ID is required.");
@@ -85,7 +86,8 @@ public class QueryScopeEnforcementService {
                 parameters.put("scope_university_id", universityId);
             }
         }
-        for (String tenantTable : List.of("users", "academic_years", "school", "schools", "scholarships", "campus_check_ins", "campus_check_in_records")) {
+        for (String tenantTable : List.of("users", "academic_years", "school", "schools", "scholarships",
+                "campus_check_ins", "campus_check_in_records")) {
             if (tableAliases.containsKey(tenantTable)) {
                 predicates.add(equalsParam(tableAliases.get(tenantTable), "university_id", "scope_university_id"));
                 parameters.put("scope_university_id", universityId);
@@ -97,8 +99,7 @@ public class QueryScopeEnforcementService {
             Map<String, String> tableAliases,
             UserQueryContext context,
             List<Expression> predicates,
-            Map<String, Object> parameters
-    ) {
+            Map<String, Object> parameters) {
         boolean scoped = false;
 
         if (tableAliases.containsKey("students")) {
@@ -148,7 +149,8 @@ public class QueryScopeEnforcementService {
             scoped = true;
         }
 
-        // Section/Course/Subject/Timetable/Assignment queries without student tables must still be scoped to enrolled sections/courses
+        // Section/Course/Subject/Timetable/Assignment queries without student tables
+        // must still be scoped to enrolled sections/courses
         if (!scoped) {
             if (tableAliases.containsKey("section_timetable_versions") && !context.getAllowedSectionIds().isEmpty()) {
                 predicates.add(inParam(tableAliases.get("section_timetable_versions"), "section_id",
@@ -183,8 +185,7 @@ public class QueryScopeEnforcementService {
             Map<String, String> tableAliases,
             UserQueryContext context,
             List<Expression> predicates,
-            Map<String, Object> parameters
-    ) {
+            Map<String, Object> parameters) {
         boolean scoped = false;
 
         if (tableAliases.containsKey("teachers")) {
@@ -208,7 +209,9 @@ public class QueryScopeEnforcementService {
             scoped = true;
         }
 
-        // If querying students directly without attendance_sessions/section_timetable_entries, restrict to allowed sections or reject
+        // If querying students directly without
+        // attendance_sessions/section_timetable_entries, restrict to allowed sections
+        // or reject
         if ((tableAliases.containsKey("students") || tableAliases.containsKey("student_attendances"))
                 && !tableAliases.containsKey("attendance_sessions")
                 && !tableAliases.containsKey("section_timetable_entries")) {
@@ -242,8 +245,7 @@ public class QueryScopeEnforcementService {
             Map<String, String> tableAliases,
             UserQueryContext context,
             List<Expression> predicates,
-            Map<String, Object> parameters
-    ) {
+            Map<String, Object> parameters) {
         if (!context.getAllowedDepartmentIds().isEmpty() && tableAliases.containsKey("departments")) {
             predicates.add(inParam(tableAliases.get("departments"), "id",
                     "scope_dept_ids", context.getAllowedDepartmentIds(), parameters));
@@ -293,8 +295,7 @@ public class QueryScopeEnforcementService {
             String columnName,
             String paramName,
             Set<Long> values,
-            Map<String, Object> parameters
-    ) {
+            Map<String, Object> parameters) {
         parameters.put(paramName, new ArrayList<>(values));
         InExpression in = new InExpression();
         in.setLeftExpression(new Column(new Table(tableAlias), columnName));

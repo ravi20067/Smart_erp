@@ -116,7 +116,7 @@ export default function Dashboard() {
                         overflow-hidden
 
                         bg-white
-                        dark:bg-slate-900
+                        dark:bg-[#282A2C]
 
                         border
                         border-slate-200

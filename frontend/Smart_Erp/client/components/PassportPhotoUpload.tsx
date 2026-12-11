@@ -97,10 +97,10 @@ export function PassportPhotoUpload({
     const onDrop = (event: DragEvent<HTMLDivElement>) => { event.preventDefault(); setDragOver(false); if (!disabled) chooseFile(event.dataTransfer.files?.[0]); };
 
     return <div className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</span><span className="text-[11px] font-medium text-cyan-300">Passport ratio · 3.5 × 4.5</span></div>
-        <div onDragOver={(e) => { e.preventDefault(); setDragOver(true); }} onDragLeave={() => setDragOver(false)} onDrop={onDrop} className={`grid grid-cols-1 gap-4 rounded-2xl border p-4 sm:grid-cols-[130px_1fr] ${dragOver ? "border-cyan-300 bg-cyan-500/10" : "border-white/10 bg-slate-950/40"}`}>
-            <div className="mx-auto flex h-[168px] w-[130px] items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-lg">
-                {loadingPhoto ? <LoaderCircle className="animate-spin text-cyan-300" /> : displayUrl ? <img src={displayUrl} alt={`${studentName} passport photo`} className="h-full w-full object-cover" /> : <div className="flex flex-col items-center gap-2 text-slate-500"><Camera size={25} /><span className="text-xs">No photo</span></div>}
+        <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</span><span className="text-[11px] font-medium text-[#A8C7FA]">Passport ratio · 3.5 × 4.5</span></div>
+        <div onDragOver={(e) => { e.preventDefault(); setDragOver(true); }} onDragLeave={() => setDragOver(false)} onDrop={onDrop} className={`grid grid-cols-1 gap-4 rounded-2xl border p-4 sm:grid-cols-[130px_1fr] ${dragOver ? "border-cyan-300 bg-[#004A77]/45" : "border-white/10 bg-[#1B1C1E]/40"}`}>
+            <div className="mx-auto flex h-[168px] w-[130px] items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#282A2C] shadow-lg">
+                {loadingPhoto ? <LoaderCircle className="animate-spin text-[#A8C7FA]" /> : displayUrl ? <img src={displayUrl} alt={`${studentName} passport photo`} className="h-full w-full object-cover" /> : <div className="flex flex-col items-center gap-2 text-slate-500"><Camera size={25} /><span className="text-xs">No photo</span></div>}
             </div>
             <div className="flex min-w-0 flex-col justify-center gap-2">
                 {displayUrl ? (
@@ -117,7 +117,7 @@ export function PassportPhotoUpload({
                 </p>
                 <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={onInput} disabled={disabled} className="hidden" />
                 <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={() => inputRef.current?.click()} disabled={disabled} className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20 disabled:opacity-50"><Upload size={14} />{displayUrl ? "Change photo" : "Select & crop photo"}</button>
+                    <button type="button" onClick={() => inputRef.current?.click()} disabled={disabled} className="inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/30 bg-[#004A77]/45 px-3 py-2 text-xs font-semibold text-[#C2E7FF] hover:bg-cyan-500/20 disabled:opacity-50"><Upload size={14} />{displayUrl ? "Change photo" : "Select & crop photo"}</button>
                     {file && image && <button type="button" onClick={() => { setZoom(1); setRotation(0); setCropOpen(true); }} disabled={disabled} className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-white/5"><Crop size={14} /> Re-crop</button>}
                     {displayUrl && file && <button type="button" onClick={remove} disabled={disabled} className="inline-flex items-center gap-2 rounded-xl border border-rose-400/20 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/20 disabled:opacity-50"><Trash2 size={14} /> Remove</button>}
                 </div>
@@ -125,10 +125,10 @@ export function PassportPhotoUpload({
         </div>
         {hint && <p className="text-[11px] leading-4 text-slate-500">{hint}</p>}
         <AnimatePresence>{cropOpen && image && <motion.div className="fixed inset-0 z-[95] flex items-center justify-center overflow-y-auto p-3 sm:p-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button type="button" aria-label="Close cropper" onClick={() => setCropOpen(false)} className="absolute inset-0 bg-slate-950/85 backdrop-blur-md" />
-            <motion.section role="dialog" aria-modal="true" aria-label="Crop student photo" initial={{ opacity: 0, y: 12, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} className="relative flex max-h-[94vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl">
+            <button type="button" aria-label="Close cropper" onClick={() => setCropOpen(false)} className="absolute inset-0 bg-[#1B1C1E]/85 backdrop-blur-md" />
+            <motion.section role="dialog" aria-modal="true" aria-label="Crop student photo" initial={{ opacity: 0, y: 12, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} className="relative flex max-h-[94vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl">
                 <header className="flex items-center justify-between border-b border-white/10 p-4"><div><h3 className="font-bold text-white">Crop passport photo</h3><p className="mt-1 text-xs text-slate-400">Adjust framing before applying.</p></div><button type="button" onClick={() => setCropOpen(false)} className="rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-white"><X size={17} /></button></header>
-                <div className="space-y-4 overflow-y-auto p-4"><div className="flex justify-center rounded-xl border border-white/10 bg-slate-950 p-3"><canvas ref={canvasRef} style={{ width: 280, height: 360, maxWidth: "100%" }} className="rounded-lg" /></div>
+                <div className="space-y-4 overflow-y-auto p-4"><div className="flex justify-center rounded-xl border border-white/10 bg-[#1B1C1E] p-3"><canvas ref={canvasRef} style={{ width: 280, height: 360, maxWidth: "100%" }} className="rounded-lg" /></div>
                     <label className="block space-y-2"><span className="text-xs font-semibold text-slate-300">Zoom · {zoom.toFixed(1)}×</span><input type="range" min="1" max="3" step="0.05" value={zoom} onChange={e => setZoom(Number(e.target.value))} className="w-full accent-cyan-400" /></label>
                     <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setRotation(v => (v + 90) % 360)} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-200 hover:bg-white/5"><RotateCw size={14} /> Rotate 90°</button><button type="button" onClick={() => { setZoom(1); setRotation(0); }} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-200 hover:bg-white/5">Reset</button></div>
                 </div>

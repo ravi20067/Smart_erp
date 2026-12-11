@@ -61,7 +61,7 @@ export default function StudentTimetable() {
     const todayView = data?.todayView;
 
     return (
-        <div className="min-h-screen space-y-6 bg-slate-950 p-6 text-slate-100">
+        <div className="min-h-screen space-y-6 bg-[#1B1C1E] p-6 text-slate-100">
             {/* Header */}
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
                 <div>
@@ -80,10 +80,10 @@ export default function StudentTimetable() {
 
             {/* Today's Live Schedule + Overrides */}
             {todayView && (
-                <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                <section className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-5">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
                         <div className="flex items-center gap-2">
-                            <Sparkles size={18} className="text-cyan-400" />
+                            <Sparkles size={18} className="text-[#A8C7FA]" />
                             <h2 className="font-bold text-white">
                                 Today ({todayView.date}) — {todayView.dayTitle || (todayView.open ? "Classes Active" : "Closed")}
                             </h2>
@@ -114,7 +114,7 @@ export default function StudentTimetable() {
                                     className={`rounded-xl border p-3 ${
                                         slot.overridden
                                             ? "border-amber-400/40 bg-amber-500/10"
-                                            : "border-slate-800 bg-slate-950/70"
+                                            : "border-slate-800 bg-[#1E1F20]/85"
                                     }`}
                                 >
                                     <div className="flex items-center justify-between text-xs text-slate-400">
@@ -149,7 +149,7 @@ export default function StudentTimetable() {
                         {data.enrolledSubjects.map((s) => (
                             <div
                                 key={s.subjectId}
-                                className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 text-xs"
+                                className="rounded-xl border border-slate-800 bg-[#282A2C]/85 p-3.5 text-xs"
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <span className="font-bold text-white">{s.subjectName}</span>
@@ -180,7 +180,7 @@ export default function StudentTimetable() {
 
             {/* Weekly Schedule Cards */}
             {!data?.entries?.length ? (
-                <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-slate-400">
+                <div className="rounded-2xl border border-slate-800 bg-[#282A2C] p-8 text-center text-slate-400">
                     No published timetable found for your section yet.
                 </div>
             ) : (
@@ -190,9 +190,9 @@ export default function StudentTimetable() {
                         return (
                             <div
                                 key={day}
-                                className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900"
+                                className="overflow-hidden rounded-2xl border border-slate-800 bg-[#282A2C]"
                             >
-                                <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-3">
+                                <div className="flex items-center justify-between border-b border-slate-800 bg-[#282A2C]/90 px-4 py-3">
                                     <span className="font-bold text-indigo-400">{day}</span>
                                     <span className="text-xs text-slate-500">
                                         {list.length} {list.length === 1 ? "lecture" : "lectures"}
@@ -208,7 +208,7 @@ export default function StudentTimetable() {
                                                 className={`space-y-1.5 rounded-xl border p-3 ${
                                                     slot.scope === "SECTION_GROUP"
                                                         ? "border-purple-500/30 bg-purple-950/20"
-                                                        : "border-slate-800 bg-slate-950/60"
+                                                        : "border-slate-800 bg-[#282A2C]/90"
                                                 }`}
                                             >
                                                 <div className="flex items-center justify-between gap-2 text-xs">

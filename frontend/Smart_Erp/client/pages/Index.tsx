@@ -92,7 +92,7 @@ const modules: {
   ];
 
 const colorClasses: Record<string, string> = {
-  cyan: "bg-cyan-400/10 text-cyan-300 border-cyan-300/15",
+  cyan: "bg-[#004A77]/45 text-[#A8C7FA] border-[#A8C7FA]/20",
   violet: "bg-violet-400/10 text-violet-300 border-violet-300/15",
   emerald: "bg-emerald-400/10 text-emerald-300 border-emerald-300/15",
   blue: "bg-blue-400/10 text-blue-300 border-blue-300/15",
@@ -135,7 +135,7 @@ const reveal = {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.06] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-200">
+    <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/20 bg-cyan-300/[0.06] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C2E7FF]">
       <Sparkles size={14} />
       {children}
     </div>
@@ -157,7 +157,7 @@ function SectionHeading({
 }) {
   return (
     <div className={`${center ? "mx-auto text-center" : ""} max-w-3xl`}>
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-cyan-300 sm:text-sm">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#A8C7FA] sm:text-sm">
         {eyebrow}
       </p>
 
@@ -195,7 +195,7 @@ function DashboardPreview({
       value: "Connected",
       detail: "Courses · Classes · Sections",
       icon: Layers3,
-      color: "text-cyan-300",
+      color: "text-[#A8C7FA]",
     },
     {
       title: "Learning workflows",
@@ -222,11 +222,11 @@ function DashboardPreview({
     >
       <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-violet-500/10 blur-2xl sm:-inset-7" />
 
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0a1020]/95 shadow-2xl shadow-black/40 sm:rounded-3xl">
+      <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#1E1F20]/95 shadow-2xl shadow-black/40 sm:rounded-3xl">
         {/* Window top bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-white/[0.025] px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-300 to-blue-500 text-slate-950">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-300 to-[#8AB4F8] text-slate-950">
               <GraduationCap size={20} />
             </div>
 
@@ -250,7 +250,7 @@ function DashboardPreview({
 
         <div className="grid min-h-[430px] md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[210px_minmax(0,1fr)]">
           {/* Preview sidebar */}
-          <aside className="hidden border-r border-white/[0.07] bg-[#080d1a] p-4 md:block">
+          <aside className="hidden border-r border-white/[0.07] bg-[#1E1F20] p-4 md:block">
             <p className="mb-4 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
               Workspace
             </p>
@@ -271,7 +271,7 @@ function DashboardPreview({
                   key={item.label}
                   onClick={() => setActiveTab(item.label)}
                   className={`mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-xs transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${selected
-                    ? "border border-cyan-300/10 bg-cyan-300/[0.09] text-cyan-200"
+                    ? "border border-cyan-300/10 bg-cyan-300/[0.09] text-[#C2E7FF]"
                     : "text-slate-500 hover:bg-white/[0.04] hover:text-slate-200"
                     }`}
                 >
@@ -357,14 +357,14 @@ function DashboardPreview({
                       Conceptual relationship overview
                     </p>
                   </div>
-                  <Workflow size={19} className="text-cyan-300" />
+                  <Workflow size={19} className="text-[#A8C7FA]" />
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-2">
                   {["Course", "Section", "Class", "Subject"].map(
                     (label, index) => (
                       <div key={label} className="flex items-center gap-2">
-                        <span className="rounded-lg border border-cyan-300/15 bg-cyan-300/[0.06] px-2.5 py-2 text-xs text-cyan-100">
+                        <span className="rounded-lg border border-[#A8C7FA]/20 bg-cyan-300/[0.06] px-2.5 py-2 text-xs text-cyan-100">
                           {label}
                         </span>
                         {index < 3 && (
@@ -386,7 +386,7 @@ function DashboardPreview({
                       duration: reduceMotion ? 0 : 1.1,
                       delay: reduceMotion ? 0 : 0.35,
                     }}
-                    className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400"
+                    className="h-full rounded-full bg-gradient-to-r from-[#A8C7FA] via-blue-400 to-violet-400"
                   />
                 </div>
 
@@ -448,7 +448,7 @@ export default function Home() {
     };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#050816] text-slate-100 selection:bg-cyan-300/30">
+    <div className="min-h-screen overflow-x-clip bg-[#1B1C1E] text-slate-100 selection:bg-cyan-300/30">
       <LandingHeader />
 
       <main>
@@ -469,7 +469,7 @@ export default function Home() {
               {...revealProps}
               className="mx-auto max-w-5xl text-center"
             >
-              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-4 py-2 text-xs font-semibold text-cyan-200 sm:text-sm">
+              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/25 bg-cyan-300/[0.06] px-4 py-2 text-xs font-semibold text-[#C2E7FF] sm:text-sm">
                 <span className="relative flex h-2 w-2">
                   {!reduceMotion && (
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-50" />
@@ -496,7 +496,7 @@ export default function Home() {
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                   to="/book-demo"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-blue-500 px-6 py-3 font-semibold text-[#06101d] shadow-lg shadow-cyan-500/15 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-[#8AB4F8] px-6 py-3 font-semibold text-[#06101d] shadow-lg shadow-cyan-500/15 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
                 >
                   Book a Demo
                   <ArrowUpRight
@@ -519,17 +519,17 @@ export default function Home() {
 
               <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500 sm:text-sm">
                 <span className="inline-flex items-center gap-2">
-                  <Check size={15} className="text-cyan-300" />
+                  <Check size={15} className="text-[#A8C7FA]" />
                   Modular product direction
                 </span>
                 <span className="hidden h-1 w-1 rounded-full bg-slate-700 sm:block" />
                 <span className="inline-flex items-center gap-2">
-                  <Check size={15} className="text-cyan-300" />
+                  <Check size={15} className="text-[#A8C7FA]" />
                   AI-assisted workflows
                 </span>
                 <span className="hidden h-1 w-1 rounded-full bg-slate-700 sm:block" />
                 <span className="inline-flex items-center gap-2">
-                  <Check size={15} className="text-cyan-300" />
+                  <Check size={15} className="text-[#A8C7FA]" />
                   Permission-aware design
                 </span>
               </div>
@@ -543,7 +543,7 @@ export default function Home() {
             <div className="mt-12 flex justify-center">
               <a
                 href="#capabilities"
-                className="group inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:text-sm"
+                className="group inline-flex items-center gap-2 text-xs font-medium text-slate-500 transition hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:text-sm"
               >
                 Discover the platform
                 <ArrowDown
@@ -577,7 +577,7 @@ export default function Home() {
                   title: "Connected administration",
                   description:
                     "Structure courses, academic years, classes, sections, and subjects.",
-                  color: "text-cyan-300",
+                  color: "text-[#A8C7FA]",
                 },
                 {
                   icon: Users,
@@ -653,7 +653,7 @@ export default function Home() {
 
               <Link
                 to="/modules"
-                className="group inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/25 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 lg:self-auto"
+                className="group inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/25 hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 lg:self-auto"
               >
                 View all modules
                 <ArrowRight
@@ -679,7 +679,7 @@ export default function Home() {
                       duration: 0.45,
                       delay: reduceMotion ? 0 : (index % 3) * 0.08,
                     }}
-                    className="group relative overflow-hidden rounded-2xl border border-white/[0.085] bg-[#0b1020]/80 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/[0.17] hover:shadow-xl hover:shadow-black/20"
+                    className="group relative overflow-hidden rounded-2xl border border-white/[0.085] bg-[#1E1F20]/80 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/[0.17] hover:shadow-xl hover:shadow-black/20"
                   >
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-xl border ${colorClasses[item.color]} transition duration-300 group-hover:scale-105`}
@@ -697,7 +697,7 @@ export default function Home() {
 
                     <Link
                       to={item.href}
-                      className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition duration-300 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition duration-300 hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                     >
                       Explore module
                       <ArrowUpRight
@@ -706,7 +706,7 @@ export default function Home() {
                       />
                     </Link>
 
-                    <div className="pointer-events-none absolute -bottom-16 -right-12 h-32 w-32 rounded-full bg-cyan-400/[0.035] blur-3xl transition duration-500 group-hover:bg-cyan-400/[0.09]" />
+                    <div className="pointer-events-none absolute -bottom-16 -right-12 h-32 w-32 rounded-full bg-[#A8C7FA]/[0.035] blur-3xl transition duration-500 group-hover:bg-[#A8C7FA]/[0.09]" />
                   </motion.article>
                 );
               })}
@@ -722,7 +722,7 @@ export default function Home() {
               className="relative overflow-hidden rounded-[2rem] border border-violet-300/15 bg-gradient-to-br from-[#11132b] via-[#0a1122] to-[#07101b] p-6 sm:p-10 lg:p-14"
             >
               <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet-500/15 blur-[110px]" />
-              <div className="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]" />
+              <div className="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-[#004A77]/45 blur-[100px]" />
 
               <div className="relative grid items-center gap-12 lg:grid-cols-2">
                 <div>
@@ -814,11 +814,11 @@ export default function Home() {
                               duration: 0.45,
                               delay: reduceMotion ? 0 : index * 0.12,
                             }}
-                            className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#0c1325]/90 p-4 shadow-lg shadow-black/10 sm:p-5"
+                            className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#282A2C]/90 p-4 shadow-lg shadow-black/10 sm:p-5"
                           >
                             <div
                               className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${item.color === "cyan"
-                                ? "bg-cyan-300/10 text-cyan-300"
+                                ? "bg-cyan-300/10 text-[#A8C7FA]"
                                 : item.color === "blue"
                                   ? "bg-blue-300/10 text-blue-300"
                                   : "bg-violet-300/10 text-violet-300"
@@ -850,7 +850,7 @@ export default function Home() {
                       <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4 text-center">
                         <Zap
                           size={20}
-                          className="mx-auto text-cyan-300"
+                          className="mx-auto text-[#A8C7FA]"
                         />
                         <p className="mt-2 text-sm font-semibold text-white">
                           Cloud models
@@ -924,9 +924,9 @@ export default function Home() {
                       duration: 0.4,
                       delay: reduceMotion ? 0 : index * 0.08,
                     }}
-                    className="flex gap-4 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 transition duration-300 hover:border-cyan-300/15 hover:bg-white/[0.035]"
+                    className="flex gap-4 rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 transition duration-300 hover:border-[#A8C7FA]/20 hover:bg-white/[0.035]"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-300/10 text-cyan-300">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-300/10 text-[#A8C7FA]">
                       <Check size={17} />
                     </div>
 
@@ -944,7 +944,7 @@ export default function Home() {
 
               <Link
                 to="/features"
-                className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 Discover all features
                 <ArrowRight
@@ -966,7 +966,7 @@ export default function Home() {
             >
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-cyan-500/[0.07] to-violet-500/[0.07] blur-2xl" />
 
-              <div className="relative rounded-3xl border border-white/10 bg-[#0a1020]/95 p-5 shadow-2xl shadow-black/25 sm:p-7">
+              <div className="relative rounded-3xl border border-white/10 bg-[#1E1F20]/95 p-5 shadow-2xl shadow-black/25 sm:p-7">
                 <div className="mb-7 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs uppercase tracking-widest text-slate-500">
@@ -976,7 +976,7 @@ export default function Home() {
                       Connected by design
                     </h3>
                   </div>
-                  <Layers3 size={22} className="text-cyan-300" />
+                  <Layers3 size={22} className="text-[#A8C7FA]" />
                 </div>
 
                 <div className="mx-auto max-w-sm space-y-3">
@@ -1026,7 +1026,7 @@ export default function Home() {
                         >
                           <div
                             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${item.color === "cyan"
-                              ? "bg-cyan-300/10 text-cyan-300"
+                              ? "bg-cyan-300/10 text-[#A8C7FA]"
                               : item.color === "blue"
                                 ? "bg-blue-300/10 text-blue-300"
                                 : item.color === "violet"
@@ -1218,9 +1218,9 @@ export default function Home() {
                       duration: 0.45,
                       delay: reduceMotion ? 0 : index * 0.1,
                     }}
-                    className="relative rounded-2xl border border-white/[0.08] bg-[#0a1020]/85 p-6 sm:p-7"
+                    className="relative rounded-2xl border border-white/[0.08] bg-[#1E1F20]/85 p-6 sm:p-7"
                   >
-                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#0b1325] text-cyan-200">
+                    <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#282A2C] text-[#C2E7FF]">
                       <Icon size={23} />
                     </div>
 
@@ -1258,7 +1258,7 @@ export default function Home() {
 
               <Link
                 to="/solutions"
-                className="group inline-flex shrink-0 items-center gap-2 self-start text-sm font-semibold text-cyan-300 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 lg:self-auto"
+                className="group inline-flex shrink-0 items-center gap-2 self-start text-sm font-semibold text-[#A8C7FA] transition hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 lg:self-auto"
               >
                 Explore solutions
                 <ArrowRight
@@ -1313,7 +1313,7 @@ export default function Home() {
                   >
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.07] ${item.accent === "cyan"
-                        ? "bg-cyan-300/10 text-cyan-300"
+                        ? "bg-cyan-300/10 text-[#A8C7FA]"
                         : item.accent === "violet"
                           ? "bg-violet-300/10 text-violet-300"
                           : "bg-blue-300/10 text-blue-300"
@@ -1367,7 +1367,7 @@ export default function Home() {
 
               <Link
                 to="/contact"
-                className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 Contact our team
                 <ArrowRight
@@ -1395,7 +1395,7 @@ export default function Home() {
                       delay: reduceMotion ? 0 : index * 0.05,
                     }}
                     className={`overflow-hidden rounded-xl border transition-colors duration-300 ${isOpen
-                      ? "border-cyan-300/20 bg-cyan-300/[0.035]"
+                      ? "border-[#A8C7FA]/25 bg-cyan-300/[0.035]"
                       : "border-white/[0.08] bg-white/[0.02] hover:border-white/[0.15]"
                       }`}
                   >
@@ -1414,7 +1414,7 @@ export default function Home() {
 
                       <ChevronDown
                         size={19}
-                        className={`shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-cyan-300" : ""
+                        className={`shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#A8C7FA]" : ""
                           }`}
                       />
                     </button>
@@ -1456,17 +1456,17 @@ export default function Home() {
         <section className="relative z-10 px-4 pb-24 pt-4 sm:px-6 lg:px-8 lg:pb-32">
           <motion.div
             {...revealProps}
-            className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-cyan-300/15 bg-[#0b1324] px-6 py-12 text-center shadow-2xl shadow-black/20 sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+            className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-[#A8C7FA]/20 bg-[#1E1F20] px-6 py-12 text-center shadow-2xl shadow-black/20 sm:px-10 sm:py-16 lg:px-16 lg:py-20"
           >
-            <div className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full bg-cyan-500/10 blur-[110px]" />
+            <div className="pointer-events-none absolute -left-24 -top-28 h-80 w-80 rounded-full bg-[#004A77]/45 blur-[110px]" />
             <div className="pointer-events-none absolute -bottom-32 -right-20 h-80 w-80 rounded-full bg-violet-500/15 blur-[110px]" />
 
             <div className="relative mx-auto max-w-3xl">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-300">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-cyan-300/10 text-[#A8C7FA]">
                 <Sparkles size={26} />
               </div>
 
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300 sm:text-sm">
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-[#A8C7FA] sm:text-sm">
                 Your institution. One connected vision.
               </p>
 
@@ -1486,7 +1486,7 @@ export default function Home() {
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                   to="/book-demo"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-blue-500 px-6 py-3 font-semibold text-[#06101d] transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1324]"
+                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-300 to-[#8AB4F8] px-6 py-3 font-semibold text-[#06101d] transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1324]"
                 >
                   Book a Demo
                   <ArrowUpRight

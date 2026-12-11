@@ -111,7 +111,7 @@ export default function CampusCheckInPass({ role }: CampusCheckInPassProps) {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <RefreshCw className="h-8 w-8 animate-spin text-cyan-400" />
+        <RefreshCw className="h-8 w-8 animate-spin text-[#A8C7FA]" />
       </div>
     );
   }
@@ -121,7 +121,7 @@ export default function CampusCheckInPass({ role }: CampusCheckInPassProps) {
       <section className="relative overflow-hidden rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-[#091c2f] via-[#0c1629] to-[#121024] p-5 sm:p-8 text-white">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1 text-xs font-semibold text-[#A8C7FA]">
               <ShieldCheck size={14} />
               Campus Gate Security Verification ({role})
             </div>
@@ -164,19 +164,19 @@ export default function CampusCheckInPass({ role }: CampusCheckInPassProps) {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-6">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6 shadow-xl">
+          <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-5 sm:p-6 shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#A8C7FA]">
                   Verified Identity Profile ({role})
                 </p>
                 <h2 className="mt-0.5 text-xl font-bold text-white">{status?.fullName || "Portal User"}</h2>
               </div>
-              <BadgeCheck className="text-cyan-400 shrink-0" size={26} />
+              <BadgeCheck className="text-[#A8C7FA] shrink-0" size={26} />
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-3.5">
                 <span className="text-slate-400">
                   {role === "STUDENT" ? "Enrollment / Reg. No." : "Employee ID"}
                 </span>
@@ -184,7 +184,7 @@ export default function CampusCheckInPass({ role }: CampusCheckInPassProps) {
                   {status?.primaryIdentifier || "N/A"}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-3.5">
                 <span className="text-slate-400">
                   {role === "STUDENT" ? "Course / Program" : "Department"}
                 </span>
@@ -192,7 +192,7 @@ export default function CampusCheckInPass({ role }: CampusCheckInPassProps) {
                   {status?.departmentOrCourse || "N/A"}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-3.5">
                 <span className="text-slate-400">
                   {role === "STUDENT" ? "Section" : "Designation"}
                 </span>
@@ -200,7 +200,7 @@ export default function CampusCheckInPass({ role }: CampusCheckInPassProps) {
                   {status?.sectionOrDesignation || "N/A"}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5">
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/90 p-3.5">
                 <span className="text-slate-400">
                   {role === "STUDENT" ? "Academic Year / Open Entry" : "Open Gate Entry Time"}
                 </span>
@@ -234,8 +234,8 @@ export default function CampusCheckInPass({ role }: CampusCheckInPassProps) {
           </div>
 
           {qrData && countdown > 0 && (
-            <div className="flex flex-col items-center rounded-3xl border border-cyan-500/30 bg-slate-900/80 p-5 sm:p-6 text-center shadow-xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+            <div className="flex flex-col items-center rounded-3xl border border-cyan-500/30 bg-[#282A2C]/90 p-5 sm:p-6 text-center shadow-xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#A8C7FA]">
                 Show to Security Guard ({qrData.direction.replace("_", " ")})
               </span>
               <h3 className="mt-1 text-lg font-bold text-white">{qrData.displayName}</h3>
@@ -266,10 +266,10 @@ export default function CampusCheckInPass({ role }: CampusCheckInPassProps) {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6 shadow-xl">
+          <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-5 sm:p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <History size={18} className="text-cyan-400 shrink-0" />
+                <History size={18} className="text-[#A8C7FA] shrink-0" />
                 <h3 className="font-semibold text-white">Campus Gate Entry / Exit Log</h3>
               </div>
               <button

@@ -37,7 +37,7 @@ const contactOptions = [
     description:
       "Questions about Smart ERP, its capabilities, or how it fits your institution.",
     tag: "GET INFORMATION",
-    accent: "from-cyan-400/20 to-blue-500/10",
+    accent: "from-[#A8C7FA]/20 to-[#8AB4F8]/10",
   },
   {
     icon: Building2,
@@ -109,14 +109,14 @@ export default function Contact() {
   }
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#070b17] text-slate-100">
+    <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
       <LandingHeader />
 
       <main>
         {/* Hero */}
         <section className="relative isolate px-4 pb-14 pt-20 sm:px-6 sm:pb-20 sm:pt-28 lg:px-8">
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute left-1/2 top-0 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[130px]" />
+            <div className="absolute left-1/2 top-0 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-[#004A77]/45 blur-[130px]" />
             <div className="absolute right-0 top-36 h-72 w-72 rounded-full bg-violet-500/10 blur-[110px]" />
             <div className="absolute bottom-0 left-0 h-56 w-56 rounded-full bg-blue-500/[0.08] blur-[100px]" />
           </div>
@@ -129,7 +129,7 @@ export default function Contact() {
               transition={{ duration: 0.65 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-4 py-2 text-sm font-medium text-cyan-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/25 bg-cyan-300/[0.07] px-4 py-2 text-sm font-medium text-[#C2E7FF]">
                 <MessageSquare size={15} />
                 Contact Smart ERP
               </span>
@@ -149,7 +149,7 @@ export default function Contact() {
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-slate-400">
                 <span className="inline-flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-cyan-300" />
+                  <ShieldCheck size={16} className="text-[#A8C7FA]" />
                   Institution-focused solutions
                 </span>
                 <span className="inline-flex items-center gap-2">
@@ -184,10 +184,10 @@ export default function Contact() {
                     <div
                       className={`mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br ${option.accent}`}
                     >
-                      <Icon size={23} className="text-cyan-200" />
+                      <Icon size={23} className="text-[#C2E7FF]" />
                     </div>
 
-                    <p className="text-[10px] font-semibold tracking-[0.16em] text-cyan-300">
+                    <p className="text-[10px] font-semibold tracking-[0.16em] text-[#A8C7FA]">
                       {option.tag}
                     </p>
 
@@ -217,7 +217,7 @@ export default function Contact() {
                             block: "start",
                           });
                       }}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition hover:text-cyan-200"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition hover:text-[#C2E7FF]"
                     >
                       Send an inquiry
                       <ArrowRight
@@ -247,10 +247,10 @@ export default function Contact() {
               transition={{ duration: 0.55 }}
               className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-blue-500/[0.09] via-white/[0.025] to-violet-500/[0.08] p-7 sm:p-9"
             >
-              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan-400/[0.09] blur-[75px]" />
+              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#A8C7FA]/[0.09] blur-[75px]" />
 
               <div className="relative">
-                <span className="text-sm font-semibold uppercase tracking-[0.16em] text-cyan-300">
+                <span className="text-sm font-semibold uppercase tracking-[0.16em] text-[#A8C7FA]">
                   Get in touch
                 </span>
 
@@ -266,7 +266,7 @@ export default function Contact() {
 
                 <div className="mt-9 space-y-5">
                   <div className="flex gap-4 rounded-2xl border border-white/[0.08] bg-black/10 p-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-200">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-300/10 text-[#C2E7FF]">
                       <Mail size={19} />
                     </div>
                     <div>
@@ -292,8 +292,8 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="mt-8 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.045] p-5">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-cyan-200">
+                <div className="mt-8 rounded-2xl border border-[#A8C7FA]/20 bg-cyan-300/[0.045] p-5">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#C2E7FF]">
                     <Sparkles size={17} />
                     Exploring the platform?
                   </div>
@@ -304,14 +304,14 @@ export default function Contact() {
                   <div className="mt-4 flex flex-wrap gap-4">
                     <Link
                       to="/modules"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-cyan-200"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-[#C2E7FF]"
                     >
                       View modules
                       <ArrowUpRight size={15} />
                     </Link>
                     <Link
                       to="/ai-automation"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-cyan-200"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-[#C2E7FF]"
                     >
                       AI features
                       <ArrowUpRight size={15} />
@@ -348,7 +348,7 @@ export default function Contact() {
                       htmlFor="contact-name"
                       className="mb-2 block text-sm font-medium text-slate-300"
                     >
-                      Full name <span className="text-cyan-300">*</span>
+                      Full name <span className="text-[#A8C7FA]">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -361,7 +361,7 @@ export default function Contact() {
                         updateField("name", event.target.value)
                       }
                       placeholder="Your full name"
-                      className="w-full rounded-xl border border-white/10 bg-[#0a1020]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+                      className="w-full rounded-xl border border-white/10 bg-[#1E1F20]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#A8C7FA]/50 focus:ring-2 focus:ring-cyan-300/10"
                     />
                   </div>
 
@@ -370,7 +370,7 @@ export default function Contact() {
                       htmlFor="contact-email"
                       className="mb-2 block text-sm font-medium text-slate-300"
                     >
-                      Work email <span className="text-cyan-300">*</span>
+                      Work email <span className="text-[#A8C7FA]">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -384,7 +384,7 @@ export default function Contact() {
                         updateField("email", event.target.value)
                       }
                       placeholder="you@institution.edu"
-                      className="w-full rounded-xl border border-white/10 bg-[#0a1020]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+                      className="w-full rounded-xl border border-white/10 bg-[#1E1F20]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#A8C7FA]/50 focus:ring-2 focus:ring-cyan-300/10"
                     />
                   </div>
                 </div>
@@ -406,7 +406,7 @@ export default function Contact() {
                       updateField("institution", event.target.value)
                     }
                     placeholder="Your school, college, or organization"
-                    className="w-full rounded-xl border border-white/10 bg-[#0a1020]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+                    className="w-full rounded-xl border border-white/10 bg-[#1E1F20]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#A8C7FA]/50 focus:ring-2 focus:ring-cyan-300/10"
                   />
                 </div>
 
@@ -416,7 +416,7 @@ export default function Contact() {
                       htmlFor="contact-type"
                       className="mb-2 block text-sm font-medium text-slate-300"
                     >
-                      Inquiry type <span className="text-cyan-300">*</span>
+                      Inquiry type <span className="text-[#A8C7FA]">*</span>
                     </label>
                     <select
                       id="contact-type"
@@ -426,7 +426,7 @@ export default function Contact() {
                       onChange={(event) =>
                         updateField("inquiryType", event.target.value)
                       }
-                      className="w-full rounded-xl border border-white/10 bg-[#0a1020] px-4 py-3.5 text-sm text-white outline-none transition focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+                      className="w-full rounded-xl border border-white/10 bg-[#1E1F20] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#A8C7FA]/50 focus:ring-2 focus:ring-cyan-300/10"
                     >
                       {inquiryTypes.map((type) => (
                         <option key={type} value={type}>
@@ -441,7 +441,7 @@ export default function Contact() {
                       htmlFor="contact-subject"
                       className="mb-2 block text-sm font-medium text-slate-300"
                     >
-                      Subject <span className="text-cyan-300">*</span>
+                      Subject <span className="text-[#A8C7FA]">*</span>
                     </label>
                     <input
                       id="contact-subject"
@@ -453,7 +453,7 @@ export default function Contact() {
                         updateField("subject", event.target.value)
                       }
                       placeholder="What would you like to discuss?"
-                      className="w-full rounded-xl border border-white/10 bg-[#0a1020]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+                      className="w-full rounded-xl border border-white/10 bg-[#1E1F20]/80 px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-[#A8C7FA]/50 focus:ring-2 focus:ring-cyan-300/10"
                     />
                   </div>
                 </div>
@@ -463,7 +463,7 @@ export default function Contact() {
                     htmlFor="contact-message"
                     className="mb-2 block text-sm font-medium text-slate-300"
                   >
-                    Message <span className="text-cyan-300">*</span>
+                    Message <span className="text-[#A8C7FA]">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -477,7 +477,7 @@ export default function Contact() {
                       updateField("message", event.target.value)
                     }
                     placeholder="Tell us about your requirements, questions, or the challenges you want to solve..."
-                    className="w-full resize-y rounded-xl border border-white/10 bg-[#0a1020]/80 px-4 py-3.5 text-sm leading-6 text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-2 focus:ring-cyan-300/10"
+                    className="w-full resize-y rounded-xl border border-white/10 bg-[#1E1F20]/80 px-4 py-3.5 text-sm leading-6 text-white outline-none transition placeholder:text-slate-600 focus:border-[#A8C7FA]/50 focus:ring-2 focus:ring-cyan-300/10"
                   />
                   <p className="mt-2 text-right text-xs text-slate-500">
                     {form.message.length}/5000 characters
@@ -505,7 +505,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-48"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-[#8AB4F8] px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-48"
                 >
                   <Send size={17} />
                   Send inquiry

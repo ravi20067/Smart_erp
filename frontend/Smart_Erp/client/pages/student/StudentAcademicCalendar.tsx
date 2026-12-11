@@ -71,7 +71,7 @@ export default function StudentAcademicCalendar() {
     };
 
     return (
-        <div className="min-h-screen space-y-6 bg-slate-950 p-6 text-slate-100">
+        <div className="min-h-screen space-y-6 bg-[#1B1C1E] p-6 text-slate-100">
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
                 <div>
                     <h1 className="flex items-center gap-2 text-2xl font-bold text-white">
@@ -94,7 +94,7 @@ export default function StudentAcademicCalendar() {
                             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                                 filter === f
                                     ? "bg-indigo-600 text-white"
-                                    : "border border-slate-700 bg-slate-900 text-slate-400 hover:text-white"
+                                    : "border border-slate-700 bg-[#282A2C] text-slate-400 hover:text-white"
                             }`}
                         >
                             {f.replace("_", " ")}
@@ -104,7 +104,7 @@ export default function StudentAcademicCalendar() {
             </header>
 
             {days.length === 0 ? (
-                <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-slate-400">
+                <div className="rounded-2xl border border-slate-800 bg-[#282A2C] p-8 text-center text-slate-400">
                     No calendar days configured for your section matching "{filter.replace("_", " ")}".
                 </div>
             ) : (
@@ -112,10 +112,10 @@ export default function StudentAcademicCalendar() {
                     {days.map((d) => (
                         <div
                             key={d.id}
-                            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900 p-4"
+                            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-[#282A2C] p-4"
                         >
                             <div className="flex items-center gap-4">
-                                <div className="min-w-[115px] rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-center font-mono text-sm font-bold text-indigo-300">
+                                <div className="min-w-[115px] rounded-xl border border-slate-700 bg-[#1B1C1E] px-3 py-2 text-center font-mono text-sm font-bold text-indigo-300">
                                     {d.calendarDate}
                                 </div>
                                 <div>

@@ -8,7 +8,7 @@ interface RecentNotificationsProps {
 
 export default function RecentNotifications({ records, loading }: RecentNotificationsProps) {
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#282A2C]">
             <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                 <Clock size={18} className="text-cyan-500" />
                 <span>Recent Attendance Activity</span>
@@ -25,7 +25,7 @@ export default function RecentNotifications({ records, loading }: RecentNotifica
                     {records.map((rec) => (
                         <div
                             key={rec.id}
-                            className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60"
+                            className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-[#282A2C]/90"
                         >
                             <div className="min-w-0">
                                 <p className="truncate font-medium text-slate-900 dark:text-slate-100">

@@ -199,7 +199,7 @@ function statusTone(status: string) {
         case "ACTIVE":
             return "border-emerald-400/30 bg-emerald-500/10 text-emerald-300";
         case "COMPLETED":
-            return "border-cyan-400/30 bg-cyan-500/10 text-cyan-300";
+            return "border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]";
         case "SUSPENDED":
             return "border-amber-400/30 bg-amber-500/10 text-amber-300";
         case "WITHDRAWN":
@@ -343,7 +343,7 @@ function Modal({
     }, [onClose]);
 
     const toneClasses = {
-        cyan: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
+        cyan: "bg-[#004A77]/45 text-[#A8C7FA] border-cyan-500/30",
         violet: "bg-violet-500/10 text-violet-400 border-violet-500/30",
         sky: "bg-sky-500/10 text-sky-400 border-sky-500/30",
         amber: "bg-amber-500/10 text-amber-400 border-amber-500/30",
@@ -358,7 +358,7 @@ function Modal({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={onClose}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
             <motion.section
                 role="dialog"
@@ -368,11 +368,11 @@ function Modal({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 14 }}
                 transition={{ duration: 0.2 }}
-                className={`relative z-10 flex max-h-[94vh] sm:max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/70 ${wide ? "max-w-4xl" : "max-w-xl"
+                className={`relative z-10 flex max-h-[94vh] sm:max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl shadow-black/70 ${wide ? "max-w-4xl" : "max-w-xl"
                     }`}
             >
                 {/* Header */}
-                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-900/95 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
+                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#282A2C]/95 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
                     <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                         <div className={`rounded-xl border p-2 shrink-0 sm:p-2.5 ${toneClasses[iconTone]}`}>
                             <Icon size={18} className="sm:w-[22px] sm:h-[22px]" />
@@ -428,7 +428,7 @@ function Field({
 }
 
 const inputClass =
-    "w-full min-w-0 rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/20 disabled:cursor-not-allowed disabled:opacity-50";
+    "w-full min-w-0 rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/20 disabled:cursor-not-allowed disabled:opacity-50";
 const buttonSecondary =
     "inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-800/80 px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50";
 const buttonPrimary =
@@ -1050,7 +1050,7 @@ export default function Student() {
     ];
 
     const tones = {
-        cyan: "border-cyan-400/30 from-cyan-500/10 to-transparent text-cyan-300",
+        cyan: "border-[#A8C7FA]/35 from-cyan-500/10 to-transparent text-[#A8C7FA]",
         emerald: "border-emerald-400/30 from-emerald-500/10 to-transparent text-emerald-300",
         violet: "border-violet-400/30 from-violet-500/10 to-transparent text-violet-300",
         rose: "border-rose-400/30 from-rose-500/10 to-transparent text-rose-300",
@@ -1485,12 +1485,12 @@ export default function Student() {
                 <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-400 sm:text-sm">
                     <span className="truncate">Academic Management</span>
                     <ChevronRight size={14} className="text-slate-500 shrink-0" />
-                    <span className="text-cyan-300 shrink-0">Students</span>
+                    <span className="text-[#A8C7FA] shrink-0">Students</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Academic Administration &amp; Admissions
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -1508,11 +1508,11 @@ export default function Student() {
                             onClick={() => void loadStudents(true)}
                             disabled={loading || refreshing}
                             title="Refresh student records"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
                         >
                             <RefreshCw
                                 size={15}
-                                className={loading || refreshing ? "animate-spin text-cyan-400" : ""}
+                                className={loading || refreshing ? "animate-spin text-[#A8C7FA]" : ""}
                             />
                             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
                         </button>
@@ -1604,7 +1604,7 @@ export default function Student() {
                                         )}
                                     </p>
                                 </div>
-                                <div className="rounded-xl border border-white/10 bg-slate-950/30 p-2 sm:p-3 shrink-0">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/30 p-2 sm:p-3 shrink-0">
                                     <Icon size={18} className="sm:w-[22px] sm:h-[22px]" />
                                 </div>
                             </div>
@@ -1622,7 +1622,7 @@ export default function Student() {
             </section>
 
             {/* Main Content Card (Filters + Table + Pagination) */}
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl">
                 {/* Responsive Filter Toolbar */}
                 <div className="grid gap-3 border-b border-white/10 p-3.5 sm:p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
                     {/* Search Input */}
@@ -1636,7 +1636,7 @@ export default function Student() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search name, roll no, reg no, email, phone..."
-                            className="w-full rounded-xl border border-white/10 bg-slate-950/50 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/80 py-2.5 pl-10 pr-9 text-sm text-white placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none"
                         />
                         {search && (
                             <button
@@ -1656,7 +1656,7 @@ export default function Student() {
                             aria-label="Filter by enrollment status"
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3.5 py-2.5 pr-9 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 pr-9 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
                         >
                             <option value="ALL">All Statuses</option>
                             <option value="ACTIVE">Active Only</option>
@@ -1671,7 +1671,7 @@ export default function Student() {
                             aria-label="Filter by course"
                             value={courseFilter}
                             onChange={(e) => setCourseFilter(e.target.value)}
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3.5 py-2.5 pr-9 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 pr-9 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
                         >
                             <option value="ALL">All Courses</option>
                             {tableCourses.map((c) => (
@@ -1689,7 +1689,7 @@ export default function Student() {
                             aria-label="Sort students"
                             value={sortMode}
                             onChange={(e) => setSortMode(e.target.value as SortMode)}
-                            className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/50 px-3.5 py-2.5 pr-9 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 pr-9 text-sm text-white transition focus:border-cyan-400 focus:outline-none"
                         >
                             <option value="NEWEST">Highest ID First</option>
                             <option value="NAME_ASC">Name: A to Z</option>
@@ -1710,7 +1710,7 @@ export default function Student() {
                             type="button"
                             onClick={() => setShowAdvancedFilters((v) => !v)}
                             className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${showAdvancedFilters
-                                ? "border-cyan-400/40 bg-cyan-500/15 text-cyan-200"
+                                ? "border-[#A8C7FA]/40 bg-cyan-500/15 text-[#C2E7FF]"
                                 : "border-white/10 bg-slate-800/60 text-slate-300 hover:bg-white/10 hover:text-white"
                                 }`}
                             title="Toggle more filter options"
@@ -1718,7 +1718,7 @@ export default function Student() {
                             <Filter size={14} />
                             <span>Filters</span>
                             {activeFilterPills.length > 0 && (
-                                <span className="ml-1 rounded-full bg-cyan-500/25 px-1.5 py-0.2 text-[10px] font-bold text-cyan-300">
+                                <span className="ml-1 rounded-full bg-cyan-500/25 px-1.5 py-0.2 text-[10px] font-bold text-[#A8C7FA]">
                                     {activeFilterPills.length}
                                 </span>
                             )}
@@ -1739,14 +1739,14 @@ export default function Student() {
 
                 {/* Active Filter Pills Bar (Matching Sections.tsx UX) */}
                 {activeFilterPills.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 border-b border-white/10 bg-slate-950/20 px-4 py-2.5 sm:px-5">
+                    <div className="flex flex-wrap items-center gap-2 border-b border-white/10 bg-[#1B1C1E]/20 px-4 py-2.5 sm:px-5">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                             Active Filters:
                         </span>
                         {activeFilterPills.map((pill) => (
                             <span
                                 key={pill.id}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/20 bg-cyan-500/10 px-2.5 py-1 text-xs text-cyan-200"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2.5 py-1 text-xs text-[#C2E7FF]"
                             >
                                 <span className="text-slate-400">{pill.label}:</span>
                                 <span className="font-semibold truncate max-w-[140px]">
@@ -1756,7 +1756,7 @@ export default function Student() {
                                     type="button"
                                     onClick={pill.onRemove}
                                     aria-label={`Remove ${pill.label} filter`}
-                                    className="ml-0.5 rounded p-0.5 text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition"
+                                    className="ml-0.5 rounded p-0.5 text-[#A8C7FA] hover:bg-cyan-500/20 hover:text-white transition"
                                 >
                                     <X size={12} />
                                 </button>
@@ -1779,7 +1779,7 @@ export default function Student() {
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
-                            className="overflow-hidden border-b border-white/10 bg-slate-950/40"
+                            className="overflow-hidden border-b border-white/10 bg-[#1B1C1E]/40"
                         >
                             <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                                 <FilterSelect
@@ -1884,7 +1884,7 @@ export default function Student() {
                 {/* Desktop Table View */}
                 <div className="hidden sm:block overflow-x-auto custom-scrollbar">
                     <table className="w-full text-left text-sm text-slate-300 min-w-[1050px]">
-                        <thead className="border-b border-white/10 bg-slate-950/40 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <thead className="border-b border-white/10 bg-[#1B1C1E]/40 text-xs font-semibold uppercase tracking-wider text-slate-400">
                             <tr>
                                 <th scope="col" className="px-5 py-4">
                                     Student Profile
@@ -2015,7 +2015,7 @@ export default function Student() {
                                                         {student.course?.name || "Program not specified"}
                                                     </p>
                                                     {student.course?.code && (
-                                                        <span className="shrink-0 rounded bg-cyan-950/60 border border-cyan-500/30 px-1.5 py-0.2 text-[10px] font-mono text-cyan-300">
+                                                        <span className="shrink-0 rounded bg-cyan-950/60 border border-cyan-500/30 px-1.5 py-0.2 text-[10px] font-mono text-[#A8C7FA]">
                                                             {student.course.code}
                                                         </span>
                                                     )}
@@ -2131,7 +2131,7 @@ export default function Student() {
                                             {/* Governance / Creator Pill with Tooltip */}
                                             <td className="px-4 py-4">
                                                 <div
-                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-950/50 px-2.5 py-1 text-xs text-slate-300"
+                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#282A2C]/80 px-2.5 py-1 text-xs text-slate-300"
                                                     title={`Enrolled by: ${formatAuditActor(
                                                         student.createdBy || student.student.createdBy
                                                     )} on ${formatDate(student.createdAt || student.student.createdAt)} | Modified by: ${formatAuditActor(
@@ -2166,7 +2166,7 @@ export default function Student() {
                                                         onClick={() => void openDialog("PROFILE", student)}
                                                         disabled={!canEdit}
                                                         aria-label="Edit student profile"
-                                                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10 disabled:opacity-40"
+                                                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45 disabled:opacity-40"
                                                         title={canEdit ? "Edit Profile" : "No update permission"}
                                                     >
                                                         <Pencil size={15} />
@@ -2195,13 +2195,13 @@ export default function Student() {
                                                         onClick={(e) => handleToggleActionMenu(student, e)}
                                                         aria-label="More actions"
                                                         className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition ${actionMenu?.student.id === student.id
-                                                            ? "border-cyan-400 bg-cyan-500/20 text-cyan-200"
-                                                            : "border-white/10 bg-slate-800/80 text-slate-200 hover:border-cyan-400/30 hover:bg-slate-700/80 hover:text-white"
+                                                            ? "border-cyan-400 bg-cyan-500/20 text-[#C2E7FF]"
+                                                            : "border-white/10 bg-slate-800/80 text-slate-200 hover:border-[#A8C7FA]/35 hover:bg-slate-700/80 hover:text-white"
                                                             }`}
                                                     >
                                                         <SlidersHorizontal
                                                             size={13}
-                                                            className="text-cyan-400"
+                                                            className="text-[#A8C7FA]"
                                                         />
                                                         <span>Actions</span>
                                                         <ChevronDown
@@ -2290,7 +2290,7 @@ export default function Student() {
                                     </div>
 
                                     {/* Grid summary */}
-                                    <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/5 bg-slate-950/40 p-2.5 text-xs sm:grid-cols-4 sm:p-3">
+                                    <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 text-xs sm:grid-cols-4 sm:p-3">
                                         <InfoCell
                                             label="Registration"
                                             value={student.student.registrationNumber || "—"}
@@ -2354,7 +2354,7 @@ export default function Student() {
                                             type="button"
                                             onClick={() => void openDialog("VIEW", student)}
                                             disabled={!canRead}
-                                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition disabled:opacity-40"
+                                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-[#004A77]/45 px-3 py-2 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20 transition disabled:opacity-40"
                                         >
                                             <Eye size={13} /> Details
                                         </button>
@@ -2369,7 +2369,7 @@ export default function Student() {
                                         <button
                                             type="button"
                                             onClick={(e) => handleToggleActionMenu(student, e)}
-                                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-xs font-semibold text-cyan-300 hover:bg-white/10 transition"
+                                            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-slate-800 px-3 py-2 text-xs font-semibold text-[#A8C7FA] hover:bg-white/10 transition"
                                         >
                                             <SlidersHorizontal size={13} /> More Actions{" "}
                                             <ChevronDown size={12} />
@@ -2414,7 +2414,7 @@ export default function Student() {
                             </PageButton>
 
                             {/* Page numbers: compact on mobile, numbered with ellipses on sm+ */}
-                            <span className="flex sm:hidden items-center px-2 text-xs font-semibold text-cyan-300">
+                            <span className="flex sm:hidden items-center px-2 text-xs font-semibold text-[#A8C7FA]">
                                 {page} / {totalPages}
                             </span>
 
@@ -2436,7 +2436,7 @@ export default function Student() {
                                                 onClick={() => setPage(v)}
                                                 aria-current={page === v ? "page" : undefined}
                                                 className={`h-8 min-w-8 rounded-lg px-2 text-xs font-semibold transition ${page === v
-                                                    ? "bg-cyan-500/20 text-cyan-300 ring-1 ring-cyan-400/40"
+                                                    ? "bg-cyan-500/20 text-[#A8C7FA] ring-1 ring-cyan-400/40"
                                                     : "text-slate-400 hover:bg-white/5 hover:text-white"
                                                     }`}
                                             >
@@ -2481,7 +2481,7 @@ export default function Student() {
                             left: `${actionMenu.x}px`,
                             zIndex: 80,
                         }}
-                        className="w-[calc(100vw-32px)] max-w-[280px] sm:max-w-none sm:w-64 max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-white/15 bg-slate-900/95 p-2 shadow-2xl shadow-black/80 backdrop-blur-2xl"
+                        className="w-[calc(100vw-32px)] max-w-[280px] sm:max-w-none sm:w-64 max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-white/15 bg-[#282A2C]/95 p-2 shadow-2xl shadow-black/80 backdrop-blur-2xl"
                     >
                         <div className="border-b border-white/10 px-3 py-2">
                             <p className="truncate text-xs font-bold text-white">
@@ -2500,7 +2500,7 @@ export default function Student() {
 
                             <MenuButton
                                 icon={Eye}
-                                iconColor="text-cyan-400"
+                                iconColor="text-[#A8C7FA]"
                                 label="View Student Overview"
                                 detail="Full personal & academic profile"
                                 disabled={!hasAction(actionMenu.student, "READ")}
@@ -2644,16 +2644,16 @@ export default function Student() {
                                     <div className="flex shrink-0 flex-col items-center gap-1.5 sm:gap-2">
                                         {photoLoading ? (
                                             <div className="flex h-24 w-20 sm:h-28 sm:w-24 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
-                                                <LoaderCircle className="animate-spin text-cyan-400" />
+                                                <LoaderCircle className="animate-spin text-[#A8C7FA]" />
                                             </div>
                                         ) : photoUrl ? (
                                             <img
                                                 src={photoUrl}
                                                 alt={`${fullName(dialog.student)}`}
-                                                className="h-24 w-20 sm:h-28 sm:w-24 rounded-2xl border-2 border-cyan-400/40 object-cover shadow-xl shadow-cyan-950/40"
+                                                className="h-24 w-20 sm:h-28 sm:w-24 rounded-2xl border-2 border-[#A8C7FA]/40 object-cover shadow-xl shadow-cyan-950/40"
                                             />
                                         ) : (
-                                            <div className="flex h-24 w-20 sm:h-28 sm:w-24 items-center justify-center rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 text-2xl sm:text-3xl font-bold text-cyan-200 shadow-xl">
+                                            <div className="flex h-24 w-20 sm:h-28 sm:w-24 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/20 to-[#8AB4F8]/20 text-2xl sm:text-3xl font-bold text-[#C2E7FF] shadow-xl">
                                                 {initials(fullName(dialog.student))}
                                             </div>
                                         )}
@@ -2705,7 +2705,7 @@ export default function Student() {
                                                         .username || "—"
                                                 }
                                                 className="col-span-2 sm:col-auto"
-                                                valueClassName="font-mono tracking-tight text-xs sm:text-[13px] text-cyan-200"
+                                                valueClassName="font-mono tracking-tight text-xs sm:text-[13px] text-[#C2E7FF]"
                                             />
                                             <StatMini
                                                 label="Enrollment ID"
@@ -2723,7 +2723,7 @@ export default function Student() {
                                     type="button"
                                     onClick={() => setViewTab("overview")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 ${viewTab === "overview"
-                                        ? "border-cyan-400 text-cyan-300"
+                                        ? "border-cyan-400 text-[#A8C7FA]"
                                         : "border-transparent text-slate-400 hover:text-white"
                                         }`}
                                 >
@@ -2733,7 +2733,7 @@ export default function Student() {
                                     type="button"
                                     onClick={() => setViewTab("academics")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 ${viewTab === "academics"
-                                        ? "border-cyan-400 text-cyan-300"
+                                        ? "border-cyan-400 text-[#A8C7FA]"
                                         : "border-transparent text-slate-400 hover:text-white"
                                         }`}
                                 >
@@ -2743,7 +2743,7 @@ export default function Student() {
                                     type="button"
                                     onClick={() => setViewTab("financials")}
                                     className={`shrink-0 px-4 py-2.5 text-xs font-semibold transition border-b-2 ${viewTab === "financials"
-                                        ? "border-cyan-400 text-cyan-300"
+                                        ? "border-cyan-400 text-[#A8C7FA]"
                                         : "border-transparent text-slate-400 hover:text-white"
                                         }`}
                                 >
@@ -2846,7 +2846,7 @@ export default function Student() {
                                                 dialog.student.permissionActions.map((action) => (
                                                     <span
                                                         key={action}
-                                                        className="rounded-md border border-cyan-400/20 bg-cyan-500/10 px-2 py-1 text-[10px] font-semibold text-cyan-200"
+                                                        className="rounded-md border border-[#A8C7FA]/25 bg-[#004A77]/45 px-2 py-1 text-[10px] font-semibold text-[#C2E7FF]"
                                                     >
                                                         {action.replace(/_/g, " ")}
                                                     </span>
@@ -2932,7 +2932,7 @@ export default function Student() {
                                                 {formatCommon(dialog.student.course)}
                                             </strong>{" "}
                                             under Section Group{" "}
-                                            <strong className="text-cyan-300">
+                                            <strong className="text-[#A8C7FA]">
                                                 {formatCommon(dialog.student.sectionGroup)}
                                             </strong>
                                             {dialog.student.university && (
@@ -2996,7 +2996,7 @@ export default function Student() {
                                                 return (
                                                     <div
                                                         key={fee.id ?? idx}
-                                                        className="rounded-xl border border-white/5 bg-slate-950/40 p-3.5 sm:p-4 sm:col-span-2 space-y-3"
+                                                        className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-3.5 sm:p-4 sm:col-span-2 space-y-3"
                                                     >
                                                         <div className="flex items-center justify-between">
                                                             <span className="text-xs font-semibold text-slate-200">
@@ -3053,7 +3053,7 @@ export default function Student() {
                             )}
 
                             {/* EXACT Audit Trail & Governance Showcase Matching University.tsx */}
-                            <div className="rounded-xl border border-white/5 bg-slate-900/60 p-3 space-y-2.5">
+                            <div className="rounded-xl border border-white/5 bg-[#282A2C]/80 p-3 space-y-2.5">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                         <ShieldCheck size={13} className="text-emerald-400" />
@@ -3119,7 +3119,7 @@ export default function Student() {
 
                                     {/* Modified By Card (Cyan) */}
                                     <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                        <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                        <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                             <span className="flex items-center gap-1">
                                                 <RotateCcw size={11} /> Last Modified By
                                             </span>
@@ -3136,7 +3136,7 @@ export default function Student() {
                                             )}
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                 {initials(
                                                     dialog.student.updatedBy?.name ||
                                                         dialog.student.student.updatedBy?.name ||
@@ -3203,7 +3203,7 @@ export default function Student() {
                                             rollNumber: st.rollNumber || undefined,
                                         });
                                     }}
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/15 px-4 py-2.5 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-cyan-500/15 px-4 py-2.5 text-sm font-semibold text-[#C2E7FF] transition hover:bg-cyan-500/25"
                                 >
                                     <Camera size={15} /> Manage Face Biometrics
                                 </button>
@@ -3287,12 +3287,12 @@ export default function Student() {
                                     label="Scholarships"
                                     hint="Optional awards linked to this section group."
                                 >
-                                    <div className="flex min-h-[42px] items-center rounded-xl border border-white/10 bg-slate-950/60 px-3.5 text-sm text-slate-300">
+                                    <div className="flex min-h-[42px] items-center rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 text-sm text-slate-300">
                                         {scholarshipLoading ? (
                                             <>
                                                 <LoaderCircle
                                                     size={14}
-                                                    className="mr-2 animate-spin text-cyan-400"
+                                                    className="mr-2 animate-spin text-[#A8C7FA]"
                                                 />{" "}
                                                 Loading scholarships…
                                             </>
@@ -3336,7 +3336,7 @@ export default function Student() {
                     >
                         <form onSubmit={handleProfileSave} className="space-y-5 sm:space-y-6">
                             {/* Summary strip */}
-                            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/40 p-3.5 sm:p-4">
+                            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 sm:p-4">
                                 <div className="min-w-0">
                                     <p className="font-semibold text-white">
                                         {fullName(dialog.student)}
@@ -3348,7 +3348,7 @@ export default function Student() {
                                         · ID #{dialog.student.id}
                                     </p>
                                 </div>
-                                <span className="rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300">
+                                <span className="rounded-lg border border-[#A8C7FA]/35 bg-[#004A77]/45 px-2.5 py-1 text-xs font-semibold text-[#A8C7FA]">
                                     Enrollment #{dialog.student.id}
                                 </span>
                             </div>
@@ -3571,7 +3571,7 @@ export default function Student() {
                             </div>
 
                             {sectionLoading ? (
-                                <div className="flex flex-col items-center justify-center gap-2.5 rounded-xl border border-white/5 bg-slate-950/40 py-8 text-cyan-300">
+                                <div className="flex flex-col items-center justify-center gap-2.5 rounded-xl border border-white/5 bg-[#1B1C1E]/40 py-8 text-[#A8C7FA]">
                                     <LoaderCircle className="animate-spin" size={22} />
                                     <span className="text-xs font-medium text-slate-300">
                                         Loading available sections for enrollment #{dialog.student.id}...
@@ -3597,14 +3597,14 @@ export default function Student() {
                                             required
                                             className={`${inputClass} appearance-none pr-10 cursor-pointer`}
                                         >
-                                            <option value="" className="bg-slate-900 text-slate-400">
+                                            <option value="" className="bg-[#282A2C] text-slate-400">
                                                 Select a section...
                                             </option>
                                             {sections.map((sec) => (
                                                 <option
                                                     key={sec.id}
                                                     value={sec.id}
-                                                    className="bg-slate-900 text-white"
+                                                    className="bg-[#282A2C] text-white"
                                                 >
                                                     {sec.name} {sec.code ? `(${sec.code})` : ""}
                                                     {sec.id === dialog.student?.section?.id
@@ -3667,17 +3667,17 @@ export default function Student() {
                                             >
                                                 <div
                                                     className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${isSelected
-                                                        ? "border-cyan-400 bg-cyan-400"
+                                                        ? "border-cyan-400 bg-[#A8C7FA]"
                                                         : "border-slate-500"
                                                         }`}
                                                 >
                                                     {isSelected && (
-                                                        <span className="h-1.5 w-1.5 rounded-full bg-slate-900" />
+                                                        <span className="h-1.5 w-1.5 rounded-full bg-[#282A2C]" />
                                                     )}
                                                 </div>
                                                 <div className="min-w-0">
                                                     <p
-                                                        className={`text-xs font-bold ${isSelected ? "text-cyan-300" : "text-white"
+                                                        className={`text-xs font-bold ${isSelected ? "text-[#A8C7FA]" : "text-white"
                                                             }`}
                                                     >
                                                         {STATUS_LABELS[status] ?? status}
@@ -3929,10 +3929,10 @@ function FilterSelect({
                 <select
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/40 px-3 py-2 pr-8 text-xs text-white transition focus:border-cyan-400 focus:outline-none"
+                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#1B1C1E]/40 px-3 py-2 pr-8 text-xs text-white transition focus:border-cyan-400 focus:outline-none"
                 >
                     {options.map((opt) => (
-                        <option key={opt.value} value={opt.value} className="bg-slate-900 text-white">
+                        <option key={opt.value} value={opt.value} className="bg-[#282A2C] text-white">
                             {opt.label}
                         </option>
                     ))}
@@ -3954,8 +3954,8 @@ function DetailSection({
 }) {
     return (
         <section className="space-y-3 rounded-2xl border border-white/10 bg-slate-800/30 p-4 sm:p-5">
-            <div className="flex items-center gap-2.5 text-cyan-300">
-                <span className="rounded-lg border border-cyan-400/20 bg-cyan-500/10 p-2 shrink-0">
+            <div className="flex items-center gap-2.5 text-[#A8C7FA]">
+                <span className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 p-2 shrink-0">
                     {icon}
                 </span>
                 <h3 className="text-sm font-bold text-white">{title}</h3>
@@ -3978,7 +3978,7 @@ function DetailItem({
 }) {
     return (
         <div
-            className={`min-w-0 rounded-xl border border-white/5 bg-slate-950/40 p-3 ${wide ? "sm:col-span-2" : ""
+            className={`min-w-0 rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-3 ${wide ? "sm:col-span-2" : ""
                 }`}
         >
             <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
@@ -4017,7 +4017,7 @@ function StatMini({
 
     return (
         <div
-            className={`group relative rounded-xl border border-white/5 bg-slate-950/40 p-2.5 min-w-0 transition hover:border-white/10 ${className ?? ""
+            className={`group relative rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 min-w-0 transition hover:border-white/10 ${className ?? ""
                 }`}
             title={value}
         >
@@ -4029,7 +4029,7 @@ function StatMini({
                     <button
                         type="button"
                         onClick={handleCopy}
-                        className="opacity-0 group-hover:opacity-100 transition text-slate-400 hover:text-cyan-300 p-0.5 rounded"
+                        className="opacity-0 group-hover:opacity-100 transition text-slate-400 hover:text-[#A8C7FA] p-0.5 rounded"
                         title={`Copy ${label}`}
                         aria-label={`Copy ${label}`}
                     >
@@ -4074,13 +4074,13 @@ function Avatar({
             <img
                 src={photoUrl}
                 alt={name}
-                className={`shrink-0 object-cover border border-cyan-400/20 shadow-md ${sizeClass}`}
+                className={`shrink-0 object-cover border border-[#A8C7FA]/25 shadow-md ${sizeClass}`}
             />
         );
     }
     return (
         <div
-            className={`flex shrink-0 items-center justify-center border border-cyan-400/20 bg-gradient-to-br from-cyan-500/20 via-blue-500/15 to-violet-500/20 font-bold text-cyan-200 shadow-md ${sizeClass}`}
+            className={`flex shrink-0 items-center justify-center border border-[#A8C7FA]/25 bg-gradient-to-br from-cyan-500/20 via-blue-500/15 to-violet-500/20 font-bold text-[#C2E7FF] shadow-md ${sizeClass}`}
         >
             {initials(name)}
         </div>
@@ -4173,9 +4173,9 @@ function FormSection({
     children: ReactNode;
 }) {
     return (
-        <section className="space-y-4 rounded-2xl border border-white/10 bg-slate-950/30 p-4 sm:p-5">
+        <section className="space-y-4 rounded-2xl border border-white/10 bg-[#1B1C1E]/30 p-4 sm:p-5">
             <div className="flex items-start gap-3">
-                <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/10 p-2 text-cyan-300">
+                <div className="rounded-xl border border-[#A8C7FA]/25 bg-[#004A77]/45 p-2 text-[#A8C7FA]">
                     {icon}
                 </div>
                 <div>
@@ -4305,7 +4305,7 @@ function ScholarshipPicker({
     if (loading) {
         return (
             <div className="flex items-center justify-center p-6 text-xs text-slate-400 gap-2">
-                <LoaderCircle size={15} className="animate-spin text-cyan-400" />
+                <LoaderCircle size={15} className="animate-spin text-[#A8C7FA]" />
                 Loading scholarship options…
             </div>
         );
@@ -4318,7 +4318,7 @@ function ScholarshipPicker({
         );
     }
     return (
-        <div className="max-h-56 space-y-1.5 overflow-y-auto rounded-xl border border-white/10 bg-slate-950/40 p-2.5 custom-scrollbar">
+        <div className="max-h-56 space-y-1.5 overflow-y-auto rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-2.5 custom-scrollbar">
             {items.map((item) => {
                 const checked = selected.includes(item.id);
                 return (
@@ -4326,7 +4326,7 @@ function ScholarshipPicker({
                         key={item.id}
                         className={`flex cursor-pointer items-center gap-3 rounded-xl p-2.5 transition ${checked
                             ? "border border-violet-400/40 bg-violet-500/15"
-                            : "border border-transparent bg-slate-900/60 hover:bg-white/5"
+                            : "border border-transparent bg-[#282A2C]/80 hover:bg-white/5"
                             }`}
                     >
                         <input
@@ -4339,7 +4339,7 @@ function ScholarshipPicker({
                                         : selected.filter((id) => id !== item.id)
                                 )
                             }
-                            className="h-4 w-4 rounded border-slate-600 bg-slate-900 text-violet-500 focus:ring-violet-500/30"
+                            className="h-4 w-4 rounded border-slate-600 bg-[#282A2C] text-violet-500 focus:ring-violet-500/30"
                         />
                         <div className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-semibold text-slate-100">

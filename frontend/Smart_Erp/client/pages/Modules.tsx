@@ -48,8 +48,8 @@ const modules: ModuleItem[] = [
         href: "/modules/academic-administration",
         category: "Academic",
         icon: GraduationCap,
-        accent: "from-cyan-400 to-blue-500",
-        iconBg: "border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300",
+        accent: "from-[#A8C7FA] to-[#8AB4F8]",
+        iconBg: "border-[#A8C7FA]/25 bg-[#A8C7FA]/[0.08] text-[#A8C7FA]",
         highlights: [
             "Academic year organization",
             "Course and section structure",
@@ -181,7 +181,7 @@ export default function Modules() {
     }, [search, activeCategory]);
 
     return (
-        <div className="min-h-screen overflow-hidden bg-[#070b16] text-slate-100">
+        <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
             <LandingHeader />
 
             <main>
@@ -199,7 +199,7 @@ export default function Modules() {
                         transition={{ duration: 0.65, ease: "easeOut" }}
                         className="mx-auto max-w-5xl text-center"
                     >
-                        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-4 py-2 text-xs font-semibold uppercase tracking-[0.17em] text-cyan-300">
+                        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/25 bg-[#A8C7FA]/[0.06] px-4 py-2 text-xs font-semibold uppercase tracking-[0.17em] text-[#A8C7FA]">
                             <Sparkles size={14} />
                             Explore the Smart ERP ecosystem
                         </div>
@@ -220,7 +220,7 @@ export default function Modules() {
                         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                             <a
                                 href="#module-directory"
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-500/20 sm:w-auto"
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-500/20 sm:w-auto"
                             >
                                 Explore all modules
                                 <ArrowRight size={16} />
@@ -252,7 +252,7 @@ export default function Modules() {
                                     }}
                                     className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 backdrop-blur-xl sm:p-5"
                                 >
-                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/15 bg-cyan-400/[0.07] text-cyan-300">
+                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.07] text-[#A8C7FA]">
                                         <Icon size={20} />
                                     </div>
                                     <div>
@@ -277,7 +277,7 @@ export default function Modules() {
                     <div className="mx-auto max-w-7xl">
                         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
                             <div>
-                                <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                                <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#A8C7FA]">
                                     <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
                                     Module directory
                                 </div>
@@ -310,7 +310,7 @@ export default function Modules() {
                                     onChange={(event) => setSearch(event.target.value)}
                                     placeholder="Search modules or capabilities..."
                                     aria-label="Search ERP modules"
-                                    className="w-full rounded-xl border border-white/[0.09] bg-white/[0.035] py-3.5 pl-11 pr-11 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/40 focus:ring-2 focus:ring-cyan-400/10"
+                                    className="w-full rounded-xl border border-white/[0.09] bg-white/[0.035] py-3.5 pl-11 pr-11 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-[#A8C7FA]/40 focus:ring-2 focus:ring-cyan-400/10"
                                 />
                                 {search && (
                                     <button
@@ -339,7 +339,7 @@ export default function Modules() {
                                             aria-pressed={selected}
                                             onClick={() => setActiveCategory(category)}
                                             className={`shrink-0 rounded-xl border px-4 py-3 text-xs font-medium transition duration-200 ${selected
-                                                    ? "border-cyan-400/25 bg-cyan-400/[0.1] text-cyan-200"
+                                                    ? "border-[#A8C7FA]/30 bg-[#A8C7FA]/[0.1] text-[#C2E7FF]"
                                                     : "border-white/[0.08] bg-white/[0.025] text-slate-400 hover:border-white/[0.16] hover:text-white"
                                                 }`}
                                         >
@@ -411,7 +411,7 @@ export default function Modules() {
                                                     >
                                                         <CheckCircle2
                                                             size={14}
-                                                            className="shrink-0 text-cyan-300/80"
+                                                            className="shrink-0 text-[#A8C7FA]/80"
                                                         />
                                                         {highlight}
                                                     </div>
@@ -421,10 +421,10 @@ export default function Modules() {
                                             <div className="relative mt-auto pt-7">
                                                 <Link
                                                     to={module.href}
-                                                    className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 text-sm font-medium text-white transition group-hover:border-cyan-400/20 group-hover:bg-cyan-400/[0.05]"
+                                                    className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 text-sm font-medium text-white transition group-hover:border-[#A8C7FA]/25 group-hover:bg-[#A8C7FA]/[0.05]"
                                                 >
                                                     Explore module
-                                                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.05] text-slate-400 transition group-hover:bg-cyan-400/10 group-hover:text-cyan-300">
+                                                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/[0.05] text-slate-400 transition group-hover:bg-[#004A77]/45 group-hover:text-[#A8C7FA]">
                                                         <ChevronRight size={16} />
                                                     </span>
                                                 </Link>
@@ -451,7 +451,7 @@ export default function Modules() {
                                         setSearch("");
                                         setActiveCategory("All Modules");
                                     }}
-                                    className="mt-5 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.07] px-4 py-2.5 text-sm font-medium text-cyan-200 transition hover:bg-cyan-400/[0.12]"
+                                    className="mt-5 rounded-xl border border-[#A8C7FA]/25 bg-[#A8C7FA]/[0.07] px-4 py-2.5 text-sm font-medium text-[#C2E7FF] transition hover:bg-[#A8C7FA]/[0.12]"
                                 >
                                     Clear filters
                                 </button>
@@ -478,7 +478,7 @@ export default function Modules() {
 
                         <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
                             <div className="max-w-2xl">
-                                <div className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-cyan-300">
+                                <div className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-[#A8C7FA]">
                                     <BookOpen size={18} />
                                     One platform. Connected workflows.
                                 </div>
@@ -494,7 +494,7 @@ export default function Modules() {
                             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                                 <Link
                                     to="/book-demo"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-5 py-3.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
                                 >
                                     Book a demo
                                     <ArrowRight size={16} />

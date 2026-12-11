@@ -77,7 +77,7 @@ export default function Header() {
 
   const navLinkClass = (href: string) =>
     `relative whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${isRouteActive(location.pathname, href)
-      ? 'text-cyan-300'
+      ? 'text-[#A8C7FA]'
       : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
     }`;
 
@@ -119,7 +119,7 @@ export default function Header() {
         duration: reduceMotion ? 0 : 0.4,
         ease: 'easeOut',
       }}
-      className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#080c18]/95 text-white shadow-lg shadow-black/10 backdrop-blur-2xl"
+      className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#1B1C1E]/95 text-white shadow-lg shadow-black/10 backdrop-blur-2xl"
     >
       <nav
         aria-label="Main navigation"
@@ -143,7 +143,7 @@ export default function Header() {
                 ? undefined
                 : { scale: 0.96 }
             }
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-cyan-300/25 bg-gradient-to-br from-cyan-400 to-indigo-600 shadow-lg shadow-cyan-500/20 sm:h-11 sm:w-11"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-cyan-300/25 bg-gradient-to-br from-[#A8C7FA] to-indigo-600 shadow-lg shadow-cyan-500/20 sm:h-11 sm:w-11"
           >
             <Layers3
               size={23}
@@ -154,7 +154,7 @@ export default function Header() {
 
           <span className="flex min-w-0 flex-col">
             <span className="whitespace-nowrap text-base font-bold tracking-tight text-white sm:text-lg">
-              Smart <span className="text-cyan-400">ERP</span>
+              Smart <span className="text-[#A8C7FA]">ERP</span>
             </span>
 
             <span className="hidden text-[9px] font-medium uppercase tracking-[0.16em] text-slate-500 sm:block lg:tracking-[0.2em]">
@@ -183,7 +183,7 @@ export default function Header() {
                 {active && (
                   <motion.span
                     layoutId="smart-erp-nav-indicator"
-                    className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400"
+                    className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-gradient-to-r from-[#A8C7FA] to-indigo-400"
                     transition={{
                       type: 'spring',
                       stiffness: 380,
@@ -215,7 +215,7 @@ export default function Header() {
               }}
               className={`inline-flex items-center gap-1 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${isRouteActive(location.pathname, '/modules') ||
                   modulesOpen
-                  ? 'text-cyan-300'
+                  ? 'text-[#A8C7FA]'
                   : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
                 }`}
             >
@@ -248,10 +248,10 @@ export default function Header() {
                   transition={{
                     duration: reduceMotion ? 0 : 0.18,
                   }}
-                  className="absolute left-1/2 top-full z-50 mt-3 w-[min(380px,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#0b1220] p-3 shadow-2xl shadow-black/40 backdrop-blur-2xl"
+                  className="absolute left-1/2 top-full z-50 mt-3 w-[min(380px,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#1E1F20] p-3 shadow-2xl shadow-black/40 backdrop-blur-2xl"
                 >
                   <div className="mb-2 px-3 py-2">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A8C7FA]">
                       ERP Modules
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
@@ -265,10 +265,10 @@ export default function Header() {
                         key={item.href}
                         to={item.href}
                         onClick={() => setModulesOpen(false)}
-                        className="group flex items-start justify-between gap-3 rounded-xl border border-transparent px-3 py-3 transition-all hover:border-cyan-400/15 hover:bg-cyan-400/[0.05]"
+                        className="group flex items-start justify-between gap-3 rounded-xl border border-transparent px-3 py-3 transition-all hover:border-[#A8C7FA]/20 hover:bg-[#A8C7FA]/[0.05]"
                       >
                         <span>
-                          <span className="block text-sm font-medium text-slate-200 group-hover:text-cyan-200">
+                          <span className="block text-sm font-medium text-slate-200 group-hover:text-[#C2E7FF]">
                             {item.label}
                           </span>
 
@@ -279,7 +279,7 @@ export default function Header() {
 
                         <ChevronRight
                           size={16}
-                          className="mt-0.5 shrink-0 text-slate-600 transition-transform group-hover:translate-x-0.5 group-hover:text-cyan-300"
+                          className="mt-0.5 shrink-0 text-slate-600 transition-transform group-hover:translate-x-0.5 group-hover:text-[#A8C7FA]"
                         />
                       </Link>
                     ))}
@@ -288,7 +288,7 @@ export default function Header() {
                   <Link
                     to="/modules"
                     onClick={() => setModulesOpen(false)}
-                    className="mt-2 flex items-center justify-between rounded-xl border-t border-white/[0.07] px-3 py-3 text-sm font-semibold text-cyan-300 hover:text-cyan-200"
+                    className="mt-2 flex items-center justify-between rounded-xl border-t border-white/[0.07] px-3 py-3 text-sm font-semibold text-[#A8C7FA] hover:text-[#C2E7FF]"
                   >
                     Explore all modules
                     <ArrowUpRight size={16} />
@@ -316,7 +316,7 @@ export default function Header() {
                 {active && (
                   <motion.span
                     layoutId="smart-erp-nav-indicator"
-                    className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400"
+                    className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-gradient-to-r from-[#A8C7FA] to-indigo-400"
                     transition={{
                       type: 'spring',
                       stiffness: 380,
@@ -340,7 +340,7 @@ export default function Header() {
 
           <Link
             to="/login"
-            className="rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/[0.05] hover:text-cyan-300"
+            className="rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-all duration-300 hover:border-[#A8C7FA]/40 hover:bg-white/[0.05] hover:text-[#A8C7FA]"
           >
             Login
           </Link>
@@ -375,7 +375,7 @@ export default function Header() {
           }
           aria-expanded={isOpen}
           aria-controls="smart-erp-mobile-navigation"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition-colors hover:border-cyan-400/30 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 lg:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition-colors hover:border-[#A8C7FA]/35 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 lg:hidden"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -410,7 +410,7 @@ export default function Header() {
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="overflow-hidden border-t border-white/[0.07] bg-[#0b1020]/[0.98] backdrop-blur-2xl lg:hidden"
+            className="overflow-hidden border-t border-white/[0.07] bg-[#1E1F20]/[0.98] backdrop-blur-2xl lg:hidden"
           >
             <motion.div className="mx-auto max-h-[calc(100dvh-72px)] max-w-7xl space-y-1 overflow-y-auto px-4 py-4 sm:px-6">
               {primaryLinks.slice(0, 3).map((item) => {
@@ -429,7 +429,7 @@ export default function Header() {
                       onClick={closeMenu}
                       aria-current={active ? 'page' : undefined}
                       className={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-sm font-medium transition-all ${active
-                          ? 'border-cyan-400/15 bg-cyan-400/[0.08] text-cyan-300'
+                          ? 'border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.08] text-[#A8C7FA]'
                           : 'border-transparent text-slate-300 hover:bg-white/[0.05] hover:text-white'
                         }`}
                     >
@@ -438,7 +438,7 @@ export default function Header() {
                         size={17}
                         className={
                           active
-                            ? 'text-cyan-400'
+                            ? 'text-[#A8C7FA]'
                             : 'text-slate-500'
                         }
                       />
@@ -484,7 +484,7 @@ export default function Header() {
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="ml-3 space-y-1 border-l border-cyan-400/20 py-2 pl-3">
+                      <div className="ml-3 space-y-1 border-l border-[#A8C7FA]/25 py-2 pl-3">
                         {moduleLinks.map((item) => (
                           <Link
                             key={item.href}
@@ -504,7 +504,7 @@ export default function Header() {
                         <Link
                           to="/modules"
                           onClick={closeMenu}
-                          className="flex items-center gap-2 px-3 py-2.5 text-sm font-semibold text-cyan-300"
+                          className="flex items-center gap-2 px-3 py-2.5 text-sm font-semibold text-[#A8C7FA]"
                         >
                           All modules
                           <ArrowUpRight size={15} />
@@ -531,7 +531,7 @@ export default function Header() {
                       onClick={closeMenu}
                       aria-current={active ? 'page' : undefined}
                       className={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-sm font-medium transition-all ${active
-                          ? 'border-cyan-400/15 bg-cyan-400/[0.08] text-cyan-300'
+                          ? 'border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.08] text-[#A8C7FA]'
                           : 'border-transparent text-slate-300 hover:bg-white/[0.05] hover:text-white'
                         }`}
                     >

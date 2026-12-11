@@ -88,22 +88,22 @@ export default function HODDashboard() {
 
             {/* KPI Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-amber-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-amber-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <span className="text-xs font-medium text-slate-400">Department Faculty</span>
                     <p className="mt-3 text-2xl font-bold text-white">42</p>
                     <p className="mt-1 text-[11px] text-emerald-400">100% Assigned to Sections</p>
                 </div>
-                <div className="rounded-2xl border border-cyan-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-[#A8C7FA]/25 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <span className="text-xs font-medium text-slate-400">Today's Lectures</span>
                     <p className="mt-3 text-2xl font-bold text-white">38</p>
-                    <p className="mt-1 text-[11px] text-cyan-300">0 Timetable Conflicts</p>
+                    <p className="mt-1 text-[11px] text-[#A8C7FA]">0 Timetable Conflicts</p>
                 </div>
-                <div className="rounded-2xl border border-rose-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-rose-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <span className="text-xs font-medium text-slate-400">Attendance Risk (&lt;75%)</span>
                     <p className="mt-3 text-2xl font-bold text-white">14</p>
                     <p className="mt-1 text-[11px] text-rose-300">Students Flagged for Mentor Review</p>
                 </div>
-                <div className="rounded-2xl border border-emerald-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-emerald-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <span className="text-xs font-medium text-slate-400">Syllabus Completion</span>
                     <p className="mt-3 text-2xl font-bold text-white">89%</p>
                     <p className="mt-1 text-[11px] text-emerald-300">Mid-term targets met</p>
@@ -111,7 +111,7 @@ export default function HODDashboard() {
             </div>
 
             {/* Faculty Workload Table */}
-            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 backdrop-blur-xl space-y-4">
+            <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-5 backdrop-blur-xl space-y-4">
                 <h3 className="text-sm font-bold text-white">Faculty Workload Distribution</h3>
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs text-slate-300">
@@ -128,14 +128,14 @@ export default function HODDashboard() {
                                 <tr key={i} className="hover:bg-white/[0.02]">
                                     <td className="py-3 font-medium text-white">{f.name}</td>
                                     <td className="py-3 text-slate-400">{f.subjects}</td>
-                                    <td className="py-3 font-semibold text-cyan-300">{f.hours}</td>
+                                    <td className="py-3 font-semibold text-[#A8C7FA]">{f.hours}</td>
                                     <td className="py-3 text-right">
                                         <span className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-semibold ${
                                             f.status === "NORMAL"
                                                 ? "border border-emerald-400/30 bg-emerald-500/15 text-emerald-300"
                                                 : f.status === "OVERLOAD"
                                                 ? "border border-rose-400/30 bg-rose-500/15 text-rose-300"
-                                                : "border border-cyan-400/30 bg-cyan-500/15 text-cyan-300"
+                                                : "border border-[#A8C7FA]/35 bg-cyan-500/15 text-[#A8C7FA]"
                                         }`}>
                                             {f.status}
                                         </span>

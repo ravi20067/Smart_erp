@@ -194,7 +194,7 @@ function EntryTypeBadge({ type }: { type: TimetableEntryType }) {
         case "THEORY":
         default:
             return (
-                <span className="rounded bg-cyan-500/15 border border-cyan-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300">
+                <span className="rounded bg-cyan-500/15 border border-cyan-500/30 px-1.5 py-0.5 text-[10px] font-semibold text-[#A8C7FA]">
                     THEORY
                 </span>
             );
@@ -848,10 +848,10 @@ export default function TimetableBuilderPage() {
                 )}
 
                 {/* Top Selector Panel */}
-                <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-wrap items-center gap-3">
                         {/* Scope Toggle */}
-                        <div className="flex items-center rounded-xl border border-white/10 bg-slate-950/60 p-1">
+                        <div className="flex items-center rounded-xl border border-white/10 bg-[#282A2C]/90 p-1">
                             <button
                                 type="button"
                                 onClick={() => setScope("SECTION")}
@@ -882,7 +882,7 @@ export default function TimetableBuilderPage() {
                                 aria-label="Select Section"
                                 value={selectedSectionId}
                                 onChange={(e) => setSelectedSectionId(Number(e.target.value) || "")}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-sky-400 focus:outline-none"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-sky-400 focus:outline-none"
                             >
                                 <option value="">Select Section...</option>
                                 {sections.map((s) => (
@@ -901,7 +901,7 @@ export default function TimetableBuilderPage() {
                                     aria-label="Select Specialization Section Group"
                                     value={selectedGroupId}
                                     onChange={(e) => setSelectedGroupId(Number(e.target.value) || "")}
-                                    className="w-full appearance-none rounded-xl border border-purple-400/30 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                    className="w-full appearance-none rounded-xl border border-purple-400/30 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-purple-400 focus:outline-none"
                                 >
                                     {availableGroups.length === 0 ? (
                                         <option value="">No specialization groups in section</option>
@@ -931,7 +931,7 @@ export default function TimetableBuilderPage() {
                                 value={selectedVersionId || ""}
                                 onChange={(e) => setSelectedVersionId(Number(e.target.value) || null)}
                                 disabled={versions.length === 0}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-sky-400 focus:outline-none disabled:opacity-50"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-sky-400 focus:outline-none disabled:opacity-50"
                             >
                                 {versions.length === 0 ? (
                                     <option value="">No versions found</option>
@@ -966,7 +966,7 @@ export default function TimetableBuilderPage() {
 
                 {/* Active Version Info Card */}
                 {activeVersion && (
-                    <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 backdrop-blur-md">
+                    <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-4 backdrop-blur-md">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex items-center gap-3">
                                 <div>
@@ -986,7 +986,7 @@ export default function TimetableBuilderPage() {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
-                                <div className="rounded-lg border border-white/5 bg-slate-950/40 px-3 py-1.5">
+                                <div className="rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-3 py-1.5">
                                     <span className="text-slate-500">Effective: </span>
                                     <span className="font-semibold text-slate-200">
                                         {activeVersion.effectiveFrom}
@@ -997,7 +997,7 @@ export default function TimetableBuilderPage() {
                                         </span>
                                     )}
                                 </div>
-                                <div className="rounded-lg border border-white/5 bg-slate-950/40 px-3 py-1.5">
+                                <div className="rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-3 py-1.5">
                                     <span className="text-slate-500">Allocated Slots: </span>
                                     <span className="font-bold text-sky-400">
                                         {activeVersion.entries.length} slots
@@ -1010,7 +1010,7 @@ export default function TimetableBuilderPage() {
 
                 {/* Weekly Matrix Grid */}
                 {!activeVersion ? (
-                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-center text-slate-400">
+                    <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#282A2C]/40 p-8 text-center text-slate-400">
                         <CalendarRange size={40} className="text-slate-600" />
                         <p className="mt-3 text-base font-semibold text-slate-200">
                             No timetable versions for this {scope.toLowerCase().replace(/_/g, " ")}
@@ -1027,9 +1027,9 @@ export default function TimetableBuilderPage() {
                         </button>
                     </div>
                 ) : (
-                    <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/80 shadow-2xl backdrop-blur-md">
+                    <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#282A2C]/90 shadow-2xl backdrop-blur-md">
                         <table className="w-full min-w-[980px] border-collapse text-left text-xs">
-                            <thead className="bg-slate-950/80 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                            <thead className="bg-[#1E1F20]/90 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                                 <tr>
                                     <th className="w-40 border-b border-white/10 px-4 py-3">
                                         Period / Bell Timing
@@ -1054,7 +1054,7 @@ export default function TimetableBuilderPage() {
                                     return (
                                         <tr
                                             key={period.sequenceNumber}
-                                            className={isBreak ? "bg-slate-950/40" : "hover:bg-white/[0.02]"}
+                                            className={isBreak ? "bg-[#1B1C1E]/40" : "hover:bg-white/[0.02]"}
                                         >
                                             {/* Left period header */}
                                             <td className="px-4 py-3 align-top">
@@ -1133,7 +1133,7 @@ export default function TimetableBuilderPage() {
                                                                 )}
                                                             </div>
                                                         ) : (
-                                                            <div className="flex h-full min-h-[72px] items-center justify-center rounded-xl border border-dashed border-white/5 bg-slate-950/20 text-[11px] text-slate-600">
+                                                            <div className="flex h-full min-h-[72px] items-center justify-center rounded-xl border border-dashed border-white/5 bg-[#1B1C1E]/20 text-[11px] text-slate-600">
                                                                 <span>Free Slot</span>
                                                             </div>
                                                         )}
@@ -1156,14 +1156,14 @@ export default function TimetableBuilderPage() {
                 createPortal(
                     <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
                         <div
-                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+                            className="absolute inset-0 bg-[#1E1F20]/90 backdrop-blur-sm"
                             onClick={() => setIsCreateModalOpen(false)}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl"
+                            className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl"
                         >
                             <header className="flex items-start justify-between border-b border-white/10 bg-gradient-to-r from-slate-900 via-slate-900 to-sky-950/40 p-5">
                                 <div className="flex items-center gap-3">
@@ -1201,7 +1201,7 @@ export default function TimetableBuilderPage() {
                                                 onChange={(e) =>
                                                     setCreateForm((prev) => ({ ...prev, name: e.target.value }))
                                                 }
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
                                             />
                                             <FieldError>{createErrors.name}</FieldError>
                                         </div>
@@ -1219,7 +1219,7 @@ export default function TimetableBuilderPage() {
                                                             baseTimeTableId: Number(e.target.value) || "",
                                                         }))
                                                     }
-                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 pr-8 text-xs text-white focus:border-sky-400 focus:outline-none"
+                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 pr-8 text-xs text-white focus:border-sky-400 focus:outline-none"
                                                 >
                                                     <option value="">Select Base Template...</option>
                                                     {baseTemplates.map((b) => (
@@ -1249,7 +1249,7 @@ export default function TimetableBuilderPage() {
                                                                 entries: [],
                                                             }))
                                                         }
-                                                        className="w-40 appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
+                                                        className="w-40 appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
                                                     >
                                                         <option value="SECTION">Section (Core)</option>
                                                         <option value="SECTION_GROUP">Group (Spec.)</option>
@@ -1264,7 +1264,7 @@ export default function TimetableBuilderPage() {
                                                                 entries: [],
                                                             }))
                                                         }
-                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
+                                                        className="w-full appearance-none rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
                                                     >
                                                         <option value="">Select Section...</option>
                                                         {sections.map((s) => (
@@ -1285,7 +1285,7 @@ export default function TimetableBuilderPage() {
                                                                     entries: [],
                                                                 }))
                                                             }
-                                                            className="w-full appearance-none rounded-xl border border-purple-400/30 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
+                                                            className="w-full appearance-none rounded-xl border border-purple-400/30 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-purple-400 focus:outline-none"
                                                         >
                                                             <option value="">Select Section Group (Specialization)...</option>
                                                             {createAvailableGroups.map((g) => (
@@ -1316,7 +1316,7 @@ export default function TimetableBuilderPage() {
                                                         effectiveFrom: e.target.value,
                                                     }))
                                                 }
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
+                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
                                             />
                                             <FieldError>{createErrors.effectiveFrom}</FieldError>
                                         </div>
@@ -1334,7 +1334,7 @@ export default function TimetableBuilderPage() {
                                                         effectiveUntil: e.target.value,
                                                     }))
                                                 }
-                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
+                                                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
                                             />
                                         </div>
                                     </div>
@@ -1355,9 +1355,9 @@ export default function TimetableBuilderPage() {
                                         <FieldError>{createErrors.entries}</FieldError>
 
                                         {createBaseTemplate ? (
-                                            <div className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/50">
+                                            <div className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-[#282A2C]/80">
                                                 <table className="w-full min-w-[850px] border-collapse text-xs">
-                                                    <thead className="bg-slate-950 text-slate-400 uppercase text-[11px]">
+                                                    <thead className="bg-[#1B1C1E] text-slate-400 uppercase text-[11px]">
                                                         <tr>
                                                             <th className="px-3 py-2 text-left">Period</th>
                                                             {DISPLAY_WEEK_DAYS.map((day) => (
@@ -1394,7 +1394,7 @@ export default function TimetableBuilderPage() {
                                                                             return (
                                                                                 <td
                                                                                     key={day}
-                                                                                    className="border-l border-white/5 bg-slate-950/60 p-2 text-center text-[10px] text-slate-500 font-semibold"
+                                                                                    className="border-l border-white/5 bg-[#282A2C]/90 p-2 text-center text-[10px] text-slate-500 font-semibold"
                                                                                 >
                                                                                     {period.periodType}
                                                                                 </td>
@@ -1440,7 +1440,7 @@ export default function TimetableBuilderPage() {
                                     </div>
                                 </div>
 
-                                <footer className="flex items-center justify-end gap-3 border-t border-white/10 bg-slate-900/90 p-4">
+                                <footer className="flex items-center justify-end gap-3 border-t border-white/10 bg-[#282A2C]/90 p-4">
                                     <button
                                         type="button"
                                         onClick={() => setIsCreateModalOpen(false)}
@@ -1451,7 +1451,7 @@ export default function TimetableBuilderPage() {
                                     <button
                                         type="submit"
                                         disabled={busy}
-                                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-sky-500/20 hover:brightness-110 disabled:opacity-50"
+                                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-[#8AB4F8] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-sky-500/20 hover:brightness-110 disabled:opacity-50"
                                     >
                                         {busy ? (
                                             <>
@@ -1480,13 +1480,13 @@ export default function TimetableBuilderPage() {
                 createPortal(
                     <div className="fixed inset-0 z-[250] flex items-center justify-center p-3">
                         <div
-                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+                            className="absolute inset-0 bg-[#1E1F20]/90 backdrop-blur-sm"
                             onClick={() => setActiveSlotTarget(null)}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-slate-900 p-5 shadow-2xl space-y-4"
+                            className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] p-5 shadow-2xl space-y-4"
                         >
                             <div className="flex items-start justify-between border-b border-white/10 pb-3">
                                 <div>
@@ -1541,7 +1541,7 @@ export default function TimetableBuilderPage() {
                                                     prev.teacherEnrollmentId,
                                             }));
                                         }}
-                                        className="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white focus:border-sky-400 focus:outline-none"
+                                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#1B1C1E] px-3 py-2 text-white focus:border-sky-400 focus:outline-none"
                                     >
                                         <option value="">Select Subject...</option>
                                         {scopedSubjects.map((s) => (
@@ -1567,7 +1567,7 @@ export default function TimetableBuilderPage() {
                                                 teacherEnrollmentId: Number(e.target.value) || "",
                                             }))
                                         }
-                                        className="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white focus:border-sky-400 focus:outline-none"
+                                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#1B1C1E] px-3 py-2 text-white focus:border-sky-400 focus:outline-none"
                                     >
                                         <option value="">Select Teacher...</option>
                                         {teachers.map((t) => (
@@ -1577,7 +1577,7 @@ export default function TimetableBuilderPage() {
                                         ))}
                                     </select>
                                     {existingTeacherForSelectedSubject && (
-                                        <p className="mt-1 text-[11px] text-cyan-300">
+                                        <p className="mt-1 text-[11px] text-[#A8C7FA]">
                                             Single-teacher rule: {teacherMap.get(existingTeacherForSelectedSubject) || `#${existingTeacherForSelectedSubject}`} teaches this subject in this version.
                                         </p>
                                     )}
@@ -1599,7 +1599,7 @@ export default function TimetableBuilderPage() {
                                                     roomId: Number(e.target.value) || "",
                                                 }))
                                             }
-                                            className="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white focus:border-sky-400 focus:outline-none"
+                                            className="mt-1 w-full rounded-lg border border-white/10 bg-[#1B1C1E] px-3 py-2 text-white focus:border-sky-400 focus:outline-none"
                                         >
                                             <option value="">Select Room...</option>
                                             {rooms.map((r) => (
@@ -1620,7 +1620,7 @@ export default function TimetableBuilderPage() {
                                                     entryType: e.target.value as TimetableEntryType,
                                                 }))
                                             }
-                                            className="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white focus:border-sky-400 focus:outline-none"
+                                            className="mt-1 w-full rounded-lg border border-white/10 bg-[#1B1C1E] px-3 py-2 text-white focus:border-sky-400 focus:outline-none"
                                         >
                                             {TIMETABLE_ENTRY_TYPES.map((t) => (
                                                 <option key={t} value={t}>
@@ -1645,7 +1645,7 @@ export default function TimetableBuilderPage() {
                                                         assignTwoPeriods: e.target.checked,
                                                     }))
                                                 }
-                                                className="rounded border-white/20 bg-slate-950"
+                                                className="rounded border-white/20 bg-[#1B1C1E]"
                                             />
                                             <span>Allocate 2 consecutive periods (Practical / Lab block)</span>
                                         </label>
@@ -1666,7 +1666,7 @@ export default function TimetableBuilderPage() {
                                         onChange={(e) =>
                                             setSlotAssignment((prev) => ({ ...prev, remarks: e.target.value }))
                                         }
-                                        className="mt-1 w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
+                                        className="mt-1 w-full rounded-lg border border-white/10 bg-[#1B1C1E] px-3 py-2 text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none"
                                     />
                                 </div>
                             </div>
@@ -1710,13 +1710,13 @@ export default function TimetableBuilderPage() {
                 createPortal(
                     <div className="fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-6">
                         <div
-                            className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
+                            className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-sm"
                             onClick={() => !isAutoGenerating && setIsAutoGenModalOpen(false)}
                         />
                         <motion.div
                             initial={{ opacity: 0, scale: 0.96, y: 12 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
-                            className="relative z-10 w-full max-w-lg rounded-2xl border border-white/10 bg-slate-900 p-6 shadow-2xl space-y-5"
+                            className="relative z-10 w-full max-w-lg rounded-2xl border border-white/10 bg-[#282A2C] p-6 shadow-2xl space-y-5"
                         >
                             <div className="flex items-start justify-between border-b border-white/10 pb-3">
                                 <div className="flex items-center gap-3">
@@ -1760,7 +1760,7 @@ export default function TimetableBuilderPage() {
                                         required
                                         value={autoGenForm.name}
                                         onChange={(e) => setAutoGenForm((p) => ({ ...p, name: e.target.value }))}
-                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none"
+                                        className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none"
                                     />
                                 </div>
 
@@ -1775,7 +1775,7 @@ export default function TimetableBuilderPage() {
                                                     baseTimeTableId: Number(e.target.value) || "",
                                                 }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none"
                                         >
                                             {baseTemplates.map((b) => (
                                                 <option key={b.id} value={b.id}>
@@ -1793,7 +1793,7 @@ export default function TimetableBuilderPage() {
                                             onChange={(e) =>
                                                 setAutoGenForm((p) => ({ ...p, effectiveFrom: e.target.value }))
                                             }
-                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none"
+                                            className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1E1F20]/85 px-3 py-2 text-white focus:border-emerald-400 focus:outline-none"
                                         />
                                     </div>
                                 </div>
@@ -1805,7 +1805,7 @@ export default function TimetableBuilderPage() {
                                         onChange={(e) =>
                                             setAutoGenForm((p) => ({ ...p, publishImmediately: e.target.checked }))
                                         }
-                                        className="rounded border-white/20 bg-slate-950"
+                                        className="rounded border-white/20 bg-[#1B1C1E]"
                                     />
                                     <span>Publish generated version immediately</span>
                                 </label>

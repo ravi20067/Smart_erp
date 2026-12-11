@@ -78,7 +78,7 @@ export default function Footer() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-white/[0.08] bg-[#070b14] text-slate-300">
+    <footer className="relative isolate overflow-hidden border-t border-white/[0.08] bg-[#1B1C1E] text-slate-300">
       {/* Ambient background */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -left-40 top-0 h-80 w-80 rounded-full bg-cyan-500/[0.07] blur-[110px]" />
@@ -96,12 +96,12 @@ export default function Footer() {
         {/* Top CTA panel */}
         <motion.div
           variants={itemVariants}
-          className="relative mb-14 overflow-hidden rounded-2xl border border-cyan-400/15 bg-gradient-to-br from-cyan-400/[0.08] via-slate-900/70 to-indigo-500/[0.10] p-6 shadow-xl shadow-black/10 backdrop-blur-xl sm:p-8 lg:mb-16 lg:flex lg:items-center lg:justify-between lg:gap-8 lg:p-10"
+          className="relative mb-14 overflow-hidden rounded-2xl border border-[#A8C7FA]/20 bg-gradient-to-br from-[#A8C7FA]/[0.08] via-slate-900/70 to-indigo-500/[0.10] p-6 shadow-xl shadow-black/10 backdrop-blur-xl sm:p-8 lg:mb-16 lg:flex lg:items-center lg:justify-between lg:gap-8 lg:p-10"
         >
-          <div className="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full bg-cyan-400/[0.08] blur-3xl" />
+          <div className="pointer-events-none absolute -right-10 -top-20 h-48 w-48 rounded-full bg-[#A8C7FA]/[0.08] blur-3xl" />
 
           <div className="relative max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-3 py-1.5 text-xs font-semibold text-cyan-300">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/25 bg-cyan-300/[0.07] px-3 py-1.5 text-xs font-semibold text-[#A8C7FA]">
               <Sparkles size={14} />
               Simplify Institution Management
             </div>
@@ -119,7 +119,7 @@ export default function Footer() {
           <div className="relative mt-6 flex shrink-0 flex-col gap-3 sm:flex-row lg:mt-0">
             <Link
               to="/features"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-slate-200 transition-all duration-300 hover:border-cyan-300/30 hover:bg-white/[0.07] hover:text-cyan-200"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-slate-200 transition-all duration-300 hover:border-[#A8C7FA]/35 hover:bg-white/[0.07] hover:text-[#C2E7FF]"
             >
               Explore Features
             </Link>
@@ -152,13 +152,13 @@ export default function Footer() {
                     ? undefined
                     : { rotate: -4, scale: 1.05 }
                 }
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/20 bg-gradient-to-br from-cyan-400 to-indigo-600 text-white shadow-lg shadow-cyan-500/15"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#A8C7FA]/25 bg-gradient-to-br from-[#A8C7FA] to-indigo-600 text-white shadow-lg shadow-cyan-500/15"
               >
                 <Layers3 size={23} />
               </motion.span>
 
               <span className="text-xl font-bold tracking-tight text-white">
-                Smart <span className="text-cyan-400">ERP</span>
+                Smart <span className="text-[#A8C7FA]">ERP</span>
               </span>
             </Link>
 
@@ -171,7 +171,7 @@ export default function Footer() {
             <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
               <ShieldCheck
                 size={19}
-                className="mt-0.5 shrink-0 text-cyan-300"
+                className="mt-0.5 shrink-0 text-[#A8C7FA]"
               />
               <p className="text-xs leading-6 text-slate-400">
                 Role-based access and controlled workflows are part of
@@ -197,7 +197,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       to={link.href}
-                      className="group inline-flex max-w-full items-center gap-2 text-sm text-slate-400 transition-colors duration-200 hover:text-cyan-300"
+                      className="group inline-flex max-w-full items-center gap-2 text-sm text-slate-400 transition-colors duration-200 hover:text-[#A8C7FA]"
                     >
                       <span>{link.label}</span>
                       <ChevronRight
@@ -222,7 +222,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     to={link.href}
-                    className="group inline-flex max-w-full items-center gap-2 text-sm text-slate-400 transition-colors duration-200 hover:text-cyan-300"
+                    className="group inline-flex max-w-full items-center gap-2 text-sm text-slate-400 transition-colors duration-200 hover:text-[#A8C7FA]"
                   >
                     <span>{link.label}</span>
                     <ChevronRight
@@ -236,7 +236,7 @@ export default function Footer() {
 
             <Link
               to="/contact"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition-colors hover:text-[#C2E7FF]"
             >
               <MessageCircle size={17} />
               Talk to our team
@@ -254,20 +254,20 @@ export default function Footer() {
             to="/contact"
             className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-white/[0.035]"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/15 bg-cyan-300/[0.06] text-cyan-300">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/20 bg-cyan-300/[0.06] text-[#A8C7FA]">
               <Mail size={18} />
             </span>
             <span>
               <span className="block text-xs text-slate-500">
                 General inquiries
               </span>
-              <span className="mt-1 block text-sm font-medium text-slate-200 group-hover:text-cyan-300">
+              <span className="mt-1 block text-sm font-medium text-slate-200 group-hover:text-[#A8C7FA]">
                 Contact our team
               </span>
             </span>
             <ArrowUpRight
               size={15}
-              className="ml-auto text-slate-600 transition-colors group-hover:text-cyan-300"
+              className="ml-auto text-slate-600 transition-colors group-hover:text-[#A8C7FA]"
             />
           </Link>
 
@@ -331,7 +331,7 @@ export default function Footer() {
               <Link
                 key={link.href}
                 to={link.href}
-                className="text-xs text-slate-500 transition-colors hover:text-cyan-300 sm:text-sm"
+                className="text-xs text-slate-500 transition-colors hover:text-[#A8C7FA] sm:text-sm"
               >
                 {link.label}
               </Link>

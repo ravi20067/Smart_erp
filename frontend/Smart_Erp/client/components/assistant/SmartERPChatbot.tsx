@@ -189,7 +189,7 @@ export default function SmartERPChatbot({
                 onClick={() => setIsOpen((current) => !current)}
                 whileHover={reduceMotion ? undefined : { scale: 1.04 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.96 }}
-                className="fixed bottom-5 right-5 z-[100] flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-cyan-400 to-blue-500 text-slate-950 shadow-[0_12px_40px_rgba(34,211,238,0.24)] outline-none transition-shadow hover:shadow-[0_14px_45px_rgba(34,211,238,0.34)] focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070b16] sm:bottom-6 sm:right-6"
+                className="fixed bottom-5 right-5 z-[100] flex h-14 w-14 items-center justify-center rounded-full bg-[#A8C7FA] text-[#062E6F] shadow-[0_8px_28px_rgba(0,0,0,0.45)] outline-none transition hover:bg-[#C2E7FF] focus-visible:ring-2 focus-visible:ring-[#A8C7FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1B1C1E] sm:bottom-6 sm:right-6"
             >
                 <AnimatePresence mode="wait" initial={false}>
                     {isOpen ? (
@@ -215,7 +215,7 @@ export default function SmartERPChatbot({
                     )}
                 </AnimatePresence>
                 {!isOpen && (
-                    <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#070b16] bg-emerald-400" />
+                    <span className="absolute right-0.5 top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-[#1B1C1E] bg-[#6DD58C]" />
                 )}
             </motion.button>
 
@@ -235,23 +235,21 @@ export default function SmartERPChatbot({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 12, scale: 0.98 }}
                         transition={panelTransition}
-                        className="fixed inset-x-3 bottom-[5.5rem] z-[99] flex h-[min(660px,calc(100dvh-7.5rem))] min-h-[390px] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0b1220]/[0.98] shadow-[0_24px_90px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-24 sm:right-6 sm:h-[min(680px,calc(100dvh-8rem))] sm:w-[400px]"
+                        className="fixed inset-x-3 bottom-[5.5rem] z-[99] flex h-[min(660px,calc(100dvh-7.5rem))] min-h-[390px] flex-col overflow-hidden rounded-3xl border border-white/[0.1] bg-[#1E1F20] shadow-[0_24px_80px_rgba(0,0,0,0.6)] sm:inset-x-auto sm:bottom-24 sm:right-6 sm:h-[min(680px,calc(100dvh-8rem))] sm:w-[400px]"
                     >
                         {/* Header */}
-                        <div className="relative overflow-hidden border-b border-white/[0.08] bg-white/[0.025] px-4 py-4">
-                            <div className="pointer-events-none absolute -right-10 -top-16 h-32 w-32 rounded-full bg-cyan-500/[0.12] blur-3xl" />
-
+                        <div className="relative border-b border-white/[0.08] bg-[#1E1F20] px-4 py-4">
                             <div className="relative flex items-center gap-3">
-                                <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/15 to-violet-500/15 text-cyan-200">
-                                    <Bot size={23} />
-                                    <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-[#0b1220] bg-emerald-400" />
+                                <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#004A77] text-[#C2E7FF]">
+                                    <Bot size={22} />
+                                    <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#1E1F20] bg-[#6DD58C]" />
                                 </div>
 
                                 <div className="min-w-0 flex-1">
-                                    <h2 className="truncate text-sm font-semibold text-white">
+                                    <h2 className="truncate text-sm font-semibold text-[#E3E3E3]">
                                         {title}
                                     </h2>
-                                    <p className="mt-1 truncate text-xs text-slate-400">
+                                    <p className="mt-0.5 truncate text-xs text-[#C4C7C5]">
                                         {subtitle}
                                     </p>
                                 </div>
@@ -261,7 +259,7 @@ export default function SmartERPChatbot({
                                     onClick={handleNewConversation}
                                     title="New conversation"
                                     aria-label="Start a new conversation"
-                                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 transition hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#282A2C] text-[#C4C7C5] transition hover:bg-[#303134] hover:text-[#E3E3E3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A8C7FA]"
                                 >
                                     <Plus size={17} />
                                 </button>
@@ -271,15 +269,15 @@ export default function SmartERPChatbot({
                                     onClick={() => setIsOpen(false)}
                                     title="Minimize assistant"
                                     aria-label="Minimize assistant"
-                                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 transition hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#282A2C] text-[#C4C7C5] transition hover:bg-[#303134] hover:text-[#E3E3E3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A8C7FA]"
                                 >
                                     <Minimize2 size={16} />
                                 </button>
                             </div>
 
                             {/* Language selector */}
-                            <div className="relative mt-4 flex items-center gap-2 rounded-xl border border-white/[0.08] bg-slate-950/50 px-3">
-                                <Globe2 size={15} className="shrink-0 text-cyan-300" />
+                            <div className="relative mt-3.5 flex items-center gap-2 rounded-full bg-[#282A2C] px-3.5">
+                                <Globe2 size={15} className="shrink-0 text-[#A8C7FA]" />
                                 <label htmlFor="smart-erp-chat-language" className="sr-only">
                                     Response language
                                 </label>
@@ -287,13 +285,13 @@ export default function SmartERPChatbot({
                                     id="smart-erp-chat-language"
                                     value={language}
                                     onChange={(event) => setLanguage(event.target.value)}
-                                    className="min-w-0 flex-1 appearance-none bg-transparent py-2.5 text-xs text-slate-200 outline-none focus-visible:ring-1 focus-visible:ring-cyan-300"
+                                    className="min-w-0 flex-1 appearance-none bg-transparent py-2 text-xs text-[#E3E3E3] outline-none"
                                 >
                                     {languages.map((item) => (
                                         <option
                                             key={item.value}
                                             value={item.value}
-                                            className="bg-[#0b1220] text-white"
+                                            className="bg-[#282A2C] text-[#E3E3E3]"
                                         >
                                             {item.label}
                                         </option>
@@ -301,7 +299,7 @@ export default function SmartERPChatbot({
                                 </select>
                                 <ChevronDown
                                     size={14}
-                                    className="pointer-events-none text-slate-500"
+                                    className="pointer-events-none text-[#8E918F]"
                                 />
                             </div>
                         </div>
@@ -310,13 +308,13 @@ export default function SmartERPChatbot({
                         <div
                             aria-live="polite"
                             aria-relevant="additions text"
-                            className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4"
+                            className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 erp-scrollbar"
                         >
                             <div className="flex items-start gap-2.5">
-                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-400/20 bg-violet-400/[0.08] text-violet-200">
+                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E9DDF8] text-[#21005D]">
                                     <Sparkles size={14} />
                                 </div>
-                                <p className="rounded-xl rounded-tl-sm border border-white/[0.08] bg-white/[0.035] px-3.5 py-3 text-xs leading-6 text-slate-400">
+                                <p className="rounded-2xl rounded-tl-sm bg-[#282A2C] px-3.5 py-2.5 text-xs leading-5 text-[#C4C7C5]">
                                     Ask in your preferred language. Responses depend on the
                                     configured AI service and its available information.
                                 </p>
@@ -329,22 +327,22 @@ export default function SmartERPChatbot({
                                         }`}
                                 >
                                     {item.role === "assistant" && (
-                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-violet-400/20 bg-violet-400/[0.08] text-violet-200">
+                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E9DDF8] text-[#21005D]">
                                             <Sparkles size={14} />
                                         </div>
                                     )}
 
                                     <div
-                                        className={`max-w-[84%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-3 text-sm leading-6 ${item.role === "user"
-                                            ? "rounded-tr-sm border border-cyan-400/15 bg-cyan-400/[0.08] text-slate-100"
-                                            : "rounded-tl-sm border border-white/[0.08] bg-white/[0.035] text-slate-300"
+                                        className={`max-w-[84%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-sm leading-6 ${item.role === "user"
+                                            ? "rounded-tr-sm bg-[#004A77] text-[#E3E3E3]"
+                                            : "rounded-tl-sm bg-[#282A2C] text-[#E3E3E3]"
                                             }`}
                                     >
                                         {item.content}
                                     </div>
 
                                     {item.role === "user" && (
-                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/15 bg-cyan-400/[0.06] text-cyan-200">
+                                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#C2E7FF] text-[#001D35]">
                                             <Check size={14} />
                                         </div>
                                     )}
@@ -353,11 +351,11 @@ export default function SmartERPChatbot({
 
                             {isLoading && (
                                 <div className="flex items-start gap-2.5">
-                                    <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-violet-400/20 bg-violet-400/[0.08] text-violet-200">
+                                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E9DDF8] text-[#21005D]">
                                         <Sparkles size={14} />
                                     </div>
                                     <div
-                                        className="flex items-center gap-1.5 rounded-2xl rounded-tl-sm border border-white/[0.08] bg-white/[0.035] px-4 py-3"
+                                        className="flex items-center gap-1.5 rounded-2xl rounded-tl-sm bg-[#282A2C] px-4 py-3"
                                         role="status"
                                         aria-label="Assistant is responding"
                                     >
@@ -374,10 +372,10 @@ export default function SmartERPChatbot({
                                                     repeat: Infinity,
                                                     delay: dot * 0.15,
                                                 }}
-                                                className="h-1.5 w-1.5 rounded-full bg-cyan-300"
+                                                className="h-1.5 w-1.5 rounded-full bg-[#A8C7FA]"
                                             />
                                         ))}
-                                        <span className="ml-1 text-xs text-slate-400">
+                                        <span className="ml-1 text-xs text-[#C4C7C5]">
                                             Thinking...
                                         </span>
                                     </div>
@@ -387,7 +385,7 @@ export default function SmartERPChatbot({
                             {error && (
                                 <div
                                     role="alert"
-                                    className="rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-xs leading-5 text-amber-200"
+                                    className="rounded-2xl bg-[#3C2F1E] p-3 text-xs leading-5 text-[#FFDFC4]"
                                 >
                                     {error}
                                 </div>
@@ -399,9 +397,9 @@ export default function SmartERPChatbot({
                         {/* Composer */}
                         <form
                             onSubmit={handleSubmit}
-                            className="border-t border-white/[0.08] bg-white/[0.02] p-3"
+                            className="border-t border-white/[0.08] bg-[#1E1F20] p-3"
                         >
-                            <div className="rounded-2xl border border-white/[0.10] bg-slate-950/60 p-2 transition focus-within:border-cyan-400/30 focus-within:ring-2 focus-within:ring-cyan-400/[0.08]">
+                            <div className="rounded-3xl border border-[#3C4043] bg-[#282A2C] p-2 transition focus-within:border-[#A8C7FA]">
                                 <label htmlFor="smart-erp-chat-input" className="sr-only">
                                     Enter your question
                                 </label>
@@ -423,25 +421,25 @@ export default function SmartERPChatbot({
                                     rows={2}
                                     maxLength={8000}
                                     placeholder="Ask anything..."
-                                    className="max-h-32 min-h-[48px] w-full resize-y bg-transparent px-2 py-2 text-sm leading-6 text-white outline-none placeholder:text-slate-500"
+                                    className="max-h-32 min-h-[48px] w-full resize-y bg-transparent px-3 py-1.5 text-sm leading-6 text-[#E3E3E3] outline-none placeholder:text-[#8E918F]"
                                 />
 
-                                <div className="flex items-center justify-between gap-2 px-1 pb-1">
-                                    <span className="text-[10px] text-slate-500">
+                                <div className="flex items-center justify-between gap-2 px-2 pb-1">
+                                    <span className="text-[10px] text-[#8E918F]">
                                         Enter to send · Shift + Enter for a new line
                                     </span>
                                     <button
                                         type="submit"
                                         disabled={!message.trim() || isLoading}
                                         aria-label="Send message"
-                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#A8C7FA] text-[#062E6F] transition hover:bg-[#C2E7FF] disabled:cursor-not-allowed disabled:opacity-40"
                                     >
                                         <Send size={16} />
                                     </button>
                                 </div>
                             </div>
 
-                            <p className="mt-2 px-1 text-center text-[10px] leading-4 text-slate-500">
+                            <p className="mt-2 px-1 text-center text-[10px] leading-4 text-[#8E918F]">
                                 AI responses can be inaccurate. Avoid entering sensitive
                                 personal information.
                             </p>

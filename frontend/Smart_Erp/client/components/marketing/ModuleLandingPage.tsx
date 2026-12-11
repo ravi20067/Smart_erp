@@ -65,12 +65,12 @@ export interface ModulePageConfig {
 
 const accentClasses = {
     cyan: {
-        text: "text-cyan-300",
-        border: "border-cyan-400/20",
+        text: "text-[#A8C7FA]",
+        border: "border-[#A8C7FA]/25",
         glow: "from-cyan-500/20 via-blue-500/10 to-transparent",
-        icon: "bg-cyan-400/10 text-cyan-300 ring-cyan-400/20",
+        icon: "bg-[#004A77]/45 text-[#A8C7FA] ring-cyan-400/20",
         button:
-            "bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 hover:shadow-cyan-500/20",
+            "bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] text-slate-950 hover:shadow-cyan-500/20",
         dot: "bg-cyan-300",
     },
     violet: {
@@ -230,7 +230,7 @@ function DashboardPreview({
                                 delay: index * 0.08,
                                 duration: 0.4,
                             }}
-                            className="rounded-xl border border-white/[0.08] bg-slate-950/45 p-3 sm:p-4"
+                            className="rounded-xl border border-white/[0.08] bg-[#1B1C1E]/45 p-3 sm:p-4"
                         >
                             <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs text-slate-400">{item.label}</span>
@@ -252,7 +252,7 @@ function DashboardPreview({
                 })}
             </div>
 
-            <div className="relative mt-4 rounded-xl border border-white/[0.08] bg-slate-950/40 p-4">
+            <div className="relative mt-4 rounded-xl border border-white/[0.08] bg-[#1B1C1E]/40 p-4">
                 <div className="mb-4 flex items-center justify-between">
                     <span className="text-sm font-medium text-white">
                         Module capabilities
@@ -323,7 +323,7 @@ export default function ModuleLandingPage({
         };
 
     return (
-        <div className="min-h-screen overflow-hidden bg-[#070b16] text-slate-100">
+        <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
             <LandingHeader />
 
             <main>

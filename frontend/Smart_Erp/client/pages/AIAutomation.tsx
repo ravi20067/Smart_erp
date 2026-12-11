@@ -131,7 +131,7 @@ export default function AIAutomation() {
         };
 
     return (
-        <div className="min-h-screen overflow-hidden bg-[#070b16] text-slate-100">
+        <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
             <LandingHeader />
 
             <main>
@@ -171,7 +171,7 @@ export default function AIAutomation() {
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                                 <a
                                     href="#ai-assistant"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-500/20"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-5 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-500/20"
                                 >
                                     Explore the AI assistant
                                     <ArrowRight size={16} />
@@ -192,7 +192,7 @@ export default function AIAutomation() {
                                     "Permission-aware architecture",
                                 ].map((item) => (
                                     <span key={item} className="inline-flex items-center gap-2">
-                                        <Check size={14} className="text-cyan-300" />
+                                        <Check size={14} className="text-[#A8C7FA]" />
                                         {item}
                                     </span>
                                 ))}
@@ -213,7 +213,7 @@ export default function AIAutomation() {
                             <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0c1322]/90 p-4 shadow-2xl shadow-black/30 backdrop-blur-2xl sm:p-6">
                                 <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/15 to-violet-500/15 text-cyan-200">
+                                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-gradient-to-br from-[#A8C7FA]/15 to-violet-500/15 text-[#C2E7FF]">
                                             <Bot size={22} />
                                         </div>
                                         <div>
@@ -232,8 +232,8 @@ export default function AIAutomation() {
                                 </div>
 
                                 <div className="mt-5 space-y-4">
-                                    <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-sm border border-cyan-400/15 bg-cyan-400/[0.07] p-4">
-                                        <p className="text-xs text-cyan-200">You · Hinglish</p>
+                                    <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-sm border border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.07] p-4">
+                                        <p className="text-xs text-[#C2E7FF]">You · Hinglish</p>
                                         <p className="mt-2 text-sm leading-6 text-slate-200">
                                             Mujhe attendance workflow samjhao.
                                         </p>
@@ -267,9 +267,9 @@ export default function AIAutomation() {
                                     </div>
                                 </div>
 
-                                <div className="mt-5 rounded-2xl border border-white/[0.08] bg-slate-950/50 p-3">
+                                <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#282A2C]/80 p-3">
                                     <div className="flex items-center gap-2">
-                                        <Globe2 size={16} className="text-cyan-300" />
+                                        <Globe2 size={16} className="text-[#A8C7FA]" />
                                         <span className="text-xs font-medium text-slate-300">
                                             Language preference
                                         </span>
@@ -279,7 +279,7 @@ export default function AIAutomation() {
                                             onChange={(event) =>
                                                 setSelectedLanguage(event.target.value)
                                             }
-                                            className="ml-auto max-w-[155px] rounded-lg border border-white/10 bg-[#101827] px-2 py-2 text-xs text-white outline-none focus:border-cyan-400/40"
+                                            className="ml-auto max-w-[155px] rounded-lg border border-white/10 bg-[#101827] px-2 py-2 text-xs text-white outline-none focus:border-[#A8C7FA]/40"
                                         >
                                             {languages.map((language) => (
                                                 <option key={language} value={language}>
@@ -312,7 +312,7 @@ export default function AIAutomation() {
                 <section className="border-t border-white/[0.06] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
                     <div className="mx-auto max-w-7xl">
                         <motion.div {...reveal} className="max-w-3xl">
-                            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-cyan-300">
+                            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-[#A8C7FA]">
                                 <Orbit size={15} />
                                 AI capabilities
                             </div>
@@ -341,9 +341,9 @@ export default function AIAutomation() {
                                             delay: reduceMotion ? 0 : index * 0.06,
                                         }}
                                         whileHover={reduceMotion ? undefined : { y: -5 }}
-                                        className="group rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 transition-colors duration-300 hover:border-cyan-400/20 hover:bg-white/[0.045]"
+                                        className="group rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 transition-colors duration-300 hover:border-[#A8C7FA]/25 hover:bg-white/[0.045]"
                                     >
-                                        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/15 bg-gradient-to-br from-cyan-400/[0.10] to-violet-500/[0.10] text-cyan-200 transition group-hover:border-cyan-400/30">
+                                        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#A8C7FA]/20 bg-gradient-to-br from-[#A8C7FA]/[0.10] to-violet-500/[0.10] text-[#C2E7FF] transition group-hover:border-[#A8C7FA]/35">
                                             <Icon size={22} />
                                         </div>
                                         <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-violet-300">
@@ -416,7 +416,7 @@ export default function AIAutomation() {
                                     }}
                                     className="flex gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 sm:gap-5 sm:p-6"
                                 >
-                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/15 bg-cyan-400/[0.06] text-sm font-bold text-cyan-300">
+                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.06] text-sm font-bold text-[#A8C7FA]">
                                         {stage.number}
                                     </div>
                                     <div>
@@ -442,7 +442,7 @@ export default function AIAutomation() {
                 >
                     <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
                         <motion.div {...reveal}>
-                            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-cyan-300">
+                            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-[#A8C7FA]">
                                 <MessageCircle size={15} />
                                 Available across the experience
                             </div>
@@ -468,7 +468,7 @@ export default function AIAutomation() {
                                         key={item}
                                         className="flex items-start gap-3 text-sm leading-6 text-slate-300"
                                     >
-                                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-cyan-300">
+                                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#004A77]/45 text-[#A8C7FA]">
                                             <Check size={12} />
                                         </span>
                                         {item}
@@ -478,7 +478,7 @@ export default function AIAutomation() {
 
                             <Link
                                 to="/contact"
-                                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:gap-3"
+                                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition hover:gap-3"
                             >
                                 Discuss your AI setup
                                 <ArrowRight size={16} />
@@ -489,7 +489,7 @@ export default function AIAutomation() {
                             <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0c1322] shadow-2xl shadow-black/20">
                                 <div className="flex items-center justify-between border-b border-white/[0.08] p-5">
                                     <div className="flex items-center gap-3">
-                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/15 to-violet-400/15 text-cyan-200">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#A8C7FA]/15 to-violet-400/15 text-[#C2E7FF]">
                                             <Bot size={21} />
                                         </div>
                                         <div>
@@ -521,8 +521,8 @@ export default function AIAutomation() {
                                         </div>
                                     </div>
 
-                                    <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-sm border border-cyan-400/15 bg-cyan-400/[0.06] p-4">
-                                        <p className="text-xs text-cyan-200">You</p>
+                                    <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-sm border border-[#A8C7FA]/20 bg-[#A8C7FA]/[0.06] p-4">
+                                        <p className="text-xs text-[#C2E7FF]">You</p>
                                         <p className="mt-2 text-sm leading-6 text-slate-300">
                                             Explain a feature in simple Hindi.
                                         </p>
@@ -539,11 +539,11 @@ export default function AIAutomation() {
                                         </p>
                                     </div>
 
-                                    <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-slate-950/50 p-3">
+                                    <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#282A2C]/80 p-3">
                                         <span className="flex-1 text-sm text-slate-500">
                                             Ask in any supported language...
                                         </span>
-                                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950">
+                                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] text-slate-950">
                                             <Send size={16} />
                                         </span>
                                     </div>
@@ -614,7 +614,7 @@ export default function AIAutomation() {
                         <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-violet-500/[0.12] blur-3xl" />
                         <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
                             <div className="max-w-2xl">
-                                <div className="mb-4 text-cyan-300">
+                                <div className="mb-4 text-[#A8C7FA]">
                                     <Sparkles size={25} />
                                 </div>
                                 <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
@@ -629,7 +629,7 @@ export default function AIAutomation() {
                             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                                 <Link
                                     to="/book-demo"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-5 py-3.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
                                 >
                                     Explore Smart ERP
                                     <ArrowRight size={16} />

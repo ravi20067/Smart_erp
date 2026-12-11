@@ -70,11 +70,11 @@ export default function SecurityGuardDashboard() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-[#0c1f38] via-[#091526] to-[#120f26] p-5 sm:p-7 lg:p-8"
+                className="relative isolate overflow-hidden rounded-3xl border border-[#A8C7FA]/25 bg-gradient-to-br from-[#0c1f38] via-[#091526] to-[#120f26] p-5 sm:p-7 lg:p-8"
             >
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-10 -top-24 -z-10 h-72 w-72 rounded-full bg-cyan-400/[0.12] blur-[90px]"
+                    className="pointer-events-none absolute -right-10 -top-24 -z-10 h-72 w-72 rounded-full bg-[#A8C7FA]/[0.12] blur-[90px]"
                 />
                 <div
                     aria-hidden="true"
@@ -83,8 +83,8 @@ export default function SecurityGuardDashboard() {
 
                 <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                     <div className="max-w-2xl">
-                        <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300">
-                            <Shield size={14} className="text-cyan-300" />
+                        <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1 text-xs font-semibold text-[#A8C7FA]">
+                            <Shield size={14} className="text-[#A8C7FA]" />
                             Campus Security Command Station
                         </div>
 
@@ -111,7 +111,7 @@ export default function SecurityGuardDashboard() {
                             <button
                                 type="button"
                                 onClick={() => setVisitorModal(true)}
-                                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 transition"
+                                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-[#8AB4F8] px-4 py-2.5 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 transition"
                             >
                                 <UserPlus size={15} />
                                 Quick Visitor Check-In
@@ -131,7 +131,7 @@ export default function SecurityGuardDashboard() {
                     {/* Duty Station Pill Box */}
                     <div className="grid grid-cols-2 gap-3 lg:w-[280px] lg:shrink-0">
                         <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-3.5 backdrop-blur-md">
-                            <DoorOpen className="mb-2 text-cyan-300" size={20} />
+                            <DoorOpen className="mb-2 text-[#A8C7FA]" size={20} />
                             <p className="text-[11px] text-slate-400">Duty Post</p>
                             <p className="mt-0.5 text-xs font-semibold text-white">Main Gate A</p>
                         </div>
@@ -159,10 +159,10 @@ export default function SecurityGuardDashboard() {
 
             {/* KPI Stat Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-cyan-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-[#A8C7FA]/25 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-slate-400">Officers on Duty</span>
-                        <div className="rounded-xl border border-cyan-400/25 bg-cyan-400/10 p-2 text-cyan-300">
+                        <div className="rounded-xl border border-[#A8C7FA]/30 bg-[#004A77]/45 p-2 text-[#A8C7FA]">
                             <Users size={18} />
                         </div>
                     </div>
@@ -172,7 +172,7 @@ export default function SecurityGuardDashboard() {
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-emerald-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-emerald-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-slate-400">Active Gate Posts</span>
                         <div className="rounded-xl border border-emerald-400/25 bg-emerald-400/10 p-2 text-emerald-300">
@@ -183,7 +183,7 @@ export default function SecurityGuardDashboard() {
                     <p className="mt-1 text-[11px] text-slate-400">Gates A, B, North &amp; East</p>
                 </div>
 
-                <div className="rounded-2xl border border-blue-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-blue-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-slate-400">Visitors Today</span>
                         <div className="rounded-xl border border-blue-400/25 bg-blue-400/10 p-2 text-blue-300">
@@ -191,10 +191,10 @@ export default function SecurityGuardDashboard() {
                         </div>
                     </div>
                     <p className="mt-3 text-2xl font-bold text-white">142</p>
-                    <p className="mt-1 text-[11px] text-cyan-300">18 Currently on campus</p>
+                    <p className="mt-1 text-[11px] text-[#A8C7FA]">18 Currently on campus</p>
                 </div>
 
-                <div className="rounded-2xl border border-violet-400/20 bg-slate-900/60 p-4 backdrop-blur-xl shadow-lg">
+                <div className="rounded-2xl border border-violet-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl shadow-lg">
                     <div className="flex items-center justify-between">
                         <span className="text-xs font-medium text-slate-400">Vehicles Logged</span>
                         <div className="rounded-xl border border-violet-400/25 bg-violet-400/10 p-2 text-violet-300">
@@ -209,10 +209,10 @@ export default function SecurityGuardDashboard() {
             {/* Operational Tables: Visitors & Vehicles */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Active Visitors */}
-                <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 backdrop-blur-xl space-y-4">
+                <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-5 backdrop-blur-xl space-y-4">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                            <div className="rounded-lg border border-cyan-400/20 bg-cyan-400/10 p-1.5 text-cyan-300">
+                            <div className="rounded-lg border border-[#A8C7FA]/25 bg-[#004A77]/45 p-1.5 text-[#A8C7FA]">
                                 <UserCheck size={16} />
                             </div>
                             <div>
@@ -233,7 +233,7 @@ export default function SecurityGuardDashboard() {
                         {mockVisitors.map((v) => (
                             <div
                                 key={v.id}
-                                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-slate-950/40 p-3 hover:border-white/10 transition"
+                                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1B1C1E]/40 p-3 hover:border-white/10 transition"
                             >
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
@@ -264,7 +264,7 @@ export default function SecurityGuardDashboard() {
                 </div>
 
                 {/* Vehicle Log */}
-                <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 backdrop-blur-xl space-y-4">
+                <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-5 backdrop-blur-xl space-y-4">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
                             <div className="rounded-lg border border-violet-400/20 bg-violet-400/10 p-1.5 text-violet-300">
@@ -281,11 +281,11 @@ export default function SecurityGuardDashboard() {
                         {mockVehicles.map((vh, i) => (
                             <div
                                 key={i}
-                                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-slate-950/40 p-3 hover:border-white/10 transition"
+                                className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#1B1C1E]/40 p-3 hover:border-white/10 transition"
                             >
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <p className="text-xs font-semibold text-cyan-300 font-mono tracking-wider truncate">
+                                        <p className="text-xs font-semibold text-[#A8C7FA] font-mono tracking-wider truncate">
                                             {vh.plate}
                                         </p>
                                         <span className="rounded bg-violet-400/10 border border-violet-400/20 px-1.5 py-0.5 text-[9px] text-violet-300 font-medium">
@@ -307,24 +307,24 @@ export default function SecurityGuardDashboard() {
             </div>
 
             {/* Quick Action Protocols */}
-            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-5 backdrop-blur-xl">
+            <div className="rounded-2xl border border-white/10 bg-[#282A2C]/80 p-5 backdrop-blur-xl">
                 <h3 className="text-sm font-bold text-white mb-3">Security Patrol &amp; Handover Protocol</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-1.5">
+                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-1.5">
                         <p className="text-xs font-semibold text-slate-200 flex items-center gap-2">
                             <CheckCircle2 size={14} className="text-emerald-400" /> Perimeter Inspection
                         </p>
                         <p className="text-[11px] text-slate-400">Last completed: 09:30 AM by Unit 2. All boundary fences intact.</p>
                     </div>
 
-                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-1.5">
+                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-1.5">
                         <p className="text-xs font-semibold text-slate-200 flex items-center gap-2">
-                            <Lock size={14} className="text-cyan-400" /> Lab &amp; Vault Night Locks
+                            <Lock size={14} className="text-[#A8C7FA]" /> Lab &amp; Vault Night Locks
                         </p>
                         <p className="text-[11px] text-slate-400">All 14 academic laboratory biometric seals armed.</p>
                     </div>
 
-                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3.5 space-y-1.5">
+                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3.5 space-y-1.5">
                         <p className="text-xs font-semibold text-slate-200 flex items-center gap-2">
                             <Radio size={14} className="text-violet-400" /> Evening Handover Prep
                         </p>

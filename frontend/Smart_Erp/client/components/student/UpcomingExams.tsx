@@ -8,7 +8,7 @@ interface UpcomingExamsProps {
 
 export default function UpcomingExams({ events, loading }: UpcomingExamsProps) {
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#282A2C]">
             <h2 className="mb-4 flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                 <CalendarRange size={18} className="text-purple-500" />
                 <span>Upcoming Academic Calendar & Exams</span>
@@ -23,7 +23,7 @@ export default function UpcomingExams({ events, loading }: UpcomingExamsProps) {
                     {events.map((ev) => (
                         <div
                             key={ev.id}
-                            className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60"
+                            className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-[#282A2C]/90"
                         >
                             <div>
                                 <p className="font-medium text-slate-900 dark:text-slate-100">

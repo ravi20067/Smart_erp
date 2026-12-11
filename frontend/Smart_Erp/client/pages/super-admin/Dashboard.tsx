@@ -144,7 +144,7 @@ const managementAreas: {
     ];
 
 const colorStyles: Record<string, string> = {
-    cyan: "border-cyan-300/15 bg-cyan-300/[0.08] text-cyan-300",
+    cyan: "border-[#A8C7FA]/20 bg-cyan-300/[0.08] text-[#A8C7FA]",
     violet: "border-violet-300/15 bg-violet-300/[0.08] text-violet-300",
     blue: "border-blue-300/15 bg-blue-300/[0.08] text-blue-300",
     emerald: "border-emerald-300/15 bg-emerald-300/[0.08] text-emerald-300",
@@ -162,7 +162,7 @@ function SectionHeading({
     return (
         <div className="min-w-0">
             {eyebrow && (
-                <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.17em] text-cyan-300/80">
+                <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.17em] text-[#A8C7FA]/80">
                     {eyebrow}
                 </p>
             )}
@@ -202,11 +202,11 @@ export default function AdminDashboard() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-cyan-300/15 bg-gradient-to-br from-[#10263F] via-[#0D1B31] to-[#17152F] p-5 sm:p-7 lg:p-9"
+                className="relative isolate overflow-hidden rounded-3xl border border-[#A8C7FA]/20 bg-gradient-to-br from-[#10263F] via-[#0D1B31] to-[#17152F] p-5 sm:p-7 lg:p-9"
             >
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-10 -top-24 -z-10 h-72 w-72 rounded-full bg-cyan-400/[0.12] blur-[90px]"
+                    className="pointer-events-none absolute -right-10 -top-24 -z-10 h-72 w-72 rounded-full bg-[#A8C7FA]/[0.12] blur-[90px]"
                 />
                 <div
                     aria-hidden="true"
@@ -215,7 +215,7 @@ export default function AdminDashboard() {
 
                 <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-center">
                     <div className="max-w-2xl">
-                        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.07] px-3 py-1.5 text-[11px] font-medium text-cyan-200">
+                        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/20 bg-cyan-300/[0.07] px-3 py-1.5 text-[11px] font-medium text-[#C2E7FF]">
                             <Sparkles size={14} />
                             Smart ERP Control Center
                         </div>
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
                         <div className="mt-6 flex flex-wrap gap-3">
                             <Link
                                 to="/admin/universities"
-                                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-3 text-sm font-semibold text-[#04111F] shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-400/20"
+                                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-4 py-3 text-sm font-semibold text-[#04111F] shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-400/20"
                             >
                                 Explore institutions
                                 <ArrowRight size={16} />
@@ -252,7 +252,7 @@ export default function AdminDashboard() {
 
                     <div className="grid grid-cols-2 gap-3 lg:w-[280px] lg:shrink-0">
                         <div className="rounded-2xl border border-white/[0.08] bg-black/10 p-4 backdrop-blur-md">
-                            <Building2 className="mb-4 text-cyan-300" size={21} />
+                            <Building2 className="mb-4 text-[#A8C7FA]" size={21} />
                             <p className="text-xs text-slate-400">Organization</p>
                             <p className="mt-1 text-sm font-semibold text-white">
                                 Overview
@@ -291,7 +291,7 @@ export default function AdminDashboard() {
                 />
 
                 <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-xs text-slate-400">
-                    <CalendarDays size={15} className="text-cyan-300" />
+                    <CalendarDays size={15} className="text-[#A8C7FA]" />
                     Current overview
                 </div>
             </div>
@@ -308,11 +308,11 @@ export default function AdminDashboard() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.07, duration: 0.35 }}
                             whileHover={{ y: -4 }}
-                            className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B1628]/85 p-5 transition-colors hover:border-cyan-300/20 sm:p-6"
+                            className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B1628]/85 p-5 transition-colors hover:border-[#A8C7FA]/25 sm:p-6"
                         >
                             <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-cyan-400/[0.035] blur-2xl transition group-hover:bg-cyan-400/[0.08]"
+                                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#A8C7FA]/[0.035] blur-2xl transition group-hover:bg-[#A8C7FA]/[0.08]"
                             />
 
                             <div className="relative flex items-start justify-between gap-3">
@@ -336,7 +336,7 @@ export default function AdminDashboard() {
                             </div>
 
                             <div className="relative mt-5 flex items-center gap-1.5 border-t border-white/[0.06] pt-4">
-                                <Activity size={14} className="text-cyan-300" />
+                                <Activity size={14} className="text-[#A8C7FA]" />
                                 <span className="text-[11px] font-medium text-slate-500">
                                     Illustrative UI data
                                 </span>
@@ -368,7 +368,7 @@ export default function AdminDashboard() {
                             >
                                 <Link
                                     to={action.href}
-                                    className="group flex h-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#0B1628]/75 p-4 transition hover:border-cyan-300/20 hover:bg-[#101E32]"
+                                    className="group flex h-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#0B1628]/75 p-4 transition hover:border-[#A8C7FA]/25 hover:bg-[#101E32]"
                                 >
                                     <div
                                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${colorStyles[action.color]}`}
@@ -387,7 +387,7 @@ export default function AdminDashboard() {
 
                                     <ArrowRight
                                         size={16}
-                                        className="shrink-0 text-slate-600 transition group-hover:translate-x-1 group-hover:text-cyan-300"
+                                        className="shrink-0 text-slate-600 transition group-hover:translate-x-1 group-hover:text-[#A8C7FA]"
                                     />
                                 </Link>
                             </motion.div>
@@ -492,7 +492,7 @@ export default function AdminDashboard() {
 
                                     <ArrowRight
                                         size={15}
-                                        className="shrink-0 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-cyan-300"
+                                        className="shrink-0 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-[#A8C7FA]"
                                     />
                                 </Link>
                             );
@@ -512,7 +512,7 @@ export default function AdminDashboard() {
 
                     <Link
                         to="/admin/announcements"
-                        className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-cyan-300 transition hover:bg-cyan-300/[0.06]"
+                        className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[#A8C7FA] transition hover:bg-cyan-300/[0.06]"
                     >
                         View announcements
                         <ArrowRight size={14} />
@@ -520,7 +520,7 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="mt-5 flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.10] bg-white/[0.015] px-5 py-9 text-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.06] text-cyan-300">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#A8C7FA]/20 bg-cyan-300/[0.06] text-[#A8C7FA]">
                         <Bell size={22} />
                     </div>
 
@@ -535,7 +535,7 @@ export default function AdminDashboard() {
 
                     <Link
                         to="/admin/announcements"
-                        className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-slate-200 transition hover:border-cyan-300/20 hover:text-cyan-200"
+                        className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-slate-200 transition hover:border-[#A8C7FA]/25 hover:text-[#C2E7FF]"
                     >
                         <Plus size={15} />
                         Open announcements

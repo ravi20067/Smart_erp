@@ -72,7 +72,7 @@ export default function RoleSidebar({
     const RoleIcon = roleConfig.icon;
 
     const toneClasses = {
-        cyan: "border-cyan-400/20 bg-cyan-400/10 text-cyan-300",
+        cyan: "border-[#A8C7FA]/25 bg-[#004A77]/45 text-[#A8C7FA]",
         emerald: "border-emerald-400/20 bg-emerald-500/10 text-emerald-300",
         violet: "border-violet-400/20 bg-violet-500/10 text-violet-300",
         amber: "border-amber-400/20 bg-amber-500/10 text-amber-300",
@@ -80,19 +80,27 @@ export default function RoleSidebar({
         rose: "border-rose-400/20 bg-rose-500/10 text-rose-300",
     };
 
+    const pastelBadgePalette = [
+        "bg-[#C2E7FF] text-[#001D35]",
+        "bg-[#D3E3FD] text-[#041E49]",
+        "bg-[#E9DDF8] text-[#21005D]",
+        "bg-[#C4EED0] text-[#072711]",
+        "bg-[#FFDFC4] text-[#311300]",
+        "bg-[#FFD8E4] text-[#31111D]",
+    ];
+
     const sidebarContent = (
-        <div className="flex h-full min-h-0 flex-col bg-[#081223]/90 text-slate-300 backdrop-blur-2xl">
+        <div className="flex h-full min-h-0 flex-col bg-[#1B1C1E] text-[#E3E3E3]">
             {/* Mobile-only brand header */}
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/[0.08] px-5 lg:hidden">
                 <div className="flex min-w-0 items-center gap-3">
-                    <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/20 via-blue-500/15 to-violet-500/20 text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.25)]">
-                        <GraduationCap size={22} className="text-cyan-300" />
-                        <span className="absolute inset-x-1 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#004A77] text-[#C2E7FF]">
+                        <GraduationCap size={20} />
                     </div>
 
                     <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-white">Smart ERP</p>
-                        <p className="mt-0.5 text-[10px] tracking-[0.14em] text-cyan-400 font-semibold uppercase">
+                        <p className="truncate text-sm font-semibold text-[#E3E3E3]">Smart ERP</p>
+                        <p className="mt-0.5 text-[10px] tracking-[0.12em] text-[#A8C7FA] font-medium uppercase">
                             {roleConfig.roleTitle}
                         </p>
                     </div>
@@ -102,17 +110,17 @@ export default function RoleSidebar({
                     type="button"
                     onClick={onClose}
                     aria-label="Close sidebar"
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-400 transition hover:bg-white/[0.08] hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-[#C4C7C5] transition hover:bg-[#282A2C] hover:text-[#E3E3E3]"
                 >
                     <X size={19} />
                 </button>
             </div>
 
             {/* Role Control Center Capsule */}
-            <div className="mx-3.5 mt-3.5 rounded-xl border border-cyan-400/15 bg-gradient-to-r from-cyan-500/[0.08] via-blue-500/[0.04] to-transparent p-3 shadow-[inset_0_0_15px_rgba(6,182,212,0.03)]">
+            <div className="mx-3.5 mt-3.5 rounded-2xl bg-[#282A2C] p-3">
                 <div className="flex items-center gap-2.5">
                     <div
-                        className={`flex h-8 w-8 items-center justify-center rounded-lg border ${
+                        className={`flex h-9 w-9 items-center justify-center rounded-full border ${
                             toneClasses[roleConfig.badgeTone] || toneClasses.cyan
                         }`}
                     >
@@ -120,17 +128,17 @@ export default function RoleSidebar({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-slate-200">
+                        <p className="truncate text-xs font-semibold text-[#E3E3E3]">
                             {roleConfig.roleTitle}
                         </p>
-                        <p className="mt-0.5 text-[10px] text-slate-500 truncate">
+                        <p className="mt-0.5 text-[10px] text-[#C4C7C5] truncate">
                             {roleConfig.roleSubtitle}
                         </p>
                     </div>
 
                     <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#6DD58C] opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#6DD58C]" />
                     </span>
                 </div>
             </div>
@@ -140,7 +148,7 @@ export default function RoleSidebar({
                 aria-label="Role navigation"
                 className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-3 py-4 erp-scrollbar"
             >
-                {roleConfig.menu.map((section) => {
+                {roleConfig.menu.map((section, sectionIdx) => {
                     const expanded = expandedGroups.includes(section.title);
                     const hasActiveItem = section.items.some((item) => isActive(item.path));
 
@@ -150,15 +158,15 @@ export default function RoleSidebar({
                                 type="button"
                                 onClick={() => toggleGroup(section.title)}
                                 aria-expanded={expanded}
-                                className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10px] font-bold tracking-[0.16em] text-slate-400 transition hover:text-cyan-300"
+                                className="flex w-full items-center justify-between rounded-full px-3 py-1.5 text-left text-[10px] font-semibold tracking-[0.14em] text-[#8E918F] transition hover:text-[#E3E3E3]"
                             >
-                                <span className={hasActiveItem ? "text-cyan-300 font-semibold" : ""}>
+                                <span className={hasActiveItem ? "text-[#A8C7FA] font-semibold" : ""}>
                                     {section.title}
                                 </span>
 
                                 <ChevronDown
                                     size={13}
-                                    className={`shrink-0 text-slate-400 transition-transform duration-200 ${
+                                    className={`shrink-0 text-[#8E918F] transition-transform duration-200 ${
                                         expanded ? "rotate-0" : "-rotate-90"
                                     }`}
                                 />
@@ -173,9 +181,10 @@ export default function RoleSidebar({
                                         transition={{ duration: 0.18, ease: "easeOut" }}
                                         className="space-y-1 overflow-hidden"
                                     >
-                                        {section.items.map((item) => {
+                                        {section.items.map((item, itemIdx) => {
                                             const Icon = item.icon;
                                             const active = isActive(item.path);
+                                            const badgeColor = pastelBadgePalette[(sectionIdx + itemIdx) % pastelBadgePalette.length];
 
                                             return (
                                                 <NavLink
@@ -184,29 +193,24 @@ export default function RoleSidebar({
                                                     end={item.path === roleConfig.dashboardPath}
                                                     onClick={onClose}
                                                     className={[
-                                                        "group relative flex min-h-[38px] items-center gap-3 rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-200",
+                                                        "group relative flex min-h-[44px] items-center gap-3 rounded-full px-3 py-2 text-[13px] font-medium transition-all duration-150",
                                                         active
-                                                            ? "border-cyan-400/25 bg-gradient-to-r from-cyan-400/[0.14] via-blue-500/[0.08] to-transparent text-cyan-200 font-semibold shadow-[inset_0_0_20px_rgba(6,182,212,0.06)]"
-                                                            : "border-transparent text-slate-400 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-slate-100",
+                                                            ? "bg-[#004A77] text-[#C2E7FF] font-semibold"
+                                                            : "text-[#E3E3E3] hover:bg-[#282A2C]",
                                                     ].join(" ")}
                                                 >
-                                                    {active && (
-                                                        <span className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
-                                                    )}
-
-                                                    <Icon
-                                                        size={16}
-                                                        className={`shrink-0 transition-colors ${
-                                                            active
-                                                                ? "text-cyan-300"
-                                                                : "text-slate-500 group-hover:text-slate-300"
+                                                    <span
+                                                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-105 ${
+                                                            active ? "bg-[#C2E7FF] text-[#001D35]" : badgeColor
                                                         }`}
-                                                    />
+                                                    >
+                                                        <Icon size={15} />
+                                                    </span>
 
                                                     <span className="truncate">{item.label}</span>
 
                                                     {item.badge && (
-                                                        <span className="ml-auto rounded-full border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.2 text-[9px] font-semibold text-cyan-300">
+                                                        <span className="ml-auto rounded-full bg-[#282A2C] px-2 py-0.5 text-[10px] font-medium text-[#A8C7FA]">
                                                             {item.badge}
                                                         </span>
                                                     )}
@@ -244,7 +248,7 @@ export default function RoleSidebar({
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.2 }}
                             onClick={onClose}
-                            className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
                         />
 
                         {/* Drawer */}

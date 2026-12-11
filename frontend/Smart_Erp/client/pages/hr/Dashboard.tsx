@@ -39,22 +39,22 @@ export default function HRDashboard() {
             </motion.section>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-2xl border border-violet-400/20 bg-slate-900/60 p-4 backdrop-blur-xl">
+                <div className="rounded-2xl border border-violet-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl">
                     <span className="text-xs font-medium text-slate-400">Total University Staff</span>
                     <p className="mt-2 text-2xl font-bold text-white">284</p>
                     <p className="mt-1 text-[11px] text-violet-300">164 Faculty · 120 Operational</p>
                 </div>
-                <div className="rounded-2xl border border-amber-400/20 bg-slate-900/60 p-4 backdrop-blur-xl">
+                <div className="rounded-2xl border border-amber-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl">
                     <span className="text-xs font-medium text-slate-400">Pending Leave Requests</span>
                     <p className="mt-2 text-2xl font-bold text-white">8</p>
                     <p className="mt-1 text-[11px] text-amber-300">Awaiting dean/hod review</p>
                 </div>
-                <div className="rounded-2xl border border-cyan-400/20 bg-slate-900/60 p-4 backdrop-blur-xl">
+                <div className="rounded-2xl border border-[#A8C7FA]/25 bg-[#282A2C]/80 p-4 backdrop-blur-xl">
                     <span className="text-xs font-medium text-slate-400">Faculty Openings</span>
                     <p className="mt-2 text-2xl font-bold text-white">6</p>
-                    <p className="mt-1 text-[11px] text-cyan-300">Active hiring rounds</p>
+                    <p className="mt-1 text-[11px] text-[#A8C7FA]">Active hiring rounds</p>
                 </div>
-                <div className="rounded-2xl border border-emerald-400/20 bg-slate-900/60 p-4 backdrop-blur-xl">
+                <div className="rounded-2xl border border-emerald-400/20 bg-[#282A2C]/80 p-4 backdrop-blur-xl">
                     <span className="text-xs font-medium text-slate-400">Biometric Attendance Today</span>
                     <p className="mt-2 text-2xl font-bold text-white">97.2%</p>
                     <p className="mt-1 text-[11px] text-emerald-400">Normal check-in compliance</p>

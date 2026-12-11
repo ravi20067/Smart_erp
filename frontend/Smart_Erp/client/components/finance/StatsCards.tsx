@@ -34,7 +34,7 @@ export default function StatsCards() {
             key={card.title}
             className="
                      bg-white
-                     dark:bg-slate-900
+                     dark:bg-[#282A2C]
                      rounded-2xl
                      p-6
                      shadow-sm

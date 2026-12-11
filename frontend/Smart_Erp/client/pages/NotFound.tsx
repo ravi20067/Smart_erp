@@ -45,14 +45,14 @@ export default function NotFound() {
   ];
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#070b17] text-slate-100">
+    <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
       <LandingHeader />
 
       <main className="relative isolate flex min-h-[75vh] items-center px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         {/* Ambient background */}
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[120px]" />
-          <div className="absolute left-[10%] top-[15%] h-52 w-52 rounded-full bg-cyan-400/[0.08] blur-[100px]" />
+          <div className="absolute left-[10%] top-[15%] h-52 w-52 rounded-full bg-[#A8C7FA]/[0.08] blur-[100px]" />
           <div className="absolute bottom-[5%] right-[8%] h-64 w-64 rounded-full bg-violet-500/[0.09] blur-[110px]" />
         </div>
 
@@ -77,7 +77,7 @@ export default function NotFound() {
                       repeat: Infinity,
                       ease: "linear",
                     }}
-                    className="absolute h-80 w-80 rounded-full border border-dashed border-cyan-300/20 sm:h-[27rem] sm:w-[27rem]"
+                    className="absolute h-80 w-80 rounded-full border border-dashed border-[#A8C7FA]/25 sm:h-[27rem] sm:w-[27rem]"
                   />
                   <motion.div
                     animate={{ y: [0, -10, 0] }}
@@ -108,8 +108,8 @@ export default function NotFound() {
                     404
                   </div>
 
-                  <div className="mx-auto mt-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.08] shadow-lg shadow-cyan-950/20">
-                    <Search size={27} className="text-cyan-200" />
+                  <div className="mx-auto mt-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-cyan-300/[0.08] shadow-lg shadow-cyan-950/20">
+                    <Search size={27} className="text-[#C2E7FF]" />
                   </div>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-slate-500">
                     Page not found
@@ -146,7 +146,7 @@ export default function NotFound() {
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
                 <Link
                   to="/"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/20"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-[#8AB4F8] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/20"
                 >
                   <Home size={17} />
                   Back to Home
@@ -168,7 +168,7 @@ export default function NotFound() {
                 <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
                   Requested address
                 </p>
-                <p className="mt-2 break-all font-mono text-sm text-cyan-200">
+                <p className="mt-2 break-all font-mono text-sm text-[#C2E7FF]">
                   {location.pathname}
                   {location.search}
                 </p>
@@ -184,7 +184,7 @@ export default function NotFound() {
             className="mt-20 border-t border-white/[0.08] pt-10 sm:mt-24 sm:pt-12"
           >
             <div className="text-center">
-              <p className="text-sm font-medium text-cyan-300">
+              <p className="text-sm font-medium text-[#A8C7FA]">
                 YOUR NEXT DESTINATION
               </p>
               <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
@@ -210,8 +210,8 @@ export default function NotFound() {
                       to={item.href}
                       className="group flex h-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/25 hover:bg-white/[0.05]"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-300/15 bg-cyan-300/[0.06] transition group-hover:bg-cyan-300/[0.12]">
-                        <Icon size={20} className="text-cyan-200" />
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#A8C7FA]/20 bg-cyan-300/[0.06] transition group-hover:bg-cyan-300/[0.12]">
+                        <Icon size={20} className="text-[#C2E7FF]" />
                       </div>
 
                       <div className="min-w-0 flex-1">
@@ -225,7 +225,7 @@ export default function NotFound() {
 
                       <ArrowRight
                         size={16}
-                        className="shrink-0 text-slate-600 transition group-hover:translate-x-1 group-hover:text-cyan-200"
+                        className="shrink-0 text-slate-600 transition group-hover:translate-x-1 group-hover:text-[#C2E7FF]"
                       />
                     </Link>
                   </motion.div>

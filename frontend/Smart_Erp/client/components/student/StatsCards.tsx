@@ -66,7 +66,7 @@ export default function StatsCards({ overview, loading }: StatsCardsProps) {
             {stats.map((s) => (
                 <div
                     key={s.title}
-                    className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                    className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-[#282A2C]"
                 >
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                         {s.title}

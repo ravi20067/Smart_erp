@@ -313,9 +313,9 @@ const accentClasses: Record<
     { icon: string; glow: string; line: string }
 > = {
     cyan: {
-        icon: "bg-cyan-400/10 text-cyan-300 ring-cyan-300/20",
+        icon: "bg-[#004A77]/45 text-[#A8C7FA] ring-cyan-300/20",
         glow: "group-hover:shadow-cyan-500/10",
-        line: "from-cyan-400 to-blue-500",
+        line: "from-[#A8C7FA] to-[#8AB4F8]",
     },
     violet: {
         icon: "bg-violet-400/10 text-violet-300 ring-violet-300/20",
@@ -387,7 +387,7 @@ export default function Features() {
         };
 
     return (
-        <div className="min-h-screen overflow-x-clip bg-[#050816] text-slate-100 selection:bg-cyan-400/30">
+        <div className="min-h-screen overflow-x-clip bg-[#1B1C1E] text-slate-100 selection:bg-[#A8C7FA]/30">
             <LandingHeader />
 
             <main>
@@ -408,7 +408,7 @@ export default function Features() {
                             {...motionProps}
                             className="mx-auto max-w-4xl text-center"
                         >
-                            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-4 py-2 text-xs font-semibold tracking-wide text-cyan-200 sm:text-sm">
+                            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/25 bg-cyan-300/[0.07] px-4 py-2 text-xs font-semibold tracking-wide text-[#C2E7FF] sm:text-sm">
                                 <Sparkles size={15} />
                                 THE SMART ERP ECOSYSTEM
                                 <span className="h-1 w-1 rounded-full bg-cyan-300" />
@@ -432,7 +432,7 @@ export default function Features() {
                             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                                 <Link
                                     to="/book-demo"
-                                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-cyan-500/15 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
+                                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-cyan-500/15 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
                                 >
                                     Explore Smart ERP
                                     <ArrowUpRight
@@ -443,7 +443,7 @@ export default function Features() {
 
                                 <a
                                     href="#feature-directory"
-                                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-6 py-3 font-semibold text-slate-200 transition duration-300 hover:border-cyan-300/30 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-6 py-3 font-semibold text-slate-200 transition duration-300 hover:border-[#A8C7FA]/35 hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                                 >
                                     Browse all features
                                     <ArrowDownRight size={18} />
@@ -464,7 +464,7 @@ export default function Features() {
                                         icon: Layers3,
                                         title: "Connected modules",
                                         text: "Academic workflows in one ecosystem",
-                                        color: "text-cyan-300",
+                                        color: "text-[#A8C7FA]",
                                     },
                                     {
                                         icon: BrainCircuit,
@@ -528,7 +528,7 @@ export default function Features() {
                             className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
                         >
                             <div className="max-w-2xl">
-                                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">
+                                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#A8C7FA]">
                                     Feature directory
                                 </p>
 
@@ -557,7 +557,7 @@ export default function Features() {
                                     onChange={(event) => setSearchQuery(event.target.value)}
                                     placeholder="Search features..."
                                     aria-label="Search features"
-                                    className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.035] pl-11 pr-4 text-sm text-white outline-none transition duration-300 placeholder:text-slate-500 hover:border-white/20 focus:border-cyan-300/50 focus:ring-4 focus:ring-cyan-400/[0.08]"
+                                    className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.035] pl-11 pr-4 text-sm text-white outline-none transition duration-300 placeholder:text-slate-500 hover:border-white/20 focus:border-[#A8C7FA]/50 focus:ring-4 focus:ring-cyan-400/[0.08]"
                                 />
                             </div>
                         </motion.div>
@@ -577,7 +577,7 @@ export default function Features() {
                                         onClick={() => setActiveCategory(category.label)}
                                         aria-pressed={isActive}
                                         className={`shrink-0 rounded-xl border px-4 py-2.5 text-sm font-medium transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${isActive
-                                            ? "border-cyan-300/40 bg-cyan-300/10 text-cyan-200 shadow-lg shadow-cyan-950/20"
+                                            ? "border-cyan-300/40 bg-cyan-300/10 text-[#C2E7FF] shadow-lg shadow-cyan-950/20"
                                             : "border-white/10 bg-white/[0.025] text-slate-400 hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
                                             }`}
                                     >
@@ -609,7 +609,7 @@ export default function Features() {
                                         setSearchQuery("");
                                         setActiveCategory("All");
                                     }}
-                                    className="text-sm font-medium text-cyan-300 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                                    className="text-sm font-medium text-[#A8C7FA] transition hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                                 >
                                     Clear filters
                                 </button>
@@ -678,7 +678,7 @@ export default function Features() {
                                                         key={highlight}
                                                         className="flex items-start gap-2.5 text-sm text-slate-300"
                                                     >
-                                                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-cyan-300/10 text-cyan-300">
+                                                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-cyan-300/10 text-[#A8C7FA]">
                                                             <Check size={11} strokeWidth={2.5} />
                                                         </span>
                                                         <span>{highlight}</span>
@@ -689,7 +689,7 @@ export default function Features() {
                                             <div className="mt-auto pt-7">
                                                 <Link
                                                     to={feature.href}
-                                                    className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition duration-300 hover:gap-3 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                                                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition duration-300 hover:gap-3 hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                                                 >
                                                     Explore capability
                                                     <ArrowRight
@@ -728,7 +728,7 @@ export default function Features() {
                                         setSearchQuery("");
                                         setActiveCategory("All");
                                     }}
-                                    className="mt-5 rounded-lg border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-200 transition hover:bg-cyan-300/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                                    className="mt-5 rounded-lg border border-[#A8C7FA]/25 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-[#C2E7FF] transition hover:bg-cyan-300/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                                 >
                                     Show all features
                                 </button>
@@ -749,7 +749,7 @@ export default function Features() {
                         />
                         <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]"
+                            className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-[#004A77]/45 blur-[100px]"
                         />
 
                         <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
@@ -790,9 +790,9 @@ export default function Features() {
                                 <div className="absolute inset-8 rounded-full bg-violet-500/10 blur-3xl" />
 
                                 <div className="relative space-y-3">
-                                    <div className="rounded-2xl border border-cyan-300/20 bg-[#0c1b2b]/90 p-4 shadow-lg shadow-cyan-950/20">
+                                    <div className="rounded-2xl border border-[#A8C7FA]/25 bg-[#0c1b2b]/90 p-4 shadow-lg shadow-cyan-950/20">
                                         <div className="flex items-center gap-3">
-                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-300">
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300/10 text-[#A8C7FA]">
                                                 <GraduationCap size={21} />
                                             </div>
                                             <div>
@@ -806,7 +806,7 @@ export default function Features() {
                                         </div>
                                     </div>
 
-                                    <div className="flex justify-center text-cyan-300/60">
+                                    <div className="flex justify-center text-[#A8C7FA]/60">
                                         <ArrowDownRight size={22} />
                                     </div>
 
@@ -886,7 +886,7 @@ export default function Features() {
                             {...motionProps}
                             className="mx-auto mb-12 max-w-2xl text-center"
                         >
-                            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">
+                            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#A8C7FA]">
                                 Designed to work together
                             </p>
 
@@ -911,7 +911,7 @@ export default function Features() {
                                     icon: Layers3,
                                     description:
                                         "Structure courses, sections, subjects, people, and academic information around institutional requirements.",
-                                    color: "text-cyan-300",
+                                    color: "text-[#A8C7FA]",
                                 },
                                 {
                                     step: "02",
@@ -974,7 +974,7 @@ export default function Features() {
                 <section className="relative z-10 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
                     <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
                         <motion.div {...motionProps}>
-                            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">
+                            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-[#A8C7FA]">
                                 Common questions
                             </p>
 
@@ -989,7 +989,7 @@ export default function Features() {
 
                             <Link
                                 to="/contact"
-                                className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                                className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition hover:text-[#C2E7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                             >
                                 Ask us a question
                                 <ArrowRight
@@ -1038,11 +1038,11 @@ export default function Features() {
                 <section className="relative z-10 px-4 pb-20 pt-8 sm:px-6 lg:px-8 lg:pb-28">
                     <motion.div
                         {...motionProps}
-                        className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-cyan-300/15 bg-[#0b1324] px-6 py-12 text-center sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+                        className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-[#A8C7FA]/20 bg-[#1E1F20] px-6 py-12 text-center sm:px-10 sm:py-16 lg:px-16 lg:py-20"
                     >
                         <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute -left-20 -top-28 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]"
+                            className="pointer-events-none absolute -left-20 -top-28 h-72 w-72 rounded-full bg-[#004A77]/45 blur-[100px]"
                         />
                         <div
                             aria-hidden="true"
@@ -1050,7 +1050,7 @@ export default function Features() {
                         />
 
                         <div className="relative mx-auto max-w-3xl">
-                            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-300">
+                            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A8C7FA]/25 bg-cyan-300/10 text-[#A8C7FA]">
                                 <Sparkles size={26} />
                             </div>
 
@@ -1067,7 +1067,7 @@ export default function Features() {
                             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                                 <Link
                                     to="/book-demo"
-                                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-semibold text-slate-950 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1324]"
+                                    className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#A8C7FA] to-[#8AB4F8] px-6 py-3 font-semibold text-slate-950 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1324]"
                                 >
                                     Book a Demo
                                     <ArrowUpRight
@@ -1120,7 +1120,7 @@ function FeatureFaq({
                 delay: reduceMotion ? 0 : index * 0.06,
             }}
             className={`overflow-hidden rounded-xl border transition-colors duration-300 ${isOpen
-                ? "border-cyan-300/20 bg-cyan-300/[0.035]"
+                ? "border-[#A8C7FA]/25 bg-cyan-300/[0.035]"
                 : "border-white/[0.08] bg-white/[0.02] hover:border-white/[0.15]"
                 }`}
         >
@@ -1137,7 +1137,7 @@ function FeatureFaq({
 
                 <ChevronDown
                     size={19}
-                    className={`shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-cyan-300" : ""
+                    className={`shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#A8C7FA]" : ""
                         }`}
                 />
             </button>

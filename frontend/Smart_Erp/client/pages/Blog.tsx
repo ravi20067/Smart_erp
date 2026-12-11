@@ -41,7 +41,7 @@ const resources: Resource[] = [
         readTime: "6 min read",
         date: "Editor's guide",
         icon: GraduationCap,
-        accent: "from-cyan-400/25 to-blue-500/10",
+        accent: "from-[#A8C7FA]/25 to-[#8AB4F8]/10",
         featured: true,
     },
     {
@@ -141,7 +141,7 @@ export default function Blog() {
     const featuredResource = resources.find((resource) => resource.featured);
 
     return (
-        <div className="min-h-screen overflow-hidden bg-[#070b17] text-slate-100">
+        <div className="min-h-screen overflow-hidden bg-[#1B1C1E] text-slate-100">
             <LandingHeader />
 
             <main>
@@ -160,7 +160,7 @@ export default function Blog() {
                             transition={{ duration: 0.65 }}
                             className="mx-auto max-w-3xl text-center"
                         >
-                            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-4 py-2 text-sm font-medium text-cyan-200">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-[#A8C7FA]/25 bg-cyan-300/[0.07] px-4 py-2 text-sm font-medium text-[#C2E7FF]">
                                 <Sparkles size={15} />
                                 Smart ERP Resources
                             </span>
@@ -214,11 +214,11 @@ export default function Blog() {
                                 transition={{ duration: 0.55 }}
                                 className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl sm:p-9 lg:p-12"
                             >
-                                <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-cyan-400/[0.08] blur-[90px]" />
+                                <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#A8C7FA]/[0.08] blur-[90px]" />
 
                                 <div className="relative grid items-center gap-9 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
                                     <div>
-                                        <span className="inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/[0.08] px-3 py-1.5 text-xs font-semibold text-cyan-200">
+                                        <span className="inline-flex rounded-full border border-[#A8C7FA]/25 bg-cyan-300/[0.08] px-3 py-1.5 text-xs font-semibold text-[#C2E7FF]">
                                             FEATURED GUIDE
                                         </span>
 
@@ -241,21 +241,21 @@ export default function Blog() {
 
                                         <Link
                                             to="/modules"
-                                            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/20"
+                                            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-[#8AB4F8] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:shadow-blue-500/20"
                                         >
                                             Explore Smart ERP
                                             <ArrowRight size={17} />
                                         </Link>
                                     </div>
 
-                                    <div className="relative flex min-h-64 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-400/[0.12] via-blue-500/[0.08] to-violet-500/[0.15] p-8 sm:min-h-80">
+                                    <div className="relative flex min-h-64 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#A8C7FA]/[0.12] via-blue-500/[0.08] to-violet-500/[0.15] p-8 sm:min-h-80">
                                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(34,211,238,0.12),transparent_65%)]" />
-                                        <div className="relative flex h-40 w-40 items-center justify-center rounded-[2rem] border border-cyan-200/20 bg-[#0b1428]/80 shadow-2xl shadow-cyan-950/40 sm:h-48 sm:w-48">
+                                        <div className="relative flex h-40 w-40 items-center justify-center rounded-[2rem] border border-cyan-200/20 bg-[#1E1F20]/80 shadow-2xl shadow-cyan-950/40 sm:h-48 sm:w-48">
                                             <div className="absolute inset-3 rounded-[1.5rem] border border-white/[0.06]" />
                                             <GraduationCap
                                                 size={76}
                                                 strokeWidth={1.2}
-                                                className="text-cyan-200"
+                                                className="text-[#C2E7FF]"
                                             />
                                             <Sparkles
                                                 size={23}
@@ -277,7 +277,7 @@ export default function Blog() {
                     <div className="mx-auto max-w-7xl">
                         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                             <div>
-                                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#A8C7FA]">
                                     Resource library
                                 </p>
                                 <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
@@ -306,7 +306,7 @@ export default function Blog() {
                                         onClick={() => setActiveCategory(category)}
                                         aria-pressed={selected}
                                         className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-medium transition ${selected
-                                                ? "border-cyan-300/30 bg-cyan-300/10 text-cyan-200"
+                                                ? "border-[#A8C7FA]/35 bg-cyan-300/10 text-[#C2E7FF]"
                                                 : "border-white/10 bg-white/[0.025] text-slate-400 hover:border-white/20 hover:text-white"
                                             }`}
                                     >
@@ -342,10 +342,10 @@ export default function Blog() {
                                                     <Icon
                                                         size={38}
                                                         strokeWidth={1.4}
-                                                        className="text-cyan-200"
+                                                        className="text-[#C2E7FF]"
                                                     />
                                                 </div>
-                                                <span className="absolute bottom-4 left-4 rounded-full border border-white/10 bg-[#080e1c]/70 px-3 py-1.5 text-xs text-slate-200 backdrop-blur">
+                                                <span className="absolute bottom-4 left-4 rounded-full border border-white/10 bg-[#282A2C]/70 px-3 py-1.5 text-xs text-slate-200 backdrop-blur">
                                                     {resource.category}
                                                 </span>
                                             </div>
@@ -367,7 +367,7 @@ export default function Blog() {
                                                 <div className="mt-6 border-t border-white/[0.08] pt-4">
                                                     <Link
                                                         to="/contact"
-                                                        className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
+                                                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#A8C7FA] transition hover:text-[#C2E7FF]"
                                                     >
                                                         Discuss this topic
                                                         <ArrowUpRight
@@ -396,7 +396,7 @@ export default function Blog() {
                                         setQuery("");
                                         setActiveCategory("All Resources");
                                     }}
-                                    className="mt-5 rounded-xl border border-white/10 px-4 py-2.5 text-sm text-cyan-200 transition hover:bg-white/5"
+                                    className="mt-5 rounded-xl border border-white/10 px-4 py-2.5 text-sm text-[#C2E7FF] transition hover:bg-white/5"
                                 >
                                     Clear filters
                                 </button>
@@ -407,10 +407,10 @@ export default function Blog() {
 
                 {/* CTA */}
                 <section className="px-4 pb-20 sm:px-6 lg:px-8">
-                    <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-cyan-300/15 bg-gradient-to-r from-cyan-500/[0.09] via-blue-500/[0.08] to-violet-500/[0.1] p-8 sm:p-12 lg:p-14">
+                    <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#A8C7FA]/20 bg-gradient-to-r from-cyan-500/[0.09] via-blue-500/[0.08] to-violet-500/[0.1] p-8 sm:p-12 lg:p-14">
                         <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
                             <div className="max-w-2xl">
-                                <span className="text-sm font-semibold text-cyan-300">
+                                <span className="text-sm font-semibold text-[#A8C7FA]">
                                     YOUR INSTITUTION, YOUR WORKFLOW
                                 </span>
                                 <h2 className="mt-3 text-3xl font-bold sm:text-4xl">

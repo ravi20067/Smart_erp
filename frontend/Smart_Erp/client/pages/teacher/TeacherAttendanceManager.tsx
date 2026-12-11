@@ -329,7 +329,7 @@ export default function TeacherAttendanceManager() {
       )}
 
       {/* Python Face AI Microservice Health & Models Panel */}
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+      <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className={`flex h-10 w-10 items-center justify-center rounded-2xl border ${faceAiHealth?.reachable && faceAiHealth?.readiness ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400" : "border-rose-500/40 bg-rose-500/10 text-rose-400"}`}>
@@ -348,7 +348,7 @@ export default function TeacherAttendanceManager() {
                   </span>
                 )}
                 {typeof faceAiHealth?.matchThreshold === "number" && (
-                  <span className="font-mono text-[11px] text-cyan-300">
+                  <span className="font-mono text-[11px] text-[#A8C7FA]">
                     SFace Threshold: {faceAiHealth.matchThreshold}
                   </span>
                 )}
@@ -377,7 +377,7 @@ export default function TeacherAttendanceManager() {
             {Object.entries(faceAiHealth.models).map(([key, st]) => (
               <div
                 key={key}
-                className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs"
+                className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#282A2C]/90 px-3 py-2 text-xs"
               >
                 <span className="font-mono uppercase text-slate-300">{key}</span>
                 <span className={`font-bold ${st === "LOADED" ? "text-emerald-400" : "text-amber-400"}`}>
@@ -393,7 +393,7 @@ export default function TeacherAttendanceManager() {
       {activeSession ? (
         <div className="grid gap-6 lg:grid-cols-12">
           {/* QR Display Card */}
-          <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-slate-900/60 p-6 lg:col-span-5">
+          <div className="flex flex-col items-center justify-center rounded-3xl border border-slate-800 bg-[#282A2C]/80 p-6 lg:col-span-5">
             <div className="mb-3 text-center">
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                 Live Attendance QR
@@ -441,7 +441,7 @@ export default function TeacherAttendanceManager() {
               <button
                 onClick={handleCopyQrPayload}
                 disabled={!qrPayload}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:bg-cyan-500/20 disabled:opacity-40"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-[#004A77]/45 px-3 py-1.5 text-xs font-medium text-[#C2E7FF] hover:bg-cyan-500/20 disabled:opacity-40"
               >
                 <Copy size={12} />
                 Copy Signed QR JSON
@@ -449,7 +449,7 @@ export default function TeacherAttendanceManager() {
             </div>
 
             {/* WebRTC Local/Hotspot Host Info & Issued Final Tokens */}
-            <div className="mt-6 w-full space-y-2 rounded-xl border border-slate-800 bg-slate-950/40 p-3 text-xs text-slate-400">
+            <div className="mt-6 w-full space-y-2 rounded-xl border border-slate-800 bg-[#1B1C1E]/40 p-3 text-xs text-slate-400">
               <div className="flex items-center gap-3">
                 <Wifi size={18} className={webrtcHostActive ? "text-emerald-400 shrink-0" : "text-amber-400 shrink-0"} />
                 <div>
@@ -465,7 +465,7 @@ export default function TeacherAttendanceManager() {
               </div>
               {issuedTokens.length > 0 && (
                 <div className="border-t border-slate-800/80 pt-2 space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#A8C7FA]">
                     Recent WebRTC Final Tokens Sent
                   </span>
                   {issuedTokens.slice(0, 4).map((t) => (
@@ -483,7 +483,7 @@ export default function TeacherAttendanceManager() {
           <div className="space-y-6 lg:col-span-7">
             {/* Stats Overview */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/80 p-4">
                 <span className="text-xs text-slate-400">Eligible Enrolled</span>
                 <p className="mt-1 text-2xl font-bold text-white">
                   {stats ? stats.totalEligible : activeSession.totalEligible}
@@ -495,7 +495,7 @@ export default function TeacherAttendanceManager() {
                   {stats ? stats.totalPresent : activeSession.totalPresent}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/80 p-4">
                 <span className="text-xs text-slate-400">Room / Hall</span>
                 <p className="mt-1 text-xl font-bold text-slate-200">
                   {activeSession.roomNumber || "LH-201"}
@@ -504,7 +504,7 @@ export default function TeacherAttendanceManager() {
             </div>
 
             {/* Live Student Feed */}
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-5">
+            <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/80 p-5">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Radio size={16} className="text-emerald-400 animate-pulse" />
@@ -563,7 +563,7 @@ export default function TeacherAttendanceManager() {
       ) : (
         /* Full Responsive Setup Grid: Start Attendance Session + WebRTC Security Overview */
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-8 shadow-xl xl:col-span-7">
+          <div className="rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-5 sm:p-8 shadow-xl xl:col-span-7">
             <div className="mb-6">
               <h2 className="text-xl font-bold text-white">Start New Attendance Session</h2>
               <p className="mt-1 text-sm text-slate-400">
@@ -689,7 +689,7 @@ export default function TeacherAttendanceManager() {
             </form>
           </div>
 
-          <div className="space-y-4 rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-8 shadow-xl xl:col-span-5">
+          <div className="space-y-4 rounded-3xl border border-slate-800 bg-[#282A2C]/85 p-5 sm:p-8 shadow-xl xl:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
               <Wifi size={14} />
               Zero-Config Wi-Fi &amp; Hotspot P2P
@@ -700,19 +700,19 @@ export default function TeacherAttendanceManager() {
             </p>
 
             <div className="space-y-3 pt-2 text-xs">
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-3.5">
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/80 p-3.5">
                 <p className="font-semibold text-emerald-300">1. Ephemeral In-Browser Keys (Ed25519 + X25519)</p>
                 <p className="mt-1 text-slate-400">
                   Fresh non-persisted keypairs are generated when you click Start and wiped immediately when attendance stops.
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-3.5">
-                <p className="font-semibold text-cyan-300">2. Host-Only ICE (iceServers: [])</p>
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/80 p-3.5">
+                <p className="font-semibold text-[#A8C7FA]">2. Host-Only ICE (iceServers: [])</p>
                 <p className="mt-1 text-slate-400">
                   Rejects public STUN/TURN relays so students must be on the same classroom Wi-Fi subnet or connected to your mobile/laptop Hotspot.
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-3.5">
+              <div className="rounded-2xl border border-slate-800 bg-[#282A2C]/80 p-3.5">
                 <p className="font-semibold text-amber-300">3. Mandatory Campus Check-In Prerequisite</p>
                 <p className="mt-1 text-slate-400">
                   Students must already have an approved open Campus Gate Check-In and pass live 3-step anti-spoof face verification before shaking hands.

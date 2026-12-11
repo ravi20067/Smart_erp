@@ -187,7 +187,7 @@ function FieldError({ children }: { children?: string }) {
 }
 
 function RoomTypeBadge({ type }: { type: RoomType }) {
-    let classes = "border-cyan-400/30 bg-cyan-500/10 text-cyan-300";
+    let classes = "border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]";
     if (type === "LABORATORY") {
         classes = "border-purple-400/30 bg-purple-500/10 text-purple-300";
     } else if (type === "AUDITORIUM") {
@@ -217,7 +217,7 @@ function GlassCard({
 }) {
     return (
         <div
-            className={`overflow-hidden rounded-2xl border border-white/10 bg-slate-900/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl ${className}`}
+            className={`overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C]/65 shadow-[0_12px_45px_rgba(0,0,0,0.18)] backdrop-blur-xl ${className}`}
         >
             {children}
         </div>
@@ -384,7 +384,7 @@ function RoomDialog({
                 onClick={() => {
                     if (!busy) onClose();
                 }}
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+                className="fixed inset-0 bg-[#1E1F20]/90 backdrop-blur-md"
             />
 
             {/* Dialog Container */}
@@ -396,12 +396,12 @@ function RoomDialog({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 14 }}
                 transition={{ duration: 0.2 }}
-                className="relative z-10 flex max-h-[94vh] sm:max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/80"
+                className="relative z-10 flex max-h-[94vh] sm:max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#282A2C] shadow-2xl shadow-black/80"
             >
                 {/* Header */}
-                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-slate-900/95 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
+                <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#282A2C]/95 px-4 py-3.5 backdrop-blur-md sm:px-6 sm:py-4">
                     <div className="min-w-0">
-                        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Campus Infrastructure · Facility Assets
                         </p>
                         <h2
@@ -495,10 +495,10 @@ function RoomDialog({
                                                 htmlFor="room-school"
                                                 className="text-xs font-semibold text-slate-300"
                                             >
-                                                Parent School <span className="text-cyan-400">*</span>
+                                                Parent School <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             {schoolsLoading && (
-                                                <span className="flex items-center gap-1 text-[11px] text-cyan-400">
+                                                <span className="flex items-center gap-1 text-[11px] text-[#A8C7FA]">
                                                     <LoaderCircle size={11} className="animate-spin" /> Loading schools...
                                                 </span>
                                             )}
@@ -518,20 +518,20 @@ function RoomDialog({
                                                     setDialogError("");
                                                 }}
                                                 disabled={busy || schoolsLoading || schools.length === 0}
-                                                className={`w-full appearance-none rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition ${
+                                                className={`w-full appearance-none rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition ${
                                                     fieldErrors.schoolId
                                                         ? "border-rose-500/60 focus:border-rose-400"
                                                         : "border-white/10 focus:border-cyan-400/60"
                                                 }`}
                                             >
-                                                <option value="" className="bg-slate-900 text-slate-400">
+                                                <option value="" className="bg-[#282A2C] text-slate-400">
                                                     Select school...
                                                 </option>
                                                 {schools.map((school) => (
                                                     <option
                                                         key={school.id}
                                                         value={school.id}
-                                                        className="bg-slate-900 text-white"
+                                                        className="bg-[#282A2C] text-white"
                                                     >
                                                         {school.name} ({school.code || `ID #${school.id}`})
                                                     </option>
@@ -543,21 +543,21 @@ function RoomDialog({
                                     </div>
                                 ) : (
                                     /* Read-only hierarchy card in EDIT / VIEW */
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                         <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                                             Institutional Hierarchy
                                         </p>
                                         <div className="grid grid-cols-2 gap-2 text-xs">
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">Affiliated School</p>
                                                 <p className="font-semibold text-white truncate mt-0.5">
                                                     {room?.school?.name || "—"}
                                                 </p>
-                                                <p className="text-[10px] text-cyan-300 font-mono">
+                                                <p className="text-[10px] text-[#A8C7FA] font-mono">
                                                     {room?.school?.code || `ID #${room?.school?.id || ""}`}
                                                 </p>
                                             </div>
-                                            <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                            <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                                 <p className="text-[10px] text-slate-400 uppercase">Parent University</p>
                                                 <p className="font-semibold text-white truncate mt-0.5">
                                                     {room?.university?.name || "—"}
@@ -579,7 +579,7 @@ function RoomDialog({
                                                 htmlFor="room-number"
                                                 className="text-xs font-semibold text-slate-300"
                                             >
-                                                Room Number <span className="text-cyan-400">*</span>
+                                                Room Number <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             <span className="text-[11px] text-slate-500">{form.roomNumber.length}/50</span>
                                         </div>
@@ -596,7 +596,7 @@ function RoomDialog({
                                             readOnly={readOnly || busy}
                                             maxLength={50}
                                             placeholder="e.g. 101-A, LAB-2"
-                                            className={`w-full rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
+                                            className={`w-full rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
                                                 fieldErrors.roomNumber
                                                     ? "border-rose-500/60 focus:border-rose-400"
                                                     : "border-white/10 focus:border-cyan-400/60"
@@ -611,7 +611,7 @@ function RoomDialog({
                                             htmlFor="room-type"
                                             className="block text-xs font-semibold text-slate-300 mb-1"
                                         >
-                                            Room Classification <span className="text-cyan-400">*</span>
+                                            Room Classification <span className="text-[#A8C7FA]">*</span>
                                         </label>
                                         {isView ? (
                                             <div className="pt-1">
@@ -633,13 +633,13 @@ function RoomDialog({
                                                         setDialogError("");
                                                     }}
                                                     disabled={busy}
-                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50"
+                                                    className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60 disabled:opacity-50"
                                                 >
-                                                    <option value="CLASSROOM" className="bg-slate-900 text-white">Classroom</option>
-                                                    <option value="LABORATORY" className="bg-slate-900 text-white">Laboratory</option>
-                                                    <option value="SEMINAR_HALL" className="bg-slate-900 text-white">Seminar Hall</option>
-                                                    <option value="AUDITORIUM" className="bg-slate-900 text-white">Auditorium</option>
-                                                    <option value="VIRTUAL" className="bg-slate-900 text-white">Virtual Room</option>
+                                                    <option value="CLASSROOM" className="bg-[#282A2C] text-white">Classroom</option>
+                                                    <option value="LABORATORY" className="bg-[#282A2C] text-white">Laboratory</option>
+                                                    <option value="SEMINAR_HALL" className="bg-[#282A2C] text-white">Seminar Hall</option>
+                                                    <option value="AUDITORIUM" className="bg-[#282A2C] text-white">Auditorium</option>
+                                                    <option value="VIRTUAL" className="bg-[#282A2C] text-white">Virtual Room</option>
                                                 </select>
                                                 <SelectChevron />
                                             </div>
@@ -670,7 +670,7 @@ function RoomDialog({
                                             readOnly={readOnly || busy}
                                             maxLength={100}
                                             placeholder="e.g. Science Block, Academic Wing B"
-                                            className="w-full rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 read-only:opacity-75 disabled:opacity-50"
+                                            className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 read-only:opacity-75 disabled:opacity-50"
                                         />
                                         <FieldError>{fieldErrors.buildingName}</FieldError>
                                     </div>
@@ -680,7 +680,7 @@ function RoomDialog({
                                             htmlFor="room-floor"
                                             className="block text-xs font-semibold text-slate-300 mb-1"
                                         >
-                                            Floor Level <span className="text-cyan-400">*</span>
+                                            Floor Level <span className="text-[#A8C7FA]">*</span>
                                         </label>
                                         <input
                                             id="room-floor"
@@ -695,7 +695,7 @@ function RoomDialog({
                                             }}
                                             readOnly={readOnly || busy}
                                             placeholder="e.g. 1 (Ground = 0)"
-                                            className={`w-full rounded-xl border bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
+                                            className={`w-full rounded-xl border bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition placeholder:text-slate-500 ${
                                                 fieldErrors.floorNumber
                                                     ? "border-rose-500/60 focus:border-rose-400"
                                                     : "border-white/10 focus:border-cyan-400/60"
@@ -706,10 +706,10 @@ function RoomDialog({
                                 </div>
 
                                 {/* Seating Architecture: Rows, Columns, Computed Capacity */}
-                                <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2">
+                                <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                                            <LayoutGrid size={13} className="text-cyan-400" />
+                                            <LayoutGrid size={13} className="text-[#A8C7FA]" />
                                             Seating Layout & Capacity Dimensions
                                         </span>
                                         <span className="text-[10px] text-slate-400 font-mono">
@@ -723,7 +723,7 @@ function RoomDialog({
                                                 htmlFor="room-rows"
                                                 className="block text-[11px] font-medium text-slate-400 mb-1"
                                             >
-                                                Rows <span className="text-cyan-400">*</span>
+                                                Rows <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             <input
                                                 id="room-rows"
@@ -739,7 +739,7 @@ function RoomDialog({
                                                 }}
                                                 readOnly={readOnly || busy}
                                                 placeholder="e.g. 6"
-                                                className="w-full rounded-lg border border-white/10 bg-slate-900/80 px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400/60 read-only:opacity-75"
+                                                className="w-full rounded-lg border border-white/10 bg-[#282A2C]/90 px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400/60 read-only:opacity-75"
                                             />
                                             <FieldError>{fieldErrors.rows}</FieldError>
                                         </div>
@@ -749,7 +749,7 @@ function RoomDialog({
                                                 htmlFor="room-cols"
                                                 className="block text-[11px] font-medium text-slate-400 mb-1"
                                             >
-                                                Columns <span className="text-cyan-400">*</span>
+                                                Columns <span className="text-[#A8C7FA]">*</span>
                                             </label>
                                             <input
                                                 id="room-cols"
@@ -765,7 +765,7 @@ function RoomDialog({
                                                 }}
                                                 readOnly={readOnly || busy}
                                                 placeholder="e.g. 10"
-                                                className="w-full rounded-lg border border-white/10 bg-slate-900/80 px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400/60 read-only:opacity-75"
+                                                className="w-full rounded-lg border border-white/10 bg-[#282A2C]/90 px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400/60 read-only:opacity-75"
                                             />
                                             <FieldError>{fieldErrors.columns}</FieldError>
                                         </div>
@@ -787,15 +787,15 @@ function RoomDialog({
                                     <label
                                         className={`flex items-center justify-between rounded-xl border p-3 transition ${
                                             form.hasProjector
-                                                ? "border-cyan-400/40 bg-cyan-500/10"
-                                                : "border-white/10 bg-slate-950/60"
+                                                ? "border-[#A8C7FA]/40 bg-[#004A77]/45"
+                                                : "border-white/10 bg-[#282A2C]/90"
                                         } ${readOnly || busy ? "cursor-default" : "cursor-pointer hover:bg-white/5"}`}
                                     >
                                         <div className="flex items-center gap-2.5 min-w-0">
                                             <div
                                                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                                                     form.hasProjector
-                                                        ? "bg-cyan-500/20 text-cyan-300"
+                                                        ? "bg-cyan-500/20 text-[#A8C7FA]"
                                                         : "bg-white/5 text-slate-400"
                                                 }`}
                                             >
@@ -816,7 +816,7 @@ function RoomDialog({
                                                 }
                                             }}
                                             disabled={readOnly || busy}
-                                            className="h-4 w-4 rounded border-white/20 bg-slate-900 text-cyan-500 focus:ring-cyan-500 shrink-0 ml-2"
+                                            className="h-4 w-4 rounded border-white/20 bg-[#282A2C] text-cyan-500 focus:ring-cyan-500 shrink-0 ml-2"
                                         />
                                     </label>
 
@@ -824,7 +824,7 @@ function RoomDialog({
                                         className={`flex items-center justify-between rounded-xl border p-3 transition ${
                                             form.hasComputers
                                                 ? "border-purple-400/40 bg-purple-500/10"
-                                                : "border-white/10 bg-slate-950/60"
+                                                : "border-white/10 bg-[#282A2C]/90"
                                         } ${readOnly || busy ? "cursor-default" : "cursor-pointer hover:bg-white/5"}`}
                                     >
                                         <div className="flex items-center gap-2.5 min-w-0">
@@ -852,14 +852,14 @@ function RoomDialog({
                                                 }
                                             }}
                                             disabled={readOnly || busy}
-                                            className="h-4 w-4 rounded border-white/20 bg-slate-900 text-purple-500 focus:ring-purple-500 shrink-0 ml-2"
+                                            className="h-4 w-4 rounded border-white/20 bg-[#282A2C] text-purple-500 focus:ring-purple-500 shrink-0 ml-2"
                                         />
                                     </label>
                                 </div>
 
                                 {/* VIEW ONLY: Exact University.tsx Audit Trail & Governance Showcase */}
                                 {isView && room && (
-                                    <div className="rounded-xl border border-white/10 bg-slate-950/40 p-3 space-y-2.5 pt-3 border-t border-white/10">
+                                    <div className="rounded-xl border border-white/10 bg-[#1B1C1E]/40 p-3 space-y-2.5 pt-3 border-t border-white/10">
                                         <div className="flex items-center justify-between">
                                             <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                                                 <ShieldCheck size={13} className="text-emerald-400" />
@@ -910,7 +910,7 @@ function RoomDialog({
 
                                             {/* Last Modified By Card */}
                                             <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2.5 space-y-1.5">
-                                                <div className="flex items-center justify-between text-[10px] text-cyan-400 font-medium">
+                                                <div className="flex items-center justify-between text-[10px] text-[#A8C7FA] font-medium">
                                                     <span className="flex items-center gap-1">
                                                         <RotateCcw size={11} /> Last Modified By
                                                     </span>
@@ -921,7 +921,7 @@ function RoomDialog({
                                                     )}
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-cyan-300">
+                                                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 text-[10px] font-bold text-[#A8C7FA]">
                                                         {getInitials(room.updatedBy?.name || room.createdBy?.name || "System")}
                                                     </div>
                                                     <div className="min-w-0 flex-1">
@@ -1263,12 +1263,12 @@ export default function Rooms() {
                 <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-slate-400 sm:text-sm">
                     <span className="truncate">Infrastructure & Timetable</span>
                     <ChevronRight size={14} className="text-slate-500 shrink-0" />
-                    <span className="text-cyan-300 shrink-0">Rooms</span>
+                    <span className="text-[#A8C7FA] shrink-0">Rooms</span>
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#A8C7FA]">
                             Campus Infrastructure & Physical Facilities
                         </p>
                         <h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -1285,9 +1285,9 @@ export default function Rooms() {
                             onClick={() => void loadData(true)}
                             disabled={loading || refreshing}
                             title="Refresh rooms list"
-                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
+                            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#282A2C]/80 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white sm:px-4 sm:py-3 sm:text-sm disabled:opacity-50"
                         >
-                            <RefreshCw size={15} className={refreshing || loading ? "animate-spin text-cyan-400" : ""} />
+                            <RefreshCw size={15} className={refreshing || loading ? "animate-spin text-[#A8C7FA]" : ""} />
                             <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
                         </button>
                         <button
@@ -1364,7 +1364,7 @@ export default function Rooms() {
                         value: formatNumber(metrics.total),
                         sub: "Classrooms & halls",
                         icon: DoorOpen,
-                        color: "from-blue-500/20 to-cyan-500/20 text-cyan-300 border-cyan-500/30",
+                        color: "from-blue-500/20 to-cyan-500/20 text-[#A8C7FA] border-cyan-500/30",
                     },
                     {
                         label: "Total Capacity",
@@ -1419,7 +1419,7 @@ export default function Rooms() {
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search room number, building, school, floor..."
-                                className="w-full rounded-xl border border-white/10 bg-slate-950/60 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
+                                className="w-full rounded-xl border border-white/10 bg-[#282A2C]/90 pl-10 pr-9 py-2.5 text-xs text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60"
                             />
                             {search && (
                                 <button
@@ -1437,14 +1437,14 @@ export default function Rooms() {
                             <select
                                 value={typeFilter}
                                 onChange={(e) => setTypeFilter(e.target.value as RoomType | "ALL")}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Classifications</option>
-                                <option value="CLASSROOM" className="bg-slate-900 text-white">Classrooms</option>
-                                <option value="LABORATORY" className="bg-slate-900 text-white">Laboratories</option>
-                                <option value="SEMINAR_HALL" className="bg-slate-900 text-white">Seminar Halls</option>
-                                <option value="AUDITORIUM" className="bg-slate-900 text-white">Auditoriums</option>
-                                <option value="VIRTUAL" className="bg-slate-900 text-white">Virtual Rooms</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Classifications</option>
+                                <option value="CLASSROOM" className="bg-[#282A2C] text-white">Classrooms</option>
+                                <option value="LABORATORY" className="bg-[#282A2C] text-white">Laboratories</option>
+                                <option value="SEMINAR_HALL" className="bg-[#282A2C] text-white">Seminar Halls</option>
+                                <option value="AUDITORIUM" className="bg-[#282A2C] text-white">Auditoriums</option>
+                                <option value="VIRTUAL" className="bg-[#282A2C] text-white">Virtual Rooms</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1454,13 +1454,13 @@ export default function Rooms() {
                             <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                                className="w-full appearance-none rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
+                                className="w-full appearance-none rounded-xl border border-white/10 bg-[#282A2C]/90 px-3.5 py-2.5 text-xs text-white outline-none transition focus:border-cyan-400/60"
                             >
-                                <option value="NEWEST" className="bg-slate-900 text-white">Newest First</option>
-                                <option value="ROOM_ASC" className="bg-slate-900 text-white">Room Number (A-Z)</option>
-                                <option value="ROOM_DESC" className="bg-slate-900 text-white">Room Number (Z-A)</option>
-                                <option value="CAPACITY_DESC" className="bg-slate-900 text-white">Capacity (High-Low)</option>
-                                <option value="CAPACITY_ASC" className="bg-slate-900 text-white">Capacity (Low-High)</option>
+                                <option value="NEWEST" className="bg-[#282A2C] text-white">Newest First</option>
+                                <option value="ROOM_ASC" className="bg-[#282A2C] text-white">Room Number (A-Z)</option>
+                                <option value="ROOM_DESC" className="bg-[#282A2C] text-white">Room Number (Z-A)</option>
+                                <option value="CAPACITY_DESC" className="bg-[#282A2C] text-white">Capacity (High-Low)</option>
+                                <option value="CAPACITY_ASC" className="bg-[#282A2C] text-white">Capacity (Low-High)</option>
                             </select>
                             <ArrowDownUp size={13} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
                         </div>
@@ -1490,11 +1490,11 @@ export default function Rooms() {
                                     setUniversityFilter(val);
                                     setSchoolFilter("ALL");
                                 }}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Universities</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Universities</option>
                                 {universityOptions.map((u) => (
-                                    <option key={u.id} value={u.id} className="bg-slate-900 text-white">
+                                    <option key={u.id} value={u.id} className="bg-[#282A2C] text-white">
                                         {u.name}
                                     </option>
                                 ))}
@@ -1510,11 +1510,11 @@ export default function Rooms() {
                                     const val = e.target.value === "ALL" ? "ALL" : Number(e.target.value);
                                     setSchoolFilter(val);
                                 }}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">All Schools</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">All Schools</option>
                                 {schoolOptions.map((s) => (
-                                    <option key={s.id} value={s.id} className="bg-slate-900 text-white">
+                                    <option key={s.id} value={s.id} className="bg-[#282A2C] text-white">
                                         {s.name}
                                     </option>
                                 ))}
@@ -1527,11 +1527,11 @@ export default function Rooms() {
                             <select
                                 value={projectorFilter}
                                 onChange={(e) => setProjectorFilter(e.target.value as BooleanFilter)}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">Projector: All</option>
-                                <option value="YES" className="bg-slate-900 text-white">Has Projector</option>
-                                <option value="NO" className="bg-slate-900 text-white">No Projector</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">Projector: All</option>
+                                <option value="YES" className="bg-[#282A2C] text-white">Has Projector</option>
+                                <option value="NO" className="bg-[#282A2C] text-white">No Projector</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1541,11 +1541,11 @@ export default function Rooms() {
                             <select
                                 value={computerFilter}
                                 onChange={(e) => setComputerFilter(e.target.value as BooleanFilter)}
-                                className="w-full appearance-none rounded-lg border border-white/5 bg-slate-950/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-cyan-400/40"
+                                className="w-full appearance-none rounded-lg border border-white/5 bg-[#1B1C1E]/40 px-2.5 py-1.5 text-[11px] text-slate-300 outline-none transition focus:border-[#A8C7FA]/40"
                             >
-                                <option value="ALL" className="bg-slate-900 text-white">Computers: All</option>
-                                <option value="YES" className="bg-slate-900 text-white">Has Computers</option>
-                                <option value="NO" className="bg-slate-900 text-white">No Computers</option>
+                                <option value="ALL" className="bg-[#282A2C] text-white">Computers: All</option>
+                                <option value="YES" className="bg-[#282A2C] text-white">Has Computers</option>
+                                <option value="NO" className="bg-[#282A2C] text-white">No Computers</option>
                             </select>
                             <SelectChevron />
                         </div>
@@ -1575,7 +1575,7 @@ export default function Rooms() {
                                 <tr>
                                     <td colSpan={8} className="px-6 py-20 text-center">
                                         <div className="inline-flex flex-col items-center justify-center gap-3">
-                                            <LoaderCircle size={32} className="animate-spin text-cyan-400" />
+                                            <LoaderCircle size={32} className="animate-spin text-[#A8C7FA]" />
                                             <p className="font-semibold text-slate-200">Loading rooms & facilities...</p>
                                             <p className="text-xs text-slate-400">Fetching campus layout and seating allocations</p>
                                         </div>
@@ -1592,7 +1592,7 @@ export default function Rooms() {
                                         <button
                                             type="button"
                                             onClick={() => void loadData()}
-                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-4 py-2 text-sm font-semibold text-[#A8C7FA] transition hover:bg-cyan-500/20"
                                         >
                                             <RefreshCw size={15} />
                                             Try Again
@@ -1609,7 +1609,7 @@ export default function Rooms() {
                                             key={r.id}
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
-                                            className="group transition-colors hover:bg-cyan-400/[0.035]"
+                                            className="group transition-colors hover:bg-[#A8C7FA]/[0.035]"
                                         >
                                             {/* Index */}
                                             <td className="px-5 py-4 text-slate-500 text-xs text-center">
@@ -1619,7 +1619,7 @@ export default function Rooms() {
                                             {/* Room Number & Creator Pill (Matching University.tsx) */}
                                             <td className="px-4 py-4">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-cyan-200">
+                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 text-xs font-bold text-[#C2E7FF]">
                                                         <DoorOpen size={18} />
                                                     </div>
                                                     <div className="min-w-0">
@@ -1692,7 +1692,7 @@ export default function Rooms() {
                                                     {r.hasProjector && (
                                                         <span
                                                             title="Projector Available"
-                                                            className="flex h-7 w-7 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 text-cyan-300"
+                                                            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#A8C7FA]/35 bg-[#004A77]/45 text-[#A8C7FA]"
                                                         >
                                                             <Projector size={13} />
                                                         </span>
@@ -1729,7 +1729,7 @@ export default function Rooms() {
                                                             onClick={() => openDialog("EDIT", r)}
                                                             aria-label={`Edit room ${r.roomNumber}`}
                                                             title="Edit room"
-                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+                                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#A8C7FA] transition hover:border-[#A8C7FA]/35 hover:bg-[#004A77]/45"
                                                         >
                                                             <Pencil size={15} />
                                                         </button>
@@ -1796,7 +1796,7 @@ export default function Rooms() {
                 <div className="divide-y divide-white/5 sm:hidden">
                     {loading ? (
                         <div className="p-8 text-center">
-                            <LoaderCircle size={28} className="animate-spin text-cyan-400 mx-auto" />
+                            <LoaderCircle size={28} className="animate-spin text-[#A8C7FA] mx-auto" />
                             <p className="mt-3 text-xs font-semibold text-slate-200">Loading rooms...</p>
                         </div>
                     ) : pageError && rooms.length === 0 ? (
@@ -1806,7 +1806,7 @@ export default function Rooms() {
                             <button
                                 type="button"
                                 onClick={() => void loadData()}
-                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300"
+                                className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#A8C7FA]/35 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA]"
                             >
                                 <RefreshCw size={13} /> Retry
                             </button>
@@ -1834,7 +1834,7 @@ export default function Rooms() {
                                     </div>
 
                                     {/* Hierarchy & Location Details */}
-                                    <div className="rounded-xl border border-white/5 bg-slate-950/40 p-2.5 text-xs space-y-1">
+                                    <div className="rounded-xl border border-white/5 bg-[#1B1C1E]/40 p-2.5 text-xs space-y-1">
                                         <div className="flex items-center justify-between text-slate-300">
                                             <span className="text-slate-400 text-[11px]">School:</span>
                                             <span className="font-medium text-white truncate max-w-[200px]">{r.school?.name || "—"}</span>
@@ -1847,17 +1847,17 @@ export default function Rooms() {
 
                                     {/* Capacity & Amenities Grid */}
                                     <div className="grid grid-cols-2 gap-2 text-xs">
-                                        <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                        <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                             <span className="text-[10px] text-slate-400 uppercase">Seating Capacity</span>
                                             <p className="font-bold text-emerald-300 mt-0.5">
                                                 {formatNumber(r.capacity)} seats ({r.rows}×{r.columns})
                                             </p>
                                         </div>
-                                        <div className="rounded-lg border border-white/5 bg-slate-900/60 p-2">
+                                        <div className="rounded-lg border border-white/5 bg-[#282A2C]/80 p-2">
                                             <span className="text-[10px] text-slate-400 uppercase">Amenities</span>
                                             <div className="flex items-center gap-1.5 mt-0.5">
                                                 {r.hasProjector && (
-                                                    <span className="inline-flex items-center gap-1 rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] text-cyan-300">
+                                                    <span className="inline-flex items-center gap-1 rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] text-[#A8C7FA]">
                                                         <Projector size={10} /> AV
                                                     </span>
                                                 )}
@@ -1874,7 +1874,7 @@ export default function Rooms() {
                                     </div>
 
                                     {/* Mobile Audit Showcase Pill (matching University.tsx) */}
-                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-slate-950/30 px-3 py-2 text-[11px] text-slate-400">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-white/5 bg-[#1B1C1E]/30 px-3 py-2 text-[11px] text-slate-400">
                                         <div className="flex items-center gap-1.5 min-w-0">
                                             <UserCheck size={12} className="text-emerald-400 shrink-0" />
                                             <span className="text-slate-500">Created:</span>
@@ -1889,7 +1889,7 @@ export default function Rooms() {
                                         </div>
                                         {r.updatedBy?.name && (
                                             <div className="flex items-center gap-1.5 min-w-0">
-                                                <RotateCcw size={11} className="text-cyan-400 shrink-0" />
+                                                <RotateCcw size={11} className="text-[#A8C7FA] shrink-0" />
                                                 <span className="text-slate-500">Updated:</span>
                                                 <span className="font-medium text-slate-200 truncate max-w-[120px]">
                                                     {r.updatedBy.name}
@@ -1903,7 +1903,7 @@ export default function Rooms() {
                                         <button
                                             type="button"
                                             onClick={() => openDialog("VIEW", r)}
-                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition"
+                                            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-500/20 bg-[#004A77]/45 px-3 py-1.5 text-xs font-semibold text-[#A8C7FA] hover:bg-cyan-500/20 transition"
                                         >
                                             <Eye size={13} /> Details
                                         </button>
